@@ -79,18 +79,45 @@
     </section>
 
 
-    <section class="offers">
-  <div class="offers-text">
-    <h2>🎅 Christmas Special Offers!</h2>
-    <p>Enjoy <strong>10% OFF</strong> your first order with promo code <span class="promo-badge">FRESH10</span> on orders above 3,000 ETB.</p>
-    <p class="delivery-note">🚚 <strong>Free delivery</strong> on orders above 5,000 ETB!</p>
+   <section class="offers">
+  <!-- Left: Holiday Offer Details -->
+  <div class="offers-left">
+    <span class="holiday-pill">🎄 LIMITED-TIME HOLIDAY EVENT</span>
+    <h2>Christmas Special Offers!</h2>
+    <p>Get <strong>10% OFF</strong> your first order on items above <strong>3,000 ETB</strong>, plus <strong>FREE 2-Hour Delivery</strong> on orders over <strong>5,000 ETB</strong>.</p>
+    
+    <div class="offer-perks">
+      <span>🎁 Festive Gift Hampers</span>
+      <span>⚡ Same-Day Delivery</span>
+      <span>💳 Cash or Telebirr</span>
+    </div>
   </div>
-  <div class="offers-action">
-    <button onclick="navigator.clipboard.writeText('FRESH10'); alert('Promo code FRESH10 copied!')">
-      Copy Code: FRESH10
-    </button>
+
+  <!-- Right: Interactive Promo Code Box -->
+  <div class="offers-right">
+    <div class="coupon-box">
+      <small>USE PROMO CODE AT CHECKOUT</small>
+      <div class="code-row">
+        <span id="promoCode">FRESH10</span>
+        <button id="copyBtn" onclick="copyPromo()">Copy Code</button>
+      </div>
+    </div>
+    <a href="customer/products.html" class="holiday-cta">Shop Holiday Deals →</a>
   </div>
 </section>
+
+<script>
+  function copyPromo() {
+    navigator.clipboard.writeText('FRESH10');
+    const btn = document.getElementById('copyBtn');
+    btn.innerText = '✓ Copied!';
+    btn.style.background = '#176b45';
+    setTimeout(() => {
+      btn.innerText = 'Copy Code';
+      btn.style.background = '#b51f32';
+    }, 2000);
+  }
+</script>
 
 
     <section class="categories" id="categories">
