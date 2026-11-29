@@ -1,4 +1,4 @@
-css   
+  
 
 * {
     margin: 0;
@@ -146,23 +146,67 @@ header {
 }
 
 /* Christmas offers */
+/* Professional Split Promo Banner */
 .offers {
     width: 90%;
-    margin: 35px auto;
-    background: #fff0f0;
+    margin: 30px auto;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
     border-left: 6px solid #b51f32;
-    border-radius: 10px;
-    padding: 25px;
+    border-radius: 12px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(181, 31, 50, 0.08);
 }
 
 .offers h2 {
     color: #b51f32;
-    margin-bottom: 10px;
+    font-size: 22px;
+    margin-bottom: 8px;
 }
 
 .offers p {
-    line-height: 1.8;
+    color: #333;
+    font-size: 15px;
+    margin-bottom: 6px;
 }
+
+.promo-badge {
+    background: #ffffff;
+    border: 1.5px dashed #b51f32;
+    color: #b51f32;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 800;
+}
+
+.offers-action button {
+    background-color: #b51f32;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.offers-action button:hover {
+    background-color: #911626;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .offers {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 
 /* Categories */
 .categories {
