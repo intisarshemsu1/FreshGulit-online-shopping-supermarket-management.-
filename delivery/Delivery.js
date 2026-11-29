@@ -1,4 +1,4 @@
-<script>
+
   function unlockDashboard() {
     const user = document.getElementById('driverUser').value.trim().toLowerCase();
     const pass = document.getElementById('driverPass').value;
@@ -9,4 +9,4 @@
       document.getElementById('loginError').innerText = 'Invalid Driver ID or Password!';
     }
   }
-</script>
+
