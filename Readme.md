@@ -8,7 +8,7 @@ The system allows customers to browse grocery products, view prices, search for 
 
 FreshGulit combines the familiarity and convenience of traditional local markets with the advantages of modern technology, making shopping easier, faster, more organized, and accessible to customers through the internet.
 
-**Vision:** To modernize traditional gulit markets through technology while preserving the convenience and community connection of local shopping.
+Vision: To modernize traditional gulit markets through technology while preserving the convenience and community connection of local shopping.
 
 ## System Actors
 
@@ -28,6 +28,14 @@ FreshGulit combines the familiarity and convenience of traditional local markets
 - Deliver orders
 - Update delivery status
 
+ Materials Used
+
+- HTML5 — Structure of the website.
+- CSS — Styling, layout, and responsive design.
+- JavaScript — Interactive features and functionality.
+- Git & GitHub — team collaboration.
+- Visual Studio Code — Development environment.
+- Grammarly — Grammar checking and writing assistance.(Readme.md)
 
 
 ### Project Contributors
