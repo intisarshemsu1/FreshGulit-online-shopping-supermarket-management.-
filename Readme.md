@@ -8,6 +8,8 @@ The system allows customers to browse grocery products, view prices, search for 
 
 FreshGulit combines the familiarity and convenience of traditional local markets with the advantages of modern technology, making shopping easier, faster, more organized, and accessible to customers through the internet.
 
+This System contributes primarily to the administrative and inventory management side of operations. It focuses on making it easier for administrators to manage products and monitor available stock. The system is responsible for adding new products, updating product information, removing unavailable items, managing product quantities, and organizing customer order information. HTML is used to build the admin pages, CSS to enhance their appearance, and JavaScript to make the management features interactive. The goal is to help administrators manage daily activities more easily and keep product information organized.
+
 Vision: To modernize traditional gulit markets through technology while preserving the convenience and community connection of local shopping.
 
 ## System Actors
