@@ -1,0 +1,41 @@
+# FreshGulit – Online Supermarket Management System
+
+      Project Description
+
+FreshGulit is a web-based online supermarket management system inspired by the traditional Ethiopian gulit market. The project aims to transform traditional neighborhood shopping into a modern, technology-based shopping experience by bringing local grocery shopping to the digital world.
+
+The system allows customers to browse grocery products, view prices, search for items, add products to their shopping cart, and place orders online. It also provides the shop owner with tools to manage products, inventory, prices, and orders more efficiently.
+
+FreshGulit combines the familiarity and convenience of traditional local markets with the advantages of modern technology, making shopping easier, faster, more organized, and accessible to customers through the internet.
+
+**Vision:** To modernize traditional gulit markets through technology while preserving the convenience and community connection of local shopping.
+
+## System Actors
+
+          1. Customer
+- Browse products
+- Search for groceries
+- Add products to cart
+- Place orders
+
+          2. Shop Owner / Admin
+- Manage products and prices
+- Manage stock
+- Manage orders
+- View sales
+
+          3. Delivery Person
+- Deliver orders
+- Update delivery status
+
+
+
+### Project Contributors
+
+ GitHub Username  Role 
+
+ initsarshemsu1  Team Member 
+ siyamhussen44  Team Member 
+ imre211  Team Member 
+ mekdii12  Team Member 
+ hiwothiwe613-hub  Team Member 
