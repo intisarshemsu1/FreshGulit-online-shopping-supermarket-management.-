@@ -30,6 +30,27 @@ Vision: To modernize traditional gulit markets through technology while preservi
 - Deliver orders
 - Update delivery status
 
+   Main System Features
+  
+      Customer Interface
+-Product browsing 
+-Grocery categories
+-Shopping cart
+-Product price display
+
+
+     Administration Interface
+-Product management
+-Inventory management
+-Price updates
+-Order management
+-Sales monitoring 
+
+    Delivery Interface
+-Order information
+-Delivery management
+-Delivery status updates
+
 ### Project Folder Structure
 
 Show the files and folders in your project.
