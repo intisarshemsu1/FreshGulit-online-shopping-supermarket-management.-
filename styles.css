@@ -127,3 +127,6 @@ h2 { color: #176b45; margin-bottom: 20px; }
 
 footer { padding: 25px 5%; }
 footer p { margin-top: 10px; }
+body {
+    background-color: lightyellow;
+}
