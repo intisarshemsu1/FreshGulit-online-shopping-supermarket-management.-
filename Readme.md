@@ -61,7 +61,7 @@ FreshGulit
 - HTML5 — Structure of the website.
 - CSS — Styling, layout, and responsive design.
 - JavaScript — Interactive features and functionality.
-- Git & GitHub — team collaboration.
+- Git & GitHub — team collaboration and code management.
 - Visual Studio Code — Development environment.
 - Grammarly — Grammar checking and writing assistance.(Readme.md)
 
