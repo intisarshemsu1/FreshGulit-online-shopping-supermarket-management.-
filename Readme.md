@@ -30,7 +30,33 @@ Vision: To modernize traditional gulit markets through technology while preservi
 - Deliver orders
 - Update delivery status
 
- Materials Used
+### Project Folder Structure
+
+Show the files and folders in your project.
+
+FreshGulit
+│
+├── index.html
+├── styles.css
+├── script.js
+│
+├── Management Page/
+│   ├── admin.html
+│   ├── admin.css
+│   └── admin.js
+│
+├── Delivery Page/
+│   ├── delivery.html
+│   ├── delivery.css
+│   └── delivery.js
+│
+└── img/
+    ├── Main
+    ├── Management Page
+    ├── Delivery Page
+
+
+#### Materials Used
 
 - HTML5 — Structure of the website.
 - CSS — Styling, layout, and responsive design.
