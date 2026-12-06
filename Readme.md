@@ -64,7 +64,10 @@ FreshGulit
 - Git & GitHub — team collaboration and code management.
 - Visual Studio Code — Development environment.
 - Grammarly — Grammar checking and writing assistance.(Readme.md)
-   *Project Purpose
+
+
+
+   Project Purpose
 FreshGulit demonstrates how web technologies can be used to improve traditional local business operations. By combining customer shopping features with product, inventory, and delivery management, the system provides a foundation for a modern Ethiopian online supermarket.
 
 
