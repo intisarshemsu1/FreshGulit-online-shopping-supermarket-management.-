@@ -32,23 +32,32 @@ Vision: To modernize traditional gulit markets through technology while preservi
 
    Main System Features
   
-      Customer Interface
+      1. Customer Interface
 -Product browsing 
+
 -Grocery categories
+
 -Shopping cart
+
 -Product price display
 
 
-     Administration Interface
+     2. Administration Interface
 -Product management
+
 -Inventory management
+
 -Price updates
+
 -Order management
+
 -Sales monitoring 
 
-    Delivery Interface
+    3. Delivery Interface
 -Order information
+
 -Delivery management
+
 -Delivery status updates
 
 ### Project Folder Structure
