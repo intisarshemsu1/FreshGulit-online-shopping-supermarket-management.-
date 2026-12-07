@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>FreshGulit</title>
+    <title>smart market</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="topbar">
-    <span data-en="Fresh groceries, delivered to your door. Free delivery over 500 ETB"
-          data-am="ትኩስ ሸቀጣሸቀጥ እስከ ደጅዎ! ከ500 ብር በላይ ነፃ ማድረስ">
+    <span data-en="new,fresh & modern items , delivered to your door. Free delivery over 500 ETB"
+          data-am=" ሸቀጣሸቀጥ እስከ ደጅዎ! ከ500 ብር በላይ ነፃ ማድረስ">
         Fresh groceries, delivered to your door. Free delivery over 500 ETB
     </span>
     <select id="language">
@@ -88,6 +88,16 @@
             data-am="ስጋና ዓሳ">
         Meat & Fish
     </button>
+    <button class="category"
+            data-category="beauty"
+            data-en="skincare,makeup,haircare,fragrances,body Care,beauty tools,men's grooming"
+            >skincare,makeup,haircare,fragrances,body Care,beauty tools,men's grooming"</button>
+    <button class="category"
+            data-category="Drinks & beverages"
+            data-en="soft drinks,juices,water,beer,wine,spiritss,enegry drinks">
+            soft drinks,juices,water,beer,wine,spiritss,enegry drinks
+            </button>
+          
 
     <button class="category"
             data-category="Bakery"
@@ -144,16 +154,6 @@
         <h2 data-en="Featured Products" data-am="ተመራጭ ምርቶች">Featured Products</h2>
 
         <div class="products" id="product-list">
-            <article class="product-card" data-category="Produce">
-                <img src="img/banana.jpeg" alt="banana">
-                <div class="product-info">
-                    <h3 data-en="banana" data-am="ሙዝ">banana</h3>
-                    <div class="product-bottom">
-                        <span class="price">80 ETB</span>
-                        <button class="add-button" data-en="+" data-am="+" data-name="banana" data-am-name="ሙዝ" data-price="80">Add+</button>
-                    </div>
-                </div>
-            </article>
 
             <article class="product-card" data-category="Produce">
                 <img src="img/Avocado.jpeg" alt="Avocado">
@@ -161,7 +161,7 @@
                     <h3 data-en="Avocado" data-am="አቮካዶ">Avocado</h3>
                     <div class="product-bottom">
                         <span class="price">120 ETB</span>
-                        <button class="add-button" data-en="+" data-am="+" data-name="Avocado" data-am-name="አቮካዶ" data-price="120">Add+</button>
+                        <button class="add-button" data-en="+" data-am="+" data-name="Avocado" data-am-name="አቮካዶ" data-price="120">+</button>
                     </div>
                 </div>
             </article>
@@ -172,7 +172,7 @@
                     <h3 data-en="Strawberry" data-am="እንጆሪ">Strawberry</h3>
                     <div class="product-bottom">
                         <span class="price">250 ETB</span>
-                        <button class="add-button" data-name="Strawberry" data-am-name="እንጆሪ" data-price="250">Add+</button>
+                        <button class="add-button" data-name="Strawberry" data-am-name="እንጆሪ" data-price="250">+</button>
                     </div>
                 </div>
             </article>
@@ -183,7 +183,7 @@
                     <h3 data-en="Eggs" data-am="እንቁላል">Eggs</h3>
                     <div class="product-bottom">
                         <span class="price">220 ETB</span>
-                        <button class="add-button" data-name="Eggs" data-am-name="እንቁላል" data-price="220">Add+</button>
+                        <button class="add-button" data-name="Eggs" data-am-name="እንቁላል" data-price="220">+</button>
                     </div>
                 </div>
             </article>
@@ -194,7 +194,7 @@
                     <h3 data-en="Pasta" data-am="ፓስታ">Pasta</h3>
                     <div class="product-bottom">
                         <span class="price">150 ETB</span>
-                        <button class="add-button" data-name="Pasta" data-am-name="ፓስታ" data-price="150">Add+</button>
+                        <button class="add-button" data-name="Pasta" data-am-name="ፓስታ" data-price="150">+</button>
                     </div>
                 </div>
             </article>
@@ -205,7 +205,7 @@
                     <h3 data-en="Milk" data-am="ወተት">Milk</h3>
                     <div class="product-bottom">
                         <span class="price">100 ETB</span>
-                        <button class="add-button" data-name="Milk" data-am-name="ወተት" data-price="100">Add+</button>
+                        <button class="add-button" data-name="Milk" data-am-name="ወተት" data-price="100">+</button>
                     </div>
                 </div>
             </article>
@@ -216,7 +216,7 @@
                     <h3 data-en="Parsley" data-am="ፓርሲሌ">Parsley</h3>
                     <div class="product-bottom">
                         <span class="price">40 ETB</span>
-                        <button class="add-button" data-name="Parsley" data-am-name="ፓርሲሌ" data-price="40">Add+</button>
+                        <button class="add-button" data-name="Parsley" data-am-name="ፓርሲሌ" data-price="40">+</button>
                     </div>
                 </div>
             </article>
@@ -227,7 +227,7 @@
                     <h3 data-en="Beef" data-am="የበሬ ሥጋ">Beef</h3>
                     <div class="product-bottom">
                         <span class="price">750 ETB</span>
-                        <button class="add-button" data-name="Beef" data-am-name="የበሬ ሥጋ" data-price="750">Add+</button>
+                        <button class="add-button" data-name="Beef" data-am-name="የበሬ ሥጋ" data-price="750">+</button>
                     </div>
                 </div>
             </article>
@@ -238,7 +238,7 @@
                     <h3 data-en="Chicken" data-am="ዶሮ">Chicken</h3>
                     <div class="product-bottom">
                         <span class="price">450 ETB</span>
-                        <button class="add-button" data-name="Chicken" data-am-name="ዶሮ" data-price="450">Add+</button>
+                        <button class="add-button" data-name="Chicken" data-am-name="ዶሮ" data-price="450">+</button>
                     </div>
                 </div>
             </article>
@@ -249,7 +249,7 @@
                     <h3 data-en="Onions" data-am="ሽንኩርት">Onions</h3>
                     <div class="product-bottom">
                         <span class="price">80 ETB</span>
-                        <button class="add-button" data-name="Onions" data-am-name="ሽንኩርት" data-price="80">Add+</button>
+                        <button class="add-button" data-name="Onions" data-am-name="ሽንኩርት" data-price="80">+</button>
                     </div>
                 </div>
             </article>
@@ -260,7 +260,7 @@
                     <h3 data-en="Tomatoes" data-am="ቲማቲም">Tomatoes</h3>
                     <div class="product-bottom">
                         <span class="price">90 ETB</span>
-                        <button class="add-button" data-name="Tomatoes" data-am-name="ቲማቲም" data-price="90">Add+</button>
+                        <button class="add-button" data-name="Tomatoes" data-am-name="ቲማቲም" data-price="90">+</button>
                     </div>
                 </div>
             </article>
@@ -271,7 +271,7 @@
                     <h3 data-en="Injera" data-am="እንጀራ">Injera</h3>
                     <div class="product-bottom">
                         <span class="price">25 ETB</span>
-                        <button class="add-button" data-name="Injera" data-am-name="እንጀራ" data-price="25">Add+</button>
+                        <button class="add-button" data-name="Injera" data-am-name="እንጀራ" data-price="25">+</button>
                     </div>
                 </div>
             </article>
@@ -282,7 +282,7 @@
                     <h3 data-en="Teff" data-am="ጤፍ">Teff</h3>
                     <div class="product-bottom">
                         <span class="price">180 ETB</span>
-                        <button class="add-button" data-name="Teff" data-am-name="ጤፍ" data-price="180">Add+</button>
+                        <button class="add-button" data-name="Teff" data-am-name="ጤፍ" data-price="180">+</button>
                     </div>
                 </div>
             </article>
@@ -293,11 +293,113 @@
                     <h3 data-en="Berbere" data-am="በርበሬ">Berbere</h3>
                     <div class="product-bottom">
                         <span class="price">120 ETB</span>
-                        <button class="add-button" data-name="Berbere" data-am-name="በርበሬ" data-price="120">Add+</button>
+                        <button class="add-button" data-name="Berbere" data-am-name="በርበሬ" data-price="120">+</button>
                     </div>
                 </div>
             </article>
-
+            <article class="product-card" data-category="beauty">
+                <img src="" alt="sunscreen">
+                <div class="product-info">
+                    <h3 data-en="sunscreen" >sunscreen</h3>
+                    <div class="product-bottom">
+                        <span class="price">2500 ETB</span>
+                        <button class="add-button" data-name="sunscreen" data-price="2500">+</button>
+                   </div>
+                </div>
+            </article>
+             <article class="product-card" data-category="beauty">
+                <img src="" alt="moisturizer">
+                <div class="product-info">
+                    <h3 data-en="moisturizer">moisturizer</h3>
+                    <div class="product-bottom">
+                        <span class="price">1250 ETB</span>
+                        <button class="add-button" data-name="moisturizer" data-price="1250">+</button>
+                   </div>
+                </div>
+            </article>
+             <article class="product-card" data-category="makeup">
+                <img src="" alt="lipstick">
+                <div class="product-info">
+                    <h3 data-en="lipstick">lipstick</h3>
+                    <div class="product-bottom">
+                        <span class="price">3000 ETB</span>
+                        <button class="add-button" data-name="lipstick" data-price="3000">+</button>
+                   </div>
+                </div>
+            </article>
+             <article class="product-card" data-category="makeup">
+                <img src="" alt="lip gloss">
+                <div class="product-info">
+                    <h3 data-en="lip gloss">lip gloss</h3>
+                    <div class="product-bottom">
+                        <span class="price">850 ETB</span>
+                        <button class="add-button" data-name="lip gloss" data-price="850">+</button>
+                        </div>
+                    </div>
+                    </article>
+              <article class="product-card" data-category="haircare">
+                <img src="" alt="shampoo">
+                <div class="product-info">
+                    <h3 data-en="shampoo">shampoo</h3>
+                    <div class="product-bottom">
+                        <span class="price">3500 ETB</span>
+                        <button class="add-button" data-name="shampoo" data-price="3500">+</button>
+                   </div>
+                </div>
+            </article>
+               <article class="product-card" data-category="haircare">
+                <img src="" alt="hair oil">
+                <div class="product-info">
+                    <h3 data-en="hair care">hair oil</h3>
+                    <div class="product-bottom">
+                        <span class="price">1500 ETB</span>
+                        <button class="add-button" data-name="hair oil" data-price="1500">+</button>
+                   </div>
+                </div>
+            </article>
+                <article class="product-card" data-category="fragrances">
+                <img src="" alt="perfume">
+                <div class="product-info">
+                    <h3 data-en="perfume">perfume</h3>
+                    <div class="product-bottom">
+                        <span class="price">3200 ETB</span>
+                        <button class="add-button" data-name="perfume" data-price="3200">+</button>
+                   </div>
+                </div>
+            </article>
+                 <article class="product-card" data-category="fragrances">
+                <img src="" alt="body mist">
+                <div class="product-info">
+                    <h3 data-en="body mist">body mist</h3>
+                    <div class="product-bottom">
+                        <span class="price">2800 ETB</span>
+                        <button class="add-button" data-name="body mist" data-price="2800">+</button>
+                   </div>
+                </div>
+            </article>
+             <article class="product-card" data-category="body Care">
+                <img src="" alt="body lotion">
+                <div class="product-info">
+                    <h3 data-en="body lotion">body lotion</h3>
+                    <div class="product-bottom">
+                        <span class="price">1500 ETB</span>
+                        <button class="add-button" data-name="body lotion" data-price="1500">+</button>
+                   </div>
+                </div>
+            </article> 
+                <article class="product-card" data-category="body care">
+                <img src="" alt="shower gel">
+                <div class="product-info">
+                    <h3 data-en="shower gel">shower gel</h3>
+                    <div class="product-bottom">
+                        <span class="price">3700 ETB</span>
+                        <button class="add-button" data-name="shower gel" data-price="3700">+</button>
+                   </div>
+                </div>
+            </article>         
+                
+                
+            
         </div>
     </section>
 
@@ -327,11 +429,11 @@
 </main>
 
 <footer>
-    <h3>FreshGulit — ፍሬሽጉሊት</h3>
+    <h3>smart market — ፍሬሽጉሊት</h3>
     <p data-en="Fresh groceries for your neighborhood." data-am="ለአካባቢዎ ትኩስ የምግብ ምርቶች።">Fresh groceries for your neighborhood.</p>
     <p>Call us: +251... — ይደውሉልን፦ +251...</p>
     <p data-en="Contact Us" data-am="ያግኙን">Contact Us</p>
-    <p>© 2026 FreshGulit</p>
+    <p>© 2026 smart market</p>
 </footer>
 
 <script src="script.js"></script>
