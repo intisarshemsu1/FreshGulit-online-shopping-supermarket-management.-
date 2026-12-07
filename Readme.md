@@ -1,12 +1,12 @@
-# FreshGulit – Online Supermarket Management System
+# smart market – Online shopping Management System
 
       Project Description
 
-FreshGulit is a web-based online supermarket management system inspired by the traditional Ethiopian gulit market. The project aims to transform traditional neighborhood shopping into a modern, technology-based shopping experience by bringing local grocery shopping to the digital world.
+smart market is a web-based online shopping management system inspired by the traditional Ethiopian merkato market. The project aims to transform traditional neighborhood shopping into a modern, technology-based shopping experience by bringing local grocery shopping to the digital world.
 
 The system allows customers to browse grocery products, view prices, search for items, add products to their shopping cart, and place orders online. It also provides the shop owner with tools to manage products, inventory, prices, and orders more efficiently.
 
-FreshGulit combines the familiarity and convenience of traditional local markets with the advantages of modern technology, making shopping easier, faster, more organized, and accessible to customers through the internet.
+smart market combines the familiarity and convenience of traditional local markets with the advantages of modern technology, making shopping easier, faster, more organized, and accessible to customers through the internet.
 
 This System contributes primarily to the administrative and inventory management side of operations. It focuses on making it easier for administrators to manage products and monitor available stock. The system is responsible for adding new products, updating product information, removing unavailable items, managing product quantities, and organizing customer order information. HTML is used to build the admin pages, CSS to enhance their appearance, and JavaScript to make the management features interactive. The goal is to help administrators manage daily activities more easily and keep product information organized.
 
@@ -64,7 +64,7 @@ Vision: To modernize traditional gulit markets through technology while preservi
 
 Show the files and folders in your project.
 
-FreshGulit
+smart market
 │
 ├── index.html
 ├── styles.css
@@ -99,7 +99,7 @@ FreshGulit
 
   Project Purpose
 
-FreshGulit demonstrates how web technologies can be used to improve traditional local business operations. By combining customer shopping features with product, inventory, and delivery management, the system provides a foundation for a modern Ethiopian online supermarket.
+smart market demonstrates how web technologies can be used to improve traditional local business operations. By combining customer shopping features with product, inventory, and delivery management, the system provides a foundation for a modern Ethiopian online supermarket.
 
 
 ### Project Contributors
