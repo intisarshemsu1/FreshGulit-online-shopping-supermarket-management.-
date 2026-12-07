@@ -201,4 +201,69 @@ body {
     border-radius: 7px;
     letter-spacing: 2px;
     font-size: 20px;
+
+
+.account-section {
+    padding: 50px 20px;
+    background: #f5f8f2;
+}
+
+.account-box {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.account-box h2 {
+    color: #176b45;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.account-box p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.account-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.account-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #176b45;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.account-box label {
+    display: block;
+    margin: 12px 0 5px;
+}
+
+.account-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#account-submit {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #176b45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
 }
