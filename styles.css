@@ -134,4 +134,71 @@ footer { padding: 25px 5%; }
 footer p { margin-top: 10px; }
 body {
     background-color: lightyellow;
+}body {
+    background-color: lightyellow;
+}
+
+/* DISCOUNT PART */
+
+.discount-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.discount-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.discount-card h3 {
+    margin: 15px 0;
+    color: #176b45;
+}
+
+.discount-badge {
+    display: inline-block;
+    background: #e63946;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.old-price {
+    color: #888;
+    text-decoration: line-through;
+    margin-bottom: 8px;
+}
+
+.new-price {
+    color: #176b45;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.promo-code {
+    background: white;
+    border: 2px dashed #176b45;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.promo-code strong {
+    display: inline-block;
+    background: #176b45;
+    color: white;
+    padding: 12px 25px;
+    margin: 15px 0;
+    border-radius: 7px;
+    letter-spacing: 2px;
+    font-size: 20px;
 }
