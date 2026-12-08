@@ -1,8 +1,8 @@
-# smart market – Online shopping Management System
+# Fresh Gulit – Online shopping Management System
 
       Project Description
 
-smart market is a web-based online shopping management system inspired by the traditional Ethiopian merkato market. The project aims to transform traditional neighborhood shopping into a modern, technology-based shopping experience by bringing local grocery shopping to the digital world.
+Fresh Gulit is a web-based online shopping management system inspired by the traditional Ethiopian merkato market. The project aims to transform traditional neighborhood shopping into a modern, technology-based shopping experience by bringing local grocery shopping to the digital world.
 
 The system allows customers to browse grocery products, view prices, search for items, add products to their shopping cart, and place orders online. It also provides the shop owner with tools to manage products, inventory, prices, and orders more efficiently.
 
