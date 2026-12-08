@@ -1,1 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - FreshGulit</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f4f4; 
+            padding: 20px; 
+        }
+        
+        
+        .nav-links { margin-bottom: 20px; }
+        .nav-links a { margin-right: 15px; text-decoration: none; color: #333; font-weight: bold; }
+        .nav-links a:hover { color: #176b45; }
 
+        .admin-box { 
+            border: 2px solid #176b45; 
+            padding: 20px; 
+            margin: 20px auto; 
+            background-color: white; 
+            width: 400px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Form Elements */
+        .admin-box label { 
+            display: block; 
+            font-weight: bold; 
+            margin-top: 10px; 
+        }
+        
+        .admin-box input, .admin-box select { 
+            width: 100%; 
+            padding: 10px; 
+            margin-top: 5px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+        }
+        
+        .admin-box button { 
+            margin-top: 15px; 
+            padding: 10px; 
+            background-color: #176b45; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        .admin-box button:hover { background-color: #115233; }
+        
+      
+        .error { color: #dc2626; font-size: 14px; margin-top: 10px; font-weight: bold; }
+        .success { color: #16a34a; font-size: 14px; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    
+    <div class="nav-links">
+        <a href="index.html">← Back to Store</a>
+        <a href="delivery.html">Delivery Dashboard</a>
+    </div>
+
+    <div class="admin-box">
+        <h2>Admin Dashboard</h2>
+        <p>Add a new product to the supermarket inventory.</p>
+        
+        <form id="product-form">
+            <label for="p-name">Product Name:</label>
+            <input type="text" id="p-name" name="p-name" placeholder="e.g. Notebook">
+
+            <label for="p-price">Price (ETB):</label>
+            <input type="number" id="p-price" name="p-price" placeholder="e.g. 50">
+
+            <label for="p-category">Category:</label>
+            <select id="p-category">
+                <option value="Produce">Produce</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Household">Household</option>
+                <option value="School">School</option>
+                <option value="Electronics">Electronics</option>
+            </select>
+
+            <button type="submit">Add Product</button>
+        </form>
+        
+       
+        <p id="form-feedback"></p>
+    </div>
+
+    
+    <script>
+       
+        const productForm = document.getElementById("product-form");
+        const nameInput = document.getElementById("p-name");
+        const feedback = document.getElementById("form-feedback");
+
+    
+        productForm.addEventListener("submit", (event) => {
+          
+            event.preventDefault(); 
+
+           
+            const productName = nameInput.value.trim();
+
+
+            if (productName.length < 3) {
+                feedback.textContent = "Error: Product name must be at least 3 characters.";
+                feedback.className = "error";
+                nameInput.focus(); 
+                return; 
+            }
+
+            
+            feedback.textContent = 'Success! ${productName} has been added to the system.';
+            feedback.className = "success";
+            
+            
+            productForm.reset();
+        });
+    </script>
+</body>
+</html>
