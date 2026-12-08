@@ -60,7 +60,7 @@ Vision: To modernize traditional gulit markets through technology while preservi
 
 -Delivery status updates
 
-### Project Folder Structure
+ Project folder
 
 Show the files and folders in your project.
 
