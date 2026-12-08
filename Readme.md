@@ -64,7 +64,8 @@ Vision: To modernize traditional gulit markets through technology while preservi
 
 Show the files and folders in your project.
 
-smart market
+FreshGulit Market
+
 │
 ├── index.html
 ├── styles.css
