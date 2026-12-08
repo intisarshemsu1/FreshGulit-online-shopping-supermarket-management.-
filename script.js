@@ -56,3 +56,28 @@ function removeFromCart(index) {
 }
 
 updateCart();
+const categoryButtons = document.querySelectorAll(".category");
+const allProducts = document.querySelectorAll(".product-card");
+
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        
+        categoryButtons.forEach(btn => btn.classList.remove("active"));
+       
+        button.classList.add("active");
+
+        const selectedCategory = button.getAttribute("data-category");
+
+        
+        allProducts.forEach(product => {
+            const productCategory = product.getAttribute("data-category");
+            
+            if (selectedCategory === "All" || productCategory === selectedCategory) {
+                product.style.display = "block";
+            } else {
+                product.style.display = "none"; 
+            }
+        });
+    });
+});
+
