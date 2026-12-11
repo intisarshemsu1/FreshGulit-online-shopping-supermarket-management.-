@@ -2,3 +2,247 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshGulit | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Fresh<span>Gulit</span></h2>
+            <p>Management System</p>
+        </div>
+
+        <nav>
+            <button class="nav-link active" data-section="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-section="products">
+                Products
+            </button>
+
+            <button class="nav-link" data-section="inventory">
+                Inventory
+            </button>
+
+            <button class="nav-link" data-section="orders">
+                Orders
+            </button>
+
+            <button class="nav-link" data-section="sales">
+                Sales
+            </button>
+        </nav>
+
+        <a href="../index.html" class="logout">Back to Store</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p>Welcome to FreshGulit Management</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>Administrator</span>
+                <div class="profile-icon">A</div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="content-section active">
+
+            <h2>Overview</h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Products</p>
+                    <h2 id="total-products">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Orders</p>
+                    <h2 id="total-orders">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Sales</p>
+                    <h2 id="total-sales">0 ETB</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Low Stock Products</p>
+                    <h2 id="low-stock">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Recent Activity</h3>
+                <p>Manage your supermarket products and orders from the sidebar.</p>
+            </div>
+
+        </section>
+
+        <section id="products" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Product Management</h2>
+                    <p>Add, update and remove supermarket products.</p>
+                </div>
+
+                <button class="primary-button" id="show-form">
+                    + Add Product
+                </button>
+            </div>
+
+            <form id="product-form" class="product-form hidden">
+
+                <h3 id="form-title">Add New Product</h3>
+
+                <label>Product Name</label>
+                <input type="text" id="product-name" required>
+
+                <label>Price (ETB)</label>
+                <input type="number" id="product-price" min="0.01" step="0.01" required>
+
+                <label>Category</label>
+                <select id="product-category" required>
+                    <option value="">Select Category</option>
+                    <option>Fruits</option>
+                    <option>Vegetables</option>
+                    <option>Dairy</option>
+                    <option>Meat</option>
+                    <option>Bakery</option>
+                    <option>Drinks</option>
+                    <option>Snacks</option>
+                    <option>Household</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Stock Quantity</label>
+                <input type="number" id="product-stock" min="0" required>
+
+                <label>Image URL</label>
+                <input type="url" id="product-image" placeholder="https://example.com/image.jpg">
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-button">Save Product</button>
+                    <button type="button" id="cancel-form" class="secondary-button">Cancel</button>
+                </div>
+
+            </form>
+
+            <div class="panel">
+                <input type="search" id="product-search" placeholder="Search products...">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="product-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="inventory" class="content-section">
+
+            <h2>Inventory Management</h2>
+            <p>Monitor available products and stock quantities.</p>
+
+            <div class="panel table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Available Stock</th>
+                            <th>Stock Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventory-list"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <section id="orders" class="content-section">
+
+            <h2>Order Management</h2>
+            <p>View customer orders and update their status.</p>
+
+            <div class="panel table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="order-list"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <section id="sales" class="content-section">
+
+            <h2>Sales Monitoring</h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Revenue</p>
+                    <h2 id="sales-revenue">0 ETB</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed Orders</p>
+                    <h2 id="completed-orders">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Sales Information</h3>
+                <p>Revenue is calculated from completed orders.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>
