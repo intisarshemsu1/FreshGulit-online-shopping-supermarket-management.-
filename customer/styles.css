@@ -1,4 +1,4 @@
-/* --- BASE STYLES --- */
+
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
 body { background-color: #f4f4f4; color: #333; transition: background-color 0.3s, color 0.3s; }
 .container { width: 90%; max-width: 1200px; margin: 0 auto; }
@@ -7,7 +7,7 @@ body { background-color: #f4f4f4; color: #333; transition: background-color 0.3s
 .brand { font-size: 24px; font-weight: bold; color: #176b45; text-decoration: none; }
 #search { padding: 10px; width: 40%; border: 1px solid #ccc; border-radius: 20px; }
 
-/* --- DARK MODE --- */
+
 body.dark-mode { background-color: #121212; color: #e0e0e0; }
 body.dark-mode .header-main { background-color: #1e1e1e; border-bottom: 1px solid #333; }
 body.dark-mode .product-card { background-color: #2d2d2d; border-color: #444; }
@@ -17,7 +17,7 @@ body.dark-mode .category { background-color: #333; color: white; border-color: #
 body.dark-mode table { color: #e0e0e0; }
 body.dark-mode td { border-bottom: 1px solid #444; }
 
-/* --- COMPONENTS --- */
+
 #categories { margin: 20px 0; }
 .category-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .category { padding: 8px 15px; background-color: white; border: 1px solid #ccc; border-radius: 20px; cursor: pointer; transition: 0.2s; }
@@ -34,11 +34,9 @@ body.dark-mode td { border-bottom: 1px solid #444; }
 .wishlist-btn { position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 20px; cursor: pointer; transition: transform 0.2s; }
 .wishlist-btn:hover { transform: scale(1.3); }
 
-/* --- CART --- */
 .cart { background-color: white; border: 2px solid #176b45; border-radius: 8px; padding: 20px; margin-bottom: 40px; transition: background-color 0.3s; }
 .cart h2, .cart h3 { color: #176b45; margin-bottom: 10px; }
 #checkout-form label, #login-form label { display: block; margin-top: 10px; font-weight: bold; }
 #checkout-form input, #login-form input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
 
-/* --- FOOTER --- */
 footer { background-color: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
