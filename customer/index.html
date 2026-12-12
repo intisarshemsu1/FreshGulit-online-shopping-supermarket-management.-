@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fresh Gulit - Home</title>
     <style>
-        /* --- Global & Box Model (Image 20) --- */
+      
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial, sans-serif; background: #f4f6f8; color: #1f2937; margin: 20px; padding-bottom: 80px; }
 
-        /* --- Page Layout (Images 12 & 13) --- */
+        
         #page { border: 2px solid #555; padding: 15px; width: 100%; display: flex; flex-direction: column; flex: 1; }
         #header { border: 2px solid #555; padding: 15px; margin-bottom: 15px; text-align: center; }
         #nav { background-color: lightblue; border: 2px dashed #999; padding: 15px; margin-top: 15px; }
@@ -19,12 +19,11 @@
         #sidebar { background-color: lightslategray; flex: 1; border: 2px solid #555; padding: 15px; }
         #footer { border: 2px solid #555; padding: 15px; margin: 10px; width: 100%; position: fixed; bottom: 0; left: 0; background-color: white; }
 
-        /* --- Card & Grid Layout (Image 20) --- */
+     
         .wrap { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
         h2 { font-size: 17px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e5e7eb; }
 
-        /* --- CSS Animation (Image 17) --- */
         .animate {
             width: 100%; height: 80px; background-color: red; position: relative; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; border-radius: 8px;
             animation-name: example; animation-duration: 4s; animation-iteration-count: infinite;
@@ -37,7 +36,7 @@
             100% { background-color: red; color: white; }
         }
 
-        /* --- Form Styling (Image 20) --- */
+  
         form { display: flex; flex-direction: column; gap: 12px; }
         label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 4px; color: #374151; }
         input[type="text"] { width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; background: #f8fafc; }
@@ -66,7 +65,7 @@
             <div id="content">
                 <h2>Available Products</h2>
                 
-                <!-- Products will be injected here by JS -->
+              
                 <div class="wrap" id="product-list" style="max-width: 100%;"></div>
             </div>
 
@@ -83,9 +82,8 @@
         <div id="footer">Copyright 2026 - Fresh Gulit Market</div>
     </div>
 
-    <!-- JavaScript from Teacher's Images (1 & 4) -->
     <script>
-        // Image 1: Variables & Data Types
+ 
         const appName = "Fresh Gulit";
         const isLoggedIn = true;
         const user = { name: "Maya", role: "Customer" };
@@ -98,21 +96,20 @@
             isArray: Array.isArray(tags)
         });
 
-        // Image 4: Arrays & Loops (Modified for Products)
+        
         const items = ["Fresh Tomatoes (1kg)", "Bananas", "Cherries", "Traditional Dabo"];
-        const prices = [50, 40, 120, 30]; // Added prices for the cart later
+        const prices = [50, 40, 120, 30]; 
         let stock = [4, 1, 6, 2];
 
-        // Image 4: While loop (Restocking logic)
+       
         let restockIndex = 0;
         while (restockIndex < stock.length) {
             if (stock[restockIndex] < 3) {
-                stock[restockIndex] += 5; // Restock
+                stock[restockIndex] += 5;
             }
             restockIndex++;
         }
 
-        // Image 4: For loop to generate HTML
         let productHTML = "";
         for (let i = 0; i < items.length; i++) {
             productHTML += `
@@ -125,10 +122,10 @@
             `;
         }
 
-        // Output to page
+     
         document.getElementById("product-list").innerHTML = productHTML;
 
-        // Console log exactly as Image 4
+       
         let summary = "";
         for (let i = 0; i < items.length; i++) {
             summary += items[i] + " (" + stock[i] + ") ";
