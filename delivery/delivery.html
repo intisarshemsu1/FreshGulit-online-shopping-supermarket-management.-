@@ -1,1 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Dashboard</title>
+    <link rel="stylesheet" href="delivery.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Smart Market</h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#orders">My Deliveries</a>
+            <a href="#history">Delivery History</a>
+            <a href="#profile">My Profile</a>
+            <a href="#">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Delivery Dashboard</h1>
+
+            <div class="profile" id="profile">
+                <div class="avatar">D</div>
+                <span>Delivery Person</span>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <div>
+                <h2>Welcome Back, David!</h2>
+                <p>Here is your delivery activity for today.</p>
+            </div>
+            <div class="welcome-icon">🚴</div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📦</div>
+                <h3>Assigned Orders</h3>
+                <p>08</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <h3>Pending Deliveries</h3>
+                <p>03</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <h3>Delivered Orders</h3>
+                <p>05</p>
+            </div>
+
+        </section>
+
+        <!-- My Deliveries -->
+        <section class="orders-section" id="orders">
+
+            <h2>My Deliveries</h2>
+
+            <div class="order-card">
+
+                <div class="order-header">
+                    <h3>Order #1001</h3>
+                    <span class="status delivering">
+                        Out for Delivery
+                    </span>
+                </div>
+
+                <div class="order-info">
+                    <p><strong>Customer:</strong> Abebe Kebede</p>
+                    <p><strong>Phone:</strong> 0912345678</p>
+                    <p><strong>Address:</strong> Bole, Addis Ababa</p>
+                    <p><strong>Total:</strong> 510 ETB</p>
+                </div>
+
+                <div class="order-details">
+                    <div>
+                        <h4>Products</h4>
+                        <p>Coca-Cola × 2</p>
+                        <p>Shampoo × 1</p>
+                        <p>Juice × 1</p>
+                    </div>
+
+                    <button class="details-btn">
+                        View Details
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="order-card">
+
+                <div class="order-header">
+                    <h3>Order #1002</h3>
+                    <span class="status pending">Assigned</span>
+                </div>
+
+                <div class="order-info">
+                    <p><strong>Customer:</strong> Hana Bekele</p>
+                    <p><strong>Phone:</strong> 0923456789</p>
+                    <p><strong>Address:</strong> Saris, Addis Ababa</p>
+                    <p><strong>Total:</strong> 350 ETB</p>
+                </div>
+
+                <div class="order-details">
+                    <div>
+                        <h4>Products</h4>
+                        <p>Shampoo × 1</p>
+                        <p>Body Lotion × 1</p>
+                    </div>
+
+                    <button class="details-btn">
+                        View Details
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Delivery History -->
+        <section class="history-section" id="history">
+
+            <h2>Delivery History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>#0998</td>
+                        <td>Meron Ali</td>
+                        <td>Piassa</td>
+                        <td>Dec 08</td>
+                        <td class="delivered">Delivered</td>
+                    </tr>
+
+                    <tr>
+                        <td>#0997</td>
+                        <td>Samuel Tesfaye</td>
+                        <td>Mexico</td>
+                        <td>Dec 08</td>
+                        <td class="delivered">Delivered</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <footer>
+            <p>© 2026 Smart Market. Delivery Management System.</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
