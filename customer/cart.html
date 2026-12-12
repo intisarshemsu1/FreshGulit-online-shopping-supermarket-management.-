@@ -15,7 +15,6 @@
         #sidebar { background-color: lightslategray; flex: 1; border: 2px solid #555; padding: 15px; }
         #footer { border: 2px solid #555; padding: 15px; margin: 10px; width: 100%; position: fixed; bottom: 0; left: 0; background-color: white; }
 
-        /* Table Styling (Image 7) */
         .table2 { width: 100%; margin: 20px auto; border-collapse: separate; border-spacing: 5px; background-color: #ddd; border: 3px solid black; }
         .table2 th { background-color: darkgreen; color: white; padding: 15px; text-align: center; }
         .table2 td { background-color: white; padding: 15px; text-align: center; border: 1px solid black; }
@@ -39,7 +38,6 @@
         <div class="main-container">
             <div id="content">
                 <table class="table2" id="cart-table">
-                    <!-- JS will fill this -->
                     <tr>
                         <th>Product</th>
                         <th>Price (ETB)</th>
@@ -57,25 +55,24 @@
         <div id="footer">Copyright 2026 - Fresh Gulit Market</div>
     </div>
 
-    <!-- JavaScript from Teacher's Image 2 -->
+   
     <script>
-        // Image 2: Math Operators
-        var pricePerItem = 50; // Tomatoes
+      
+        var pricePerItem = 50; 
         var quantity = 2;
         
-        // Math operations exactly as taught
-        var addition = pricePerItem + 30; // Adding another item
-        var multiplication = pricePerItem * quantity; // Total for tomatoes
+        
+        var addition = pricePerItem + 30; 
+        var multiplication = pricePerItem * quantity; 
         var trueDivision = multiplication / 2; 
-        var floorDivision = Math.floor(10 / 3); // Using Math.floor as shown in Image 3 (Teacher's Image 2 had a slight JS error with //)
+        var floorDivision = Math.floor(10 / 3); 
         var modulus = 10 % 3;
         var exponentiation = 2 ** 3;
         
-        // Comparisons
         var isGreater = multiplication > 100;
         var isEqual = multiplication == 100;
 
-        // Output to sidebar
+        
         document.getElementById("math-output").innerHTML = `
             <p><strong>Item Price:</strong> ${pricePerItem}</p>
             <p><strong>Quantity:</strong> ${quantity}</p>
@@ -84,7 +81,7 @@
             <p><strong>Modulus (Remainder):</strong> ${modulus}</p>
         `;
 
-        // Output to table
+    
         let tableHTML = `
             <tr>
                 <td>Fresh Tomatoes</td>
