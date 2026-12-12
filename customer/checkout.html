@@ -15,7 +15,7 @@
         #sidebar { background-color: lightslategray; flex: 1; border: 2px solid #555; padding: 15px; }
         #footer { border: 2px solid #555; padding: 15px; position: fixed; bottom: 0; left: 0; background-color: white; width: 100%;}
 
-        /* Form Styles (Image 20) */
+     
         .wrap { max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 20px; }
         .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
         form { display: flex; flex-direction: column; gap: 12px; }
@@ -67,10 +67,10 @@
         <div id="footer">Copyright 2026 - Fresh Gulit Market</div>
     </div>
 
-    <!-- JavaScript from Teacher's Image 3 -->
+ 
     <script>
-        // Image 3: Function Declaration
-        let seconds = 10000; // Estimated delivery time in seconds
+
+        let seconds = 10000;
         
         function time_format(seconds){
             var hour = Math.floor(seconds / 3600);
@@ -80,23 +80,23 @@
             return report;
         }
 
-        // Image 3: Function Expression
+       
         const calculatePoints = function (seconds) {
             return time_format(seconds);
         };
 
-        // Image 3: Arrow Function
+      
         const only_minute = (seconds) => {
             const minutes = Math.floor(seconds / 60);
             return minutes;
         };
 
-        // Image 3: Function accepting a callback
+      
         function runTask(seconds) {
             const timeText = time_format(seconds);
             const minute = only_minute(seconds);
             
-            // Inject into HTML
+       
             document.getElementById("delivery-time").innerHTML = `
                 <p>Your order will arrive in:</p>
                 <h3 style="color: #2563eb;">${minute} minutes</h3>
@@ -105,8 +105,8 @@
             console.log(`${seconds} seconds is the same as ${timeText} or only ${minute} minutes`);
         }
 
-        // Call the function
-        runTask(10000); // 10,000 seconds = approx 166 minutes
+   
+        runTask(10000);
 
     </script>
 </body>
