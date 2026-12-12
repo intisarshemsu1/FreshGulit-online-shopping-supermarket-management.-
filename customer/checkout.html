@@ -2,112 +2,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Fresh Gulit - Checkout</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 20px; padding-bottom: 80px; }
-        #page { border: 2px solid #555; padding: 15px; display: flex; flex-direction: column; }
-        #header { border: 2px solid #555; padding: 15px; margin-bottom: 15px; text-align: center; }
-        #nav { background-color: lightblue; border: 2px dashed #999; padding: 15px; margin-top: 15px; }
-        #nav a { margin-right: 15px; text-decoration: none; color: black; font-weight: bold; }
-        .main-container { background-color: lightcyan; display: flex; gap: 15px; margin-bottom: 15px; }
-        #content { background-color: lightpink; flex: 3; border: 2px solid #555; padding: 15px; }
-        #sidebar { background-color: lightslategray; flex: 1; border: 2px solid #555; padding: 15px; }
-        #footer { border: 2px solid #555; padding: 15px; position: fixed; bottom: 0; left: 0; background-color: white; width: 100%;}
-
-     
-        .wrap { max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-        form { display: flex; flex-direction: column; gap: 12px; }
-        label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 4px; color: #374151; }
-        input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
-        input:focus, select:focus, textarea:focus { outline: none; background: #fff; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
-        fieldset { border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px 10px; background: #fafbfd; }
-        legend { padding: 0 6px; font-weight: 600; color: #334155; }
-        .inline { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; cursor: pointer; }
-        button { background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-        
-        @media (max-width: 768px) { .main-container { flex-direction: column; } }
-    </style>
+    <title>Checkout - FreshGulit</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <header class="container">
+        <div class="header-main">
+            <a class="brand" href="index.html">🌿 FreshGulit</a>
+            <a href="cart.html" style="text-decoration: none; color: inherit; font-weight: bold;">← Back to Cart</a>
+        </div>
+    </header>
 
-    <div id="page">
-        <div id="header"><h1>Checkout</h1></div>
-        <div id="nav">
-            <a href="index.html">Home</a>
-            <a href="cart.html">Shopping Cart</a>
-            <a href="checkout.html">Checkout</a>
+    <main class="container">
+        <h2 style="margin: 30px 0; color: #176b45;">Place Your Order</h2>
+
+        <div class="cart">
+            <h3>Order Summary</h3>
+            <div id="checkout-items" style="margin: 15px 0; color: #555;"></div>
+            <hr style="border: 1px solid #ddd; margin: 15px 0;">
+            <h3>Total: <span id="checkout-total">0</span> ETB</h3>
         </div>
 
-        <div class="main-container">
-            <div id="content">
-                <div class="wrap">
-                    <div class="card">
-                        <h2>Delivery Information</h2>
-                        <form action="#" method="get">
-                            <div><label>Full Name</label><input type="text" placeholder="Jane Doe" required /></div>
-                            <div><label>Address</label><textarea rows="2" placeholder="Addis Ababa..." required></textarea></div>
-                            <fieldset>
-                                <legend>Payment Method</legend>
-                                <label class="inline"><input type="radio" name="payment" checked /> Cash</label>
-                                <label class="inline"><input type="radio" name="payment" /> Telebirr</label>
-                            </fieldset>
-                            <button type="submit">Place Order</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            
-            <div id="sidebar">
-                <h2>Delivery Estimate</h2>
-                <div id="delivery-time" style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;"></div>
-            </div>
+        <div class="cart">
+            <h3>Delivery Information</h3>
+            <form id="checkout-form">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required placeholder="Abebe Kebede">
+                
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" required placeholder="0911223344">
+                
+                <label for="address">Address:</label>
+                <input type="text" id="address" required placeholder="Bole, Addis Ababa">
+                
+                <button type="submit" style="background-color: #176b45; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; border-radius: 5px; margin-top: 15px; cursor: pointer;">Confirm Order</button>
+            </form>
         </div>
-        <div id="footer">Copyright 2026 - Fresh Gulit Market</div>
-    </div>
+    </main>
 
- 
-    <script>
-
-        let seconds = 10000;
-        
-        function time_format(seconds){
-            var hour = Math.floor(seconds / 3600);
-            var minutes = Math.floor((seconds % 3600) / 60);
-            var secs = (seconds % 3600) % 60;
-            var report = `[${hour} hours, ${minutes} minutes and, ${secs} seconds]`;
-            return report;
-        }
-
-       
-        const calculatePoints = function (seconds) {
-            return time_format(seconds);
-        };
-
-      
-        const only_minute = (seconds) => {
-            const minutes = Math.floor(seconds / 60);
-            return minutes;
-        };
-
-      
-        function runTask(seconds) {
-            const timeText = time_format(seconds);
-            const minute = only_minute(seconds);
-            
-       
-            document.getElementById("delivery-time").innerHTML = `
-                <p>Your order will arrive in:</p>
-                <h3 style="color: #2563eb;">${minute} minutes</h3>
-                <p style="font-size: 12px; color: #666;">Exact time: ${timeText}</p>
-            `;
-            console.log(`${seconds} seconds is the same as ${timeText} or only ${minute} minutes`);
-        }
-
-   
-        runTask(10000);
-
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
