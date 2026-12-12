@@ -2,107 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Fresh Gulit - Cart</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 20px; padding-bottom: 80px; }
-        #page { border: 2px solid #555; padding: 15px; width: 100%; display: flex; flex-direction: column; }
-        #header { border: 2px solid #555; padding: 15px; margin-bottom: 15px; text-align: center; }
-        #nav { background-color: lightblue; border: 2px dashed #999; padding: 15px; margin-top: 15px; }
-        #nav a { margin-right: 15px; text-decoration: none; color: black; font-weight: bold; }
-        .main-container { background-color: lightcyan; display: flex; gap: 15px; margin-bottom: 15px; }
-        #content { background-color: lightpink; flex: 3; border: 2px solid #555; padding: 15px; }
-        #sidebar { background-color: lightslategray; flex: 1; border: 2px solid #555; padding: 15px; }
-        #footer { border: 2px solid #555; padding: 15px; margin: 10px; width: 100%; position: fixed; bottom: 0; left: 0; background-color: white; }
-
-        .table2 { width: 100%; margin: 20px auto; border-collapse: separate; border-spacing: 5px; background-color: #ddd; border: 3px solid black; }
-        .table2 th { background-color: darkgreen; color: white; padding: 15px; text-align: center; }
-        .table2 td { background-color: white; padding: 15px; text-align: center; border: 1px solid black; }
-        .table2 tr:hover td { background-color: lightgreen; }
-
-        .btn { background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 15px;}
-        
-        @media (max-width: 768px) { .main-container { flex-direction: column; } }
-    </style>
+    <title>Your Cart - FreshGulit</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <div id="page">
-        <div id="header"><h1>Your Shopping Cart</h1></div>
-        <div id="nav">
-            <a href="index.html">Home</a>
-            <a href="cart.html">Shopping Cart</a>
-            <a href="checkout.html">Checkout</a>
+    <header class="container">
+        <div class="header-main">
+            <a class="brand" href="index.html">🌿 FreshGulit</a>
+            <a href="index.html" style="text-decoration: none; color: inherit; font-weight: bold;">← Back to Store</a>
         </div>
+    </header>
 
-        <div class="main-container">
-            <div id="content">
-                <table class="table2" id="cart-table">
-                    <tr>
-                        <th>Product</th>
-                        <th>Price (ETB)</th>
-                        <th>Quantity</th>
-                        <th>Total</th>
-                    </tr>
-                </table>
-                <a href="checkout.html" class="btn">Proceed to Checkout</a>
+    <main class="container">
+        <h2 style="margin: 30px 0; color: #176b45;">Your Shopping Cart</h2>
+        <div class="cart">
+            <div id="cart-items" style="margin-bottom: 20px;"></div>
+            <hr style="border: 1px solid #ddd; margin: 15px 0;">
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="text" id="promo-input" placeholder="Promo Code (FRESH10)" style="padding: 10px; flex: 1; border: 1px solid #ccc; border-radius: 5px;">
+                <button onclick="applyPromo()" style="background: #333; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Apply</button>
             </div>
-            <div id="sidebar">
-                <h2>Calculation Details</h2>
-                <div id="math-output" style="background: white; padding: 10px; margin-top: 10px; border-radius: 5px; font-size: 14px;"></div>
-            </div>
+
+            <h3>Total: <span id="total">0</span> ETB</h3>
+            <a href="checkout.html">
+                <button style="margin-top: 15px; background-color: #176b45; color: white; padding: 12px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%;">Proceed to Checkout</button>
+            </a>
         </div>
-        <div id="footer">Copyright 2026 - Fresh Gulit Market</div>
+    </main>
+    
+    <div id="toast" style="position: fixed; bottom: 20px; right: 20px; background: #176b45; color: white; padding: 15px 25px; border-radius: 5px; display: none; z-index: 9999; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+        Notification
     </div>
 
-   
-    <script>
-      
-        var pricePerItem = 50; 
-        var quantity = 2;
-        
-        
-        var addition = pricePerItem + 30; 
-        var multiplication = pricePerItem * quantity; 
-        var trueDivision = multiplication / 2; 
-        var floorDivision = Math.floor(10 / 3); 
-        var modulus = 10 % 3;
-        var exponentiation = 2 ** 3;
-        
-        var isGreater = multiplication > 100;
-        var isEqual = multiplication == 100;
-
-        
-        document.getElementById("math-output").innerHTML = `
-            <p><strong>Item Price:</strong> ${pricePerItem}</p>
-            <p><strong>Quantity:</strong> ${quantity}</p>
-            <p><strong>Total (Price * Qty):</strong> ${multiplication}</p>
-            <p><strong>Total > 100 ETB?</strong> ${isGreater}</p>
-            <p><strong>Modulus (Remainder):</strong> ${modulus}</p>
-        `;
-
-    
-        let tableHTML = `
-            <tr>
-                <td>Fresh Tomatoes</td>
-                <td>${pricePerItem}</td>
-                <td>${quantity}</td>
-                <td>${multiplication}</td>
-            </tr>
-            <tr>
-                <td>Traditional Dabo</td>
-                <td>30</td>
-                <td>1</td>
-                <td>30</td>
-            </tr>
-            <tr>
-                <td colspan="3"><strong>Grand Total</strong></td>
-                <td><strong>${multiplication + 30}</strong></td>
-            </tr>
-        `;
-        document.getElementById("cart-table").innerHTML += tableHTML;
-        
-        console.log("Math Test Addition:", addition);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
