@@ -1,4 +1,4 @@
-// --- 1. SETUP ---
+
 let cartItems = JSON.parse(localStorage.getItem("freshCart")) || [];
 let wishlistItems = JSON.parse(localStorage.getItem("freshWishlist")) || [];
 let recentlyViewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
@@ -10,7 +10,6 @@ const cartItemsDiv = document.getElementById("cart-items");
 const totalSpan = document.getElementById("total");
 const allProducts = document.querySelectorAll(".product-card");
 
-// --- 2. TOAST NOTIFICATION FUNCTION ---
 function showToast(message) {
     const toast = document.getElementById("toast");
     if (!toast) return;
@@ -19,7 +18,6 @@ function showToast(message) {
     setTimeout(() => { toast.style.display = "none"; }, 3000);
 }
 
-// --- 3. ADD TO CART (With Quantity Logic) ---
 addToCartButtons.forEach((button) => {
     button.addEventListener("click", () => {
         const name = button.getAttribute("data-name");
@@ -36,8 +34,6 @@ addToCartButtons.forEach((button) => {
         showToast(name + " added to cart!");
     });
 });
-
-// --- 4. UPDATE CART (With +/- Buttons) ---
 function updateCart() {
     localStorage.setItem("freshCart", JSON.stringify(cartItems));
     
@@ -100,7 +96,6 @@ function applyPromo() {
     }
 }
 
-// --- 5. SEARCH, SORT, FILTER ---
 const categoryButtons = document.querySelectorAll(".category");
 categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -142,7 +137,6 @@ if (searchInput) {
     });
 }
 
-// --- 6. RECENTLY VIEWED & MODAL ---
 function showDetails(name, price, image) {
     const modal = document.getElementById("product-modal");
     if (!modal) return;
@@ -186,7 +180,6 @@ function renderRecentlyViewed() {
     }
 }
 
-// --- 7. WISHLIST ---
 function addToWishlist(name, price, image) {
     const exists = wishlistItems.find(item => item.name === name);
     if (!exists) {
@@ -224,7 +217,6 @@ function removeFromWishlist(index) {
     location.reload();
 }
 
-// --- 8. DARK MODE ---
 function toggleDarkMode() {
     document.body.classList.toggle("dark-mode");
     const isDark = document.body.classList.contains("dark-mode");
@@ -234,8 +226,6 @@ function toggleDarkMode() {
 if (localStorage.getItem("darkMode") === "true") {
     document.body.classList.add("dark-mode");
 }
-
-// --- 9. CHECKOUT & LOGIN ---
 if (document.getElementById("checkout-items")) {
     let total = 0;
     cartItems.forEach(item => {
