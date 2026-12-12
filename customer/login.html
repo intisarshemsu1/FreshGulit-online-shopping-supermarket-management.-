@@ -1,1 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In - FreshGulit</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="container">
+        <div class="header-main">
+            <a class="brand" href="index.html">🌿 FreshGulit</a>
+            <a href="index.html" style="text-decoration: none; color: inherit; font-weight: bold;">← Back to Store</a>
+        </div>
+    </header>
 
+    <main class="container" style="display: flex; justify-content: center; margin-top: 50px;">
+        <div class="cart" style="width: 400px;">
+            <h2 style="text-align: center; margin-bottom: 20px;">Sign In</h2>
+            <form id="login-form">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" required placeholder="you@example.com">
+                
+                <label for="password">Password:</label>
+                <input type="password" id="password" required placeholder="Enter password">
+                
+                <button type="submit" style="background-color: #176b45; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; border-radius: 5px; margin-top: 20px; cursor: pointer;">Sign In</button>
+            </form>
+            <p id="login-msg" style="display: none; color: green; font-weight: bold; margin-top: 15px; text-align: center;">Logged in successfully! Redirecting...</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
