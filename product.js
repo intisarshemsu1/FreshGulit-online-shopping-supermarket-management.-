@@ -1,7 +1,7 @@
 const products = [
 
-    {name:"Banana", price:80, category:"Produce", image:"img/banana.jpeg"},
-    {name:"Avocado", price:60, category:"Produce", image:"img/avocado.jpeg"},
+    {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
+    {name:"Avocado", price:60, category:"Produce", image:"img/Avocado.jpeg"},
     {name:"Orange", price:120, category:"Produce", image:"img/orange.jpeg"},
     {name:"Tomato", price:70, category:"Produce", image:"img/tomato.jpeg"},
     {name:"Carrot", price:65, category:"Produce", image:"img/carrot.jpeg"},
@@ -9,7 +9,7 @@ const products = [
     {name:"Apple", price:180, category:"Produce", image:"img/apple.jpeg"},
     {name:"Onion", price:90, category:"Produce", image:"img/onion.jpeg"},
     {name:"Cabbage", price:75, category:"Produce", image:"img/cabbage.jpeg"},
-    {name:"Mango", price:150, category:"Produce", image:"img/mango.jpeg"},
+    {name:"strawberry", price:150, category:"Produce", image:"img/strawberry.jpeg"},
 
     {name:"Fresh Milk", price:100, category:"Dairy", image:"img/milk.jpeg"},
     {name:"Yogurt", price:90, category:"Dairy", image:"img/yogurt.jpeg"},
@@ -17,8 +17,8 @@ const products = [
     {name:"Butter", price:180, category:"Dairy", image:"img/butter.jpeg"},
     {name:"Cream", price:160, category:"Dairy", image:"img/cream.jpeg"},
     {name:"Strawberry Yogurt", price:110, category:"Dairy", image:"img/strawberry-yogurt.jpeg"},
-    {name:"Mozzarella Cheese", price:300, category:"Dairy", image:"img/mozzarella.jpeg"},
-    {name:"Powdered Milk", price:220, category:"Dairy", image:"img/powdered-milk.jpeg"},
+    {name:"eggs", price:25, category:"Dairy", image:"img/eggs.jpeg"},
+    {name:"Milk", price:220, category:"Dairy", image:"img/milk.jpeg"},
     {name:"Ice Cream", price:200, category:"Dairy", image:"img/ice-cream.jpeg"},
     {name:"Condensed Milk", price:170, category:"Dairy", image:"img/condensed-milk.jpeg"},
 
@@ -34,12 +34,12 @@ const products = [
     {name:"Chicken Drumsticks", price:420, category:"Meat", image:"img/chicken-drumsticks.jpeg"},
 
     {name:"White Bread", price:30, category:"Bakery", image:"img/white-bread.jpeg"},
-    {name:"Brown Bread", price:45, category:"Bakery", image:"img/brown-bread.jpeg"},
+    {name:"Barely Bread", price:45, category:"Bakery", image:"img/barely bread.jpeg"},
     {name:"Croissant", price:80, category:"Bakery", image:"img/croissant.jpeg"},
     {name:"Doughnut", price:100, category:"Bakery", image:"img/doughnut.jpeg"},
     {name:"Cupcake", price:110, category:"Bakery", image:"img/cupcake.jpeg"},
     {name:"Cookies", price:150, category:"Bakery", image:"img/cookies.jpeg"},
-    {name:"Chocolate Cake", price:250, category:"Bakery", image:"img/chocolate-cake.jpeg"},
+    {name:"Chocolate Cake", price:250, category:"Bakery", image:"img/Chocolate cake.jpeg"},
     {name:"Baguette", price:90, category:"Bakery", image:"img/baguette.jpeg"},
     {name:"Banana Bread", price:120, category:"Bakery", image:"img/banana-bread.jpeg"},
     {name:"Muffin", price:85, category:"Bakery", image:"img/muffin.jpeg"},
