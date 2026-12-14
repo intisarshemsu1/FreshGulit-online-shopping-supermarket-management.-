@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +9,6 @@
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
-
 
 <body>
 
@@ -48,14 +46,11 @@
 
         
 
-    <div class="sub-nav">
-  <a href="#categories">All Categories</a>
-  <a href="#categories">🥬 Fruits & Vegetables</a>
-  <a href="#categories">🥛 Dairy & Bakery</a>
-  <a href="#categories">🥩 Meat & Fish</a>
-  <a href="#categories">🧴 Household</a>
-  <a href="#offers">🏷️ Holiday Deals</a>
-</div>
+    <nav class="sub-nav">
+        <a href="#categories">All Categories</a>
+        <a href="#products">Groceries & Electronics</a>
+        <a href="#offers">Christmas Offers</a>
+    </nav>
 
     
 
@@ -82,47 +77,18 @@
     </section>
 
 
-   <section class="offers">
-  <!-- Left: Holiday Offer Details -->
-  <div class="offers-left">
-    <span class="holiday-pill">🎄 LIMITED-TIME HOLIDAY EVENT</span>
-    <h2>Christmas Special Offers!</h2>
-    <p>Get <strong>10% OFF</strong> your first order on items above <strong>3,000 ETB</strong>, plus <strong>FREE 2-Hour Delivery</strong> on orders over <strong>5,000 ETB</strong>.</p>
-    
-    <div class="offer-perks">
-      <span>🎁 Festive Gift Hampers</span>
-      <span>⚡ Same-Day Delivery</span>
-      <span>💳 Cash or Telebirr</span>
-    </div>
-  </div>
+    <section class="offers" id="offers">
+        <h2>🎅 Christmas Special Offers!</h2>
 
-  <!-- Right: Interactive Promo Code Box -->
-  <div class="offers-right">
-    <div class="coupon-box">
-      <small>USE PROMO CODE AT CHECKOUT</small>
-      <div class="code-row">
-        <span id="promoCode">FRESH10</span>
-        <button id="copyBtn" onclick="copyPromo()">Copy Code</button>
-      </div>
-    </div>
-    <a href="customer/products.html" class="holiday-cta">Shop Holiday Deals →</a>
-  </div>
-  <a href="products.html" class="holiday-cta">Shop Holiday Deals →</a>
+        <p>
+            Enjoy 10% OFF your first order with promo code
+            <strong>FRESH10</strong> on orders above 300 ETB.
+        </p>
 
-</section>
-
-<script>
-  function copyPromo() {
-    navigator.clipboard.writeText('FRESH10');
-    const btn = document.getElementById('copyBtn');
-    btn.innerText = '✓ Copied!';
-    btn.style.background = '#176b45';
-    setTimeout(() => {
-      btn.innerText = 'Copy Code';
-      btn.style.background = '#b51f32';
-    }, 2000);
-  }
-</script>
+        <p>
+            🚚 Free delivery on orders above 500 ETB!
+        </p>
+    </section>
 
 
     <section class="categories" id="categories">
