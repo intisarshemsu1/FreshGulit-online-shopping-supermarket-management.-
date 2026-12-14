@@ -1,4 +1,4 @@
-css   
+
 
 * {
     margin: 0;
@@ -12,7 +12,6 @@ body {
     color: #222;
 }
 
-/* Holiday message */
 .holiday-top {
     background: #b51f32;
     color: white;
@@ -459,4 +458,8 @@ footer {
     .category-card img {
         height: 110px;
     }
+}
+.nav-links.active {
+    display: flex;
+    flex-direction: column;
 }
