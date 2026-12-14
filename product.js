@@ -22,14 +22,14 @@ const products = [
     {name:"Ice Cream", price:200, category:"Dairy", image:"img/ice-cream.jpeg"},
     {name:"Condensed Milk", price:170, category:"Dairy", image:"img/condensed-milk.jpeg"},
 
-    {name:"Chicken Breast", price:450, category:"Meat", image:"img/chicken-breast.jpeg"},
+    {name:"Chicken Breast", price:450, category:"Meat", image:"img/chicken breast.jpeg"},
     {name:"Whole Chicken", price:700, category:"Meat", image:"img/whole-chicken.jpeg"},
     {name:"Beef", price:550, category:"Meat", image:"img/beef.jpeg"},
-    {name:"Minced Beef", price:500, category:"Meat", image:"img/minced-beef.jpeg"},
+    {name:"Minced Beef", price:500, category:"Meat", image:"img/Minced Beef.jpeg"},
     {name:"Fish Fillet", price:400, category:"Meat", image:"img/fish-fillet.jpeg"},
-    {name:"Tilapia", price:350, category:"Meat", image:"img/tilapia.jpeg"},
+    {name:"Tilapia", price:350, category:"Meat", image:"img/Tilapia.jpeg"},
     {name:"Chicken Wings", price:380, category:"Meat", image:"img/chicken-wings.jpeg"},
-    {name:"Beef Sausage", price:300, category:"Meat", image:"img/beef-sausage.jpeg"},
+    {name:"Beef Sausage", price:300, category:"Meat", image:"img/beef.jpeg"},
     {name:"Lamb Meat", price:650, category:"Meat", image:"img/lamb-meat.jpeg"},
     {name:"Chicken Drumsticks", price:420, category:"Meat", image:"img/chicken-drumsticks.jpeg"},
 
