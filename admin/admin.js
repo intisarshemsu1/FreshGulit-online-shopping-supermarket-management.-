@@ -1,4 +1,6 @@
-
+if (sessionStorage.getItem("freshGulitAdminLoggedIn") !== "true") {
+    window.location.replace("admin-login.html");
+}
 let products = JSON.parse(
     localStorage.getItem("freshGulitProducts")
 ) || [];
