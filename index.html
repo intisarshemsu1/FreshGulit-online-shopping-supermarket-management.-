@@ -77,18 +77,39 @@
     </section>
 
 
-    <section class="offers" id="offers">
-        <h2>🎅 Christmas Special Offers!</h2>
+   <section id="offers" class="offers">
+  <!-- Left: Offer Details -->
+  <div class="offers-left">
+    <span class="holiday-pill">🎄 LIMITED-TIME HOLIDAY OFFER</span>
+    <h2>Christmas Special Offers!</h2>
+    <p>Enjoy <strong>10% OFF</strong> your first order on items above <strong>300 ETB</strong>, plus <strong>FREE Delivery</strong> on orders over <strong>500 ETB</strong>!</p>
+  </div>
 
-        <p>
-            Enjoy 10% OFF your first order with promo code
-            <strong>FRESH10</strong> on orders above 300 ETB.
-        </p>
+  <!-- Right: Interactive Promo Code Box -->
+  <div class="offers-right">
+    <div class="coupon-box">
+      <small>USE PROMO CODE AT CHECKOUT</small>
+      <div class="code-row">
+        <span id="promoCode">FRESH10</span>
+        <button id="copyBtn" onclick="copyPromo()">Copy Code</button>
+      </div>
+    </div>
+    <a href="products.html" class="holiday-cta">Shop Holiday Deals →</a>
+  </div>
+</section>
 
-        <p>
-            🚚 Free delivery on orders above 500 ETB!
-        </p>
-    </section>
+<script>
+  function copyPromo() {
+    navigator.clipboard.writeText('FRESH10');
+    const btn = document.getElementById('copyBtn');
+    btn.innerText = '✓ Copied!';
+    btn.style.background = '#176b45';
+    setTimeout(() => {
+      btn.innerText = 'Copy Code';
+      btn.style.background = '#b51f32';
+    }, 2000);
+  }
+</script>
 
 
     <section class="categories" id="categories">
@@ -138,6 +159,11 @@
                 data-category="Snacks">
                 <img src="img/chips.jpg" alt="Snacks">
                 <h3>🍿 Snacks</h3>
+            </a>
+              <a class="category-card" href="products.html"
+                data-category="skincare">
+                <img src="img/skincare.jpg" alt="Skincare">
+                <h3>🧴 Skincare</h3>
             </a>
 
             <a class="category-card" href="products.html"
