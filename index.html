@@ -15,6 +15,7 @@
     
     <div class="holiday-top">
         🎄 Merry Christmas! Celebrate the holiday season with FreshGulit 🎁
+        <a href="customer/login.html" class="top-open-btn">open</a>
     </div>
 
 
@@ -34,6 +35,8 @@
             <a href="admin/admin.html">Admin</a>
             <a href="delivery/delivery.html">delivery</a>
             <a href="customer/login.html">👤 Sign in</a>
+            <a href="customer/profile.html">orders</a>
+            <a href="customer/wishlist.html">❤️wishlist</a>
             
     
             <a href="customer/cart.html" class="cart-btn">
@@ -47,13 +50,18 @@
         
 
     <nav class="sub-nav">
+        <a href="#offers">Deals</a>
         <a href="#categories">All Categories</a>
         <a href="#products">Groceries & Electronics</a>
         <a href="#offers">Christmas Offers</a>
+        <a href="customer/wishlist.html">Admin</a>
+        <a href="admin/admin.html">Admin</a>
+        <a href="delivery/delivery.html">Delivery</a>
     </nav>
 
-    
-
+    <div class="location-bar">
+        📍 Deliver to Ethiopia 
+    </div>
 
     <section class="hero">
         <div class="hero-content">
@@ -75,17 +83,26 @@
             🎄🎁
         </div>
     </section>
-
-
-   <section id="offers" class="offers">
-  <!-- Left: Holiday Offer Text -->
+<section class="signin-prompt">
+        <h3>Sign in for the best experience</h3>
+        <a href="customer/login.html" class="signin-btn">Sign in securely</a>
+        <div class="signin-sub">
+            <a href="customer/login.html">Create an account</a>
+            <span>·</span>
+            <a href="customer/profile.html">Your Profile</a>
+            <span>·</span>
+            <a href="customer/checkout.html">Checkout</a>
+        </div>
+    </section>
+    
+<section id="offers" class="offers">
   <div class="offers-left">
     <span class="holiday-pill">🎄 CHRISTMAS GIFT & APPAREL SALE</span>
     <h2>Christmas Special Offers!</h2>
     <p>Enjoy <strong>10% OFF</strong> holiday clothes & gifts above <strong>300 ETB</strong>, plus <strong>FREE Delivery</strong> over <strong>500 ETB</strong>!</p>
   </div>
 
-  <!-- Middle: Featured Christmas Goods (Clothes & Gifts) -->
+
   <div class="offers-goods">
     <a href="products.html" class="mini-good">
       <img src="https://unsplash.com" alt="Holiday Sweater">
@@ -106,7 +123,7 @@
     </a>
   </div>
 
-  <!-- Right: Promo Code & Shop Button -->
+
   <div class="offers-right">
     <div class="coupon-box">
       <small>USE PROMO CODE AT CHECKOUT</small>
@@ -135,8 +152,12 @@
 
 
     <section class="categories" id="categories">
+        <div class="section-head-row">
 
         <h2 class="section-title">Shop by Category</h2>
+            <span class="section-arrow">
+                
+            </span></div>
 
         <div class="category-grid">
 
@@ -197,7 +218,12 @@
         </div>
     </section>
     <section id="products" class="products-section" style="padding: 40px 20px;">
+        <div class="section-head-row">
         <h2 class="section-title" style="text-align: center; margin-bottom: 20px;">Featured Products</h2>
+            
+            <a href="customer/cart.html" class="section-arrow" title="view cart"></a>
+       </div>
+        <p class="product-note">check each product page for other buying options.</p>
         
 
         <div class="products" id="product-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;"></div>
@@ -209,20 +235,37 @@
     <section class="benefits">
 
         <div class="benefit">
+            
             <h3>🚚 Fast Delivery</h3>
             <p>Get your shopping delivered to your home.</p>
+            <a href="delivery/delivery.html" class="benefit-link">Track delivery</a>
         </div>
 
         <div class="benefit">
             <h3>🥬 Fresh Products</h3>
             <p>Shop fresh groceries and daily essentials.</p>
+            <a href="#categories" class="benefit-link">Browse categories</a>
         </div>
 
         <div class="benefit">
             <h3>💚 Great Prices</h3>
             <p>Enjoy affordable prices and special offers.</p>
+            <a href="#offers" class="benefit-link">see others</a>
         </div>
 
+    </section>
+    <section class="quick-portals">
+        <h2 class="section-title">System Links</h2>
+        <div class="portal-links">
+            <a href="customer/login.html">Customer Login</a>
+            <a href="customer/cart.html">Cart</a>
+            <a href="customer/checkout.html">Checkout</a>
+            <a href="customer/wishlist.html">Wishlist</a>
+            <a href="customer/profile.html">Profile</a>
+            <a href="customer/success.html">Success</a>
+            <a href="admin/admin.html">Admin Panel</a>
+            <a href="delivery/delivery.html">Delivery Panel</a>
+        </div>
     </section>
 
 
@@ -234,6 +277,11 @@
         <div class="footer-links">
             <a href="index.html">Home</a>
             <a href="products.html">Shop</a>
+            <a href="customer/cart.html">Cart</a>
+            <a href="customer/wishlist.html">Wishlist</a>
+            <a href="customer/login.html">Sign In</a>
+            <a href="customer/checkout.html">Checkout</a>
+            <a href="customer/profile.html">Profile</a>
             <a href="admin/admin.html">Admin</a>
             <a href="delivery/delivery.html">Delivery</a>
         </div>
