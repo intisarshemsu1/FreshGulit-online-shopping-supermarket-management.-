@@ -269,6 +269,77 @@ header {
         width: 100%;
     }
 }
+/* =========================================
+   MINI CHRISTMAS GOODS INSIDE OFFER BANNER
+   ========================================= */
+.offers-left {
+    max-width: 280px;
+}
+
+.offers-goods {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
+}
+
+.mini-good {
+    background: #ffffff;
+    border: 1px solid #f1aeb5;
+    border-radius: 12px;
+    padding: 8px;
+    width: 125px;
+    text-align: center;
+    text-decoration: none;
+    color: #222;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mini-good:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(181, 31, 50, 0.15);
+}
+
+.mini-good img {
+    width: 100%;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+.mini-good span {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+}
+
+.mini-good strong {
+    display: block;
+    font-size: 11px;
+    color: #b51f32;
+    margin-top: 2px;
+}
+
+@media (max-width: 1050px) {
+    .offers {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .offers-left {
+        max-width: 100%;
+    }
+    .offers-goods {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+    .offers-right {
+        width: 100%;
+    }
+}
 
 
 /* Categories */
