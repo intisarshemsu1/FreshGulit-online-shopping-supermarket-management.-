@@ -32,18 +32,28 @@
             <a href="index.html">Home</a>
             <a href="products.html">Shop</a>
             <a href="#categories">Categories</a>
-            <a href="cart.html">🛒 Cart</a>
+            <a href="admin/admin.html">Admin</a>
+            <a href="delivery/delivery.html">Delivery</a>
+            <a href="customer/login.html">👤 Sign in</a>
+            
+    
+            <a href="customer/cart.html" class="cart-btn">
+                🛒 Cart (<span id="count">0</span>)
+            </a>
         </nav>
     </header>
+        
 
+
+        
 
     <nav class="sub-nav">
         <a href="#categories">All Categories</a>
-        <a href="products.html">Groceries</a>
+        <a href="#products">Groceries & Electronics</a>
         <a href="#offers">Christmas Offers</a>
-        <a href="admin.html">Admin</a>
-        <a href="delivery.html">Delivery</a>
     </nav>
+
+    
 
 
     <section class="hero">
@@ -56,9 +66,10 @@
                 Everything you need, all in one place!
             </p>
 
-            <button id="shop-now-btn">
+            <a href="#products" class="hero-btn" style="display:inline-block; padding: 10px 20px; background: #176b45; color: white; text-decoration: none; border-radius: 5px; margin-top: 15px; font-weight: bold;">
                 Start Shopping →
-            </button>
+                
+            </a>
         </div>
 
         <div class="hero-decoration">
@@ -138,6 +149,14 @@
 
         </div>
     </section>
+    <section id="products" class="products-section" style="padding: 40px 20px;">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 20px;">Featured Products</h2>
+        
+
+        <div class="products" id="product-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;"></div>
+        
+        <p id="no-products" hidden style="text-align: center; color: red;">No products found. Try another category or search.</p>
+    </section>
 
 
     <section class="benefits">
@@ -168,8 +187,8 @@
         <div class="footer-links">
             <a href="index.html">Home</a>
             <a href="products.html">Shop</a>
-            <a href="admin.html">Admin</a>
-            <a href="delivery.html">Delivery</a>
+            <a href="admin/admin.html">Admin</a>
+            <a href="delivery/delivery.html">Delivery</a>
         </div>
     </footer>
 
