@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshGulit | Christmas Shop</title>
+
+    <link rel="stylesheet" href="products.css">
+    <script src="products.js" defer></script>
+</head>
+
+<body>
+
+    <div class="holiday-top">
+        🎄 Merry Christmas! Enjoy Shopping with FreshGulit! 🎁
+    </div>
+
+    <header>
+        <div class="logo">Fresh<span>Gulit</span> 🎄</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="customer/login.html">Sign In</a>
+            <a href="customer/cart.html" class="cart">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <section class="welcome">
+        <h1>🎅 Christmas Shopping Festival 🎄</h1>
+        <p>Discover fresh groceries, delicious food and everyday essentials!</p>
+        <h3>🎁 Special Christmas Deals – FRESH10</h3>
+    </section>
+
+    <section class="shopping">
+
+        <h2>🛍️ Shop Our Products</h2>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search for products..."
+            >
+            <button id="search-btn">🔍 Search</button>
+        </div>
+
+        <h3 class="category-heading">Shop by Category 🎄</h3>
+
+        <div class="category-buttons">
+
+            <button class="category-btn active" data-category="All">
+                🛒 All Products
+            </button>
+
+            <button class="category-btn" data-category="Produce">
+                🥑 Fruits & Vegetables
+            </button>
+
+            <button class="category-btn" data-category="Dairy">
+                🥛 Dairy Products
+            </button>
+
+            <button class="category-btn" data-category="Meat">
+                🍗 Meat & Fish
+            </button>
+
+            <button class="category-btn" data-category="Bakery">
+                🍞 Bakery
+            </button>
+
+            <button class="category-btn" data-category="Pantry">
+                🌾 Grains & Pantry
+            </button>
+
+            <button class="category-btn" data-category="Drinks">
+                🥤 Drinks
+            </button>
+
+            <button class="category-btn" data-category="Snacks">
+                🍿 Snacks
+            </button>
+
+            <button class="category-btn" data-category="Skincare">
+                🧴 Skincare
+            </button>
+
+            <button class="category-btn" data-category="Household">
+                🧼 Household
+            </button>
+
+        </div>
+
+        <div class="result-heading">
+            <h2 id="category-title">All Products</h2>
+            <p id="product-count"></p>
+        </div>
+
+        <div id="product-list" class="product-grid">
+        </div>
+
+        <p id="no-products" hidden>
+            😔 No products found. Try another search.
+        </p>
+
+    </section>
+
+    <footer>
+        <h2>FreshGulit 🎄</h2>
+        <p>Your everyday supermarket, made easier.</p>
+        <p>© 2026 FreshGulit. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+
