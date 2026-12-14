@@ -1,1 +1,36 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshGulit Admin Login</title>
+    <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Fresh<span>Gulit</span> 🎄</h1>
+        <h2>Admin Login</h2>
+        <p>Sign in to manage your supermarket.</p>
+
+        <form id="admin-login-form">
+            <label>Username</label>
+            <input type="text" id="admin-username"
+                   placeholder="Enter username" required>
+
+            <label>Password</label>
+            <input type="password" id="admin-password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login to Dashboard</button>
+
+            <p id="login-message"></p>
+        </form>
+
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <script src="admin-login.js"></script>
+</body>
+</html>
