@@ -1,282 +1,177 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FreshGulit | Online Supermarket</title>
+
+    <title>FreshGulit | Christmas Shopping</title>
+
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
-<div class="topbar">
-    <span data-en="Fresh groceries delivered to your door. Free delivery over 500 ETB!"
-          data-am="ትኩስ ምርቶች እስከ ቤትዎ። ከ500 ብር በላይ ነፃ ማድረስ!">
-        Fresh groceries delivered to your door. Free delivery over 500 ETB!
-    </span>
 
-    <select id="language">
-        <option value="en">ENG</option>
-        <option value="am">አማ</option>
-    </select>
-</div>
+    <!-- Holiday Message -->
+    <div class="holiday-top">
+        🎄 Merry Christmas! Celebrate the holiday season with FreshGulit 🎁
+    </div>
 
-<header class="container">
-    <div class="header">
-
-        <a href="#home" class="brand">🌿 FreshGulit</a>
+    <!-- Header -->
+    <header>
+        <div class="logo">Fresh<span>Gulit</span> 🎄</div>
 
         <div class="search-box">
-            <input type="text" id="search"
-                   placeholder="Search groceries, products...">
+            <input type="text" id="search-input"
+                placeholder="Search groceries and products...">
             <button id="search-btn">🔍</button>
         </div>
 
-        <div class="header-links">
-            <a href="admin.html">Admin</a>
-            <a href="delivery.html">Delivery</a>
-            <a href="#account">👤 Sign in</a>
-            <button id="cart-btn">🛒 Cart (<span id="count">0</span>)</button>
-        </div>
-    </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="#categories">Categories</a>
+            <a href="cart.html">🛒 Cart</a>
+        </nav>
+    </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#categories">Shop by Category</a>
-        <a href="#products">Products</a>
-        <a href="#offers">Special Offers</a>
-        <a href="#cart">My Cart</a>
+    <!-- Navigation -->
+    <nav class="sub-nav">
+        <a href="#categories">All Categories</a>
+        <a href="products.html">Groceries</a>
+        <a href="#offers">Christmas Offers</a>
+        <a href="admin.html">Admin</a>
+        <a href="delivery.html">Delivery</a>
     </nav>
-</header>
 
-<main class="container" id="home">
-
+    <!-- Christmas Banner -->
     <section class="hero">
         <div class="hero-content">
-            <span class="hero-label">WELCOME TO FRESHGULIT</span>
+            <h1>🎄 Celebrate Christmas with FreshGulit!</h1>
 
-            <h1 data-en="Your Neighborhood Market, Now Online!"
-                data-am="የአካባቢዎ ገበያ አሁን በመስመር ላይ!">
-                Your Neighborhood Market, Now Online!
-            </h1>
-
-            <p data-en="Fresh groceries, everyday essentials and more delivered to your door."
-               data-am="ትኩስ ምርቶችና የዕለት ተዕለት እቃዎች እስከ ቤትዎ።">
-                Fresh groceries, everyday essentials and more delivered to your door.
+            <p>
+                Make your holiday special with fresh groceries,
+                delicious food, and everyday essentials.
+                Everything you need, all in one place!
             </p>
 
-            <a href="#categories" class="primary">Shop Now →</a>
+            <button id="shop-now-btn">
+                Start Shopping →
+            </button>
         </div>
 
-        <img src="img/main_banner.jpeg" alt="Fresh groceries">
-    </section>
-
-    <section class="benefits">
-        <div>🚚 <span>Delivery within 2 hours</span></div>
-        <div>🥬 <span>Fresh quality products</span></div>
-        <div>💳 <span>Pay on delivery</span></div>
-        <div>🎁 <span>Special discounts</span></div>
-    </section>
-
-    <section id="categories" class="category-section">
-
-        <div class="section-heading">
-            <div>
-                <h2>Shop by Category</h2>
-                <p>Find everything you need in one place.</p>
-            </div>
+        <div class="hero-decoration">
+            🎄🎁
         </div>
+    </section>
+
+    <!-- Christmas Offers -->
+    <section class="offers" id="offers">
+        <h2>🎅 Christmas Special Offers!</h2>
+
+        <p>
+            Enjoy 10% OFF your first order with promo code
+            <strong>FRESH10</strong> on orders above 300 ETB.
+        </p>
+
+        <p>
+            🚚 Free delivery on orders above 500 ETB!
+        </p>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+
+        <h2 class="section-title">Shop by Category</h2>
 
         <div class="category-grid">
 
-            <button class="category-card active" data-category="All">
-                <img src="img/All products.jpeg" alt="All products">
-                <span>All Products</span>
-            </button>
+            <a class="category-card" href="products.html"
+                data-category="Produce">
+                <img src="img/Fruits and vegetables.jpeg"
+                    alt="Fruits and vegetables">
+                <h3>🥑 Fruits & Vegetables</h3>
+            </a>
 
-            <button class="category-card" data-category="Produce">
-                <img src="img/Fruits and vegetables.jpeg" alt="Fruits and vegetables">
-                <span>Fruits & Vegetables</span>
-            </button>
+            <a class="category-card" href="products.html"
+                data-category="Dairy">
+                <img src="img/milk.jpeg" alt="Dairy products">
+                <h3>🥛 Dairy Products</h3>
+            </a>
 
-            <button class="category-card" data-category="Dairy">
-                <img src="img/milk.jpeg" alt="Milk and eggs">
-                <span>Dairy & Eggs</span>
-            </button>
-
-            <button class="category-card" data-category="Meat">
+            <a class="category-card" href="products.html"
+                data-category="Meat">
                 <img src="img/Meat and fish.jpeg" alt="Meat and fish">
-                <span>Meat & Fish</span>
-            </button>
+                <h3>🍗 Meat & Fish</h3>
+            </a>
 
-            <button class="category-card" data-category="Bakery">
+            <a class="category-card" href="products.html"
+                data-category="Bakery">
                 <img src="img/Bakery.jpeg" alt="Bakery">
-                <span>Bakery</span>
-            </button>
+                <h3>🍞 Bakery</h3>
+            </a>
 
-            <button class="category-card" data-category="Pantry">
-                <img src="img/Grains and pantry.jpeg" alt="Grains and pantry">
-                <span>Grains & Pantry</span>
-            </button>
+            <a class="category-card" href="products.html"
+                data-category="Pantry">
+                <img src="img/Grains and pantry.jpeg" alt="Pantry">
+                <h3>🌾 Grains & Pantry</h3>
+            </a>
 
-            <button class="category-card" data-category="Cooking">
-                <img src="img/Cooking essentials.jpeg" alt="Cooking essentials">
-                <span>Cooking Essentials</span>
-            </button>
-
-            <button class="category-card" data-category="Drinks">
+            <a class="category-card" href="products.html"
+                data-category="Drinks">
                 <img src="img/Drinks.jpeg" alt="Drinks">
-                <span>Drinks</span>
-            </button>
+                <h3>🥤 Drinks</h3>
+            </a>
 
-            <button class="category-card" data-category="Snacks">
+            <a class="category-card" href="products.html"
+                data-category="Snacks">
                 <img src="img/chips.jpg" alt="Snacks">
-                <span>Snacks & Sweets</span>
-            </button>
+                <h3>🍿 Snacks</h3>
+            </a>
 
-            <button class="category-card" data-category="Household">
+            <a class="category-card" href="products.html"
+                data-category="Household">
                 <img src="img/soap.jpg" alt="Household">
-                <span>Household</span>
-            </button>
-
-            <button class="category-card" data-category="Baby">
-                <img src="img/diapers.jpg" alt="Baby products">
-                <span>Baby Products</span>
-            </button>
-
-            <button class="category-card" data-category="School">
-                <img src="img/notebook.jpg" alt="School supplies">
-                <span>School Supplies</span>
-            </button>
-
-            <button class="category-card" data-category="Electronics">
-                <img src="img/charger.jpg" alt="Electronics">
-                <span>Electronics</span>
-            </button>
-
-            <button class="category-card" data-category="Personal">
-                <img src="img/shampoo.jpg" alt="Personal care">
-                <span>Beauty & Personal Care</span>
-            </button>
+                <h3>🧼 Household</h3>
+            </a>
 
         </div>
     </section>
-    <section id="products" class="products-section">
 
-        <div class="section-heading">
-            <div>
-                <h2 id="product-heading">Featured Products</h2>
-                <p>Choose your favorite products and add them to your cart.</p>
-            </div>
-            <span id="product-count"></span>
-        </div>
-        
-<div class="products" id="product-list">
+    <!-- Benefits -->
+    <section class="benefits">
 
-      
+        <div class="benefit">
+            <h3>🚚 Fast Delivery</h3>
+            <p>Get your shopping delivered to your home.</p>
         </div>
 
-        <p id="no-products" hidden>No products found. Try another category or search.</p>
-
-    </section>
-
-    <section class="promo" id="offers">
-
-        <div class="promo-heading">
-            <h2>🎉 Special Offers & Discounts</h2>
-            <p>Save more when you shop with FreshGulit!</p>
+        <div class="benefit">
+            <h3>🥬 Fresh Products</h3>
+            <p>Shop fresh groceries and daily essentials.</p>
         </div>
 
-        <div class="discount-container">
-
-            <div class="discount-card">
-                <span class="discount-badge">10% OFF</span>
-                <h3>Banana</h3>
-                <p class="old-price">80 ETB</p>
-                <p class="new-price">72 ETB</p>
-            </div>
-
-            <div class="discount-card">
-                <span class="discount-badge">20% OFF</span>
-                <h3>Chocolate Cake</h3>
-                <p class="old-price">250 ETB</p>
-                <p class="new-price">200 ETB</p>
-            </div>
-
-        </div>
-
-        <div class="promo-code">
-            <h3>Use Your Promo Code</h3>
-            <p>Get 10% off your first order over 300 ETB.</p>
-            <strong>FRESH10</strong>
+        <div class="benefit">
+            <h3>💚 Great Prices</h3>
+            <p>Enjoy affordable prices and special offers.</p>
         </div>
 
     </section>
 
-    <section class="cart-section" id="cart">
+    <!-- Footer -->
+    <footer>
+        <h2>FreshGulit 🛒</h2>
+        <p>Your everyday supermarket, made easier.</p>
+        <p>© 2026 FreshGulit. All Rights Reserved.</p>
 
-        <h2>🛒 Your Shopping Cart</h2>
-
-        <div id="cart-items">
-            <p>Your cart is empty.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="admin.html">Admin</a>
+            <a href="delivery.html">Delivery</a>
         </div>
-
-        <div class="cart-summary">
-
-            <div class="promo-input">
-                <input type="text" id="promo-input"
-                       placeholder="Enter promo code">
-                <button id="apply-promo">Apply</button>
-            </div>
-
-            <p>Subtotal: <span id="subtotal">0</span> ETB</p>
-            <p>Discount: <span id="discount">0</span> ETB</p>
-            <p>Delivery: <span id="delivery-fee">0</span> ETB</p>
-
-            <h3>Total: <span id="total">0</span> ETB</h3>
-
-            <p id="cart-message"></p>
-
-            <button id="checkout-btn" class="primary checkout-button">
-                Place Order
-            </button>
-
-        </div>
-
-    </section>
-
-    <section class="account-box" id="account">
-
-        <h2>👤 My Account</h2>
-        <p>Welcome to FreshGulit! Please enter your details.</p>
-
-        <form id="account-form">
-
-            <label for="account-name">Full Name</label>
-            <input type="text" id="account-name"
-                   placeholder="Enter your full name" required>
-
-            <label for="account-email">Email Address</label>
-            <input type="email" id="account-email"
-                   placeholder="Enter your email address" required>
-
-            <label for="account-password">Password</label>
-            <input type="password" id="account-password"
-                   placeholder="Enter your password" required>
-
-            <button type="submit" class="primary">Sign In / Register</button>
-
-        </form>
-
-    </section>
-
-</main>
-
-<footer>
-    <h3>🌿 FreshGulit — ፍሬሽጉሊት</h3>
-    <p>Fresh groceries for your neighborhood.</p>
-    <p>Call us: +251... | Contact Us</p>
-    <p>© 2026 FreshGulit. All rights reserved.</p>
-</footer>
+    </footer>
 
 </body>
 </html>
