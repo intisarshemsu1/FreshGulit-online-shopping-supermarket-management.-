@@ -1,8 +1,11 @@
 "use strict";
 
+// ==========================================
+// 1. ADMIN LOGIN PROTECTION
+// ==========================================
 
 if (sessionStorage.getItem("freshGulitAdminLoggedIn") !== "true") {
-    window.location.replace("admin login.html");
+    window.location.replace("admin-login.html");
     throw new Error("Redirecting to login");
 }
 
@@ -63,12 +66,10 @@ const logoutButton = document.getElementById("logout-btn");
 
 if (logoutButton) {
     logoutButton.addEventListener("click", function() {
-
         if (confirm("Are you sure you want to logout?")) {
             sessionStorage.removeItem("freshGulitAdminLoggedIn");
-            window.location.replace("admin login.html");
+            window.location.replace("admin-login.html");
         }
-
     });
 }
 
@@ -81,7 +82,6 @@ const pages = document.querySelectorAll(".page");
 const pageTitle = document.getElementById("page-title");
 
 navigationLinks.forEach(function(link) {
-
     link.addEventListener("click", function(event) {
         event.preventDefault();
 
@@ -92,7 +92,6 @@ navigationLinks.forEach(function(link) {
         });
 
         const selectedPage = document.getElementById(pageName);
-
         if (selectedPage) {
             selectedPage.classList.add("active");
         }
@@ -110,7 +109,6 @@ navigationLinks.forEach(function(link) {
 
         updateDashboard();
     });
-
 });
 
 // ==========================================
@@ -147,6 +145,7 @@ function closeProductForm() {
 
     productForm.reset();
     editProductId.value = "";
+    productFormPanel.hidden = true;
     productFormPanel.style.display = "none";
 }
 
@@ -158,10 +157,7 @@ if (cancelProductButton) {
     cancelProductButton.addEventListener("click", closeProductForm);
 }
 
-// ADD AND EDIT PRODUCT
-
 if (productForm) {
-
     productForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
@@ -185,7 +181,6 @@ if (productForm) {
         const existingId = editProductId.value;
 
         if (existingId) {
-
             const product = products.find(function(item) {
                 return String(item.id) === existingId;
             });
@@ -201,9 +196,7 @@ if (productForm) {
             product.stock = stock;
 
             alert("Product updated successfully!");
-
         } else {
-
             const newProduct = {
                 id: Date.now(),
                 name: name,
@@ -213,7 +206,6 @@ if (productForm) {
             };
 
             products.push(newProduct);
-
             alert("Product added successfully!");
         }
 
@@ -221,16 +213,11 @@ if (productForm) {
         displayProducts();
         displayInventory();
         updateDashboard();
-
         closeProductForm();
     });
-
 }
 
-// DISPLAY PRODUCTS
-
 function displayProducts(productData = products) {
-
     if (!productList) return;
 
     productList.innerHTML = "";
@@ -245,7 +232,6 @@ function displayProducts(productData = products) {
     }
 
     productData.forEach(function(product) {
-
         const row = document.createElement("tr");
 
         row.innerHTML = `
@@ -259,7 +245,6 @@ function displayProducts(productData = products) {
                     data-id="${escapeHTML(product.id)}">
                     Edit
                 </button>
-
                 <button type="button" class="action-btn delete-btn delete-product"
                     data-id="${escapeHTML(product.id)}">
                     Delete
@@ -271,20 +256,14 @@ function displayProducts(productData = products) {
     });
 }
 
-// EDIT AND DELETE PRODUCT BUTTONS
-
 if (productList) {
-
     productList.addEventListener("click", function(event) {
-
         const button = event.target.closest("button");
-
         if (!button) return;
 
         const id = button.dataset.id;
 
         if (button.classList.contains("edit-product")) {
-
             const product = products.find(function(item) {
                 return String(item.id) === String(id);
             });
@@ -304,9 +283,7 @@ if (productList) {
         }
 
         if (button.classList.contains("delete-product")) {
-
             if (confirm("Are you sure you want to delete this product?")) {
-
                 products = products.filter(function(item) {
                     return String(item.id) !== String(id);
                 });
@@ -319,33 +296,24 @@ if (productList) {
                 alert("Product deleted successfully!");
             }
         }
-
     });
-
 }
-
-// SEARCH PRODUCTS
 
 const productSearch = document.getElementById("product-search");
 
 if (productSearch) {
-
     productSearch.addEventListener("input", function() {
-
         const searchText = productSearch.value.toLowerCase().trim();
 
         const filteredProducts = products.filter(function(product) {
-
             return (
                 String(product.name).toLowerCase().includes(searchText) ||
                 String(product.category).toLowerCase().includes(searchText)
             );
-
         });
 
         displayProducts(filteredProducts);
     });
-
 }
 
 // ==========================================
@@ -353,9 +321,7 @@ if (productSearch) {
 // ==========================================
 
 function displayInventory() {
-
     const inventoryList = document.getElementById("inventory-list");
-
     if (!inventoryList) return;
 
     inventoryList.innerHTML = "";
@@ -370,9 +336,7 @@ function displayInventory() {
     }
 
     products.forEach(function(product) {
-
         const row = document.createElement("tr");
-
         const lowStock = Number(product.stock) <= 5;
 
         row.innerHTML = `
@@ -392,7 +356,6 @@ function displayInventory() {
                     step="1"
                     value="${Number(product.stock)}"
                     data-id="${escapeHTML(product.id)}"
-                    aria-label="New stock quantity for ${escapeHTML(product.name)}"
                 >
                 <button
                     type="button"
@@ -405,17 +368,12 @@ function displayInventory() {
 
         inventoryList.appendChild(row);
     });
-
 }
-
-// UPDATE STOCK
 
 const inventoryListElement = document.getElementById("inventory-list");
 
 if (inventoryListElement) {
-
     inventoryListElement.addEventListener("click", function(event) {
-
         if (!event.target.classList.contains("update-stock")) return;
 
         const id = event.target.dataset.id;
@@ -446,7 +404,6 @@ if (inventoryListElement) {
 
         alert("Inventory updated successfully!");
     });
-
 }
 
 // ==========================================
@@ -454,9 +411,7 @@ if (inventoryListElement) {
 // ==========================================
 
 function displayOrders() {
-
     const orderList = document.getElementById("order-list");
-
     if (!orderList) return;
 
     orderList.innerHTML = "";
@@ -471,9 +426,7 @@ function displayOrders() {
     }
 
     orders.forEach(function(order) {
-
         const row = document.createElement("tr");
-
         const status = order.status || "Pending";
 
         const allowedStatuses = [
@@ -489,9 +442,7 @@ function displayOrders() {
             <td>${formatMoney(order.total)}</td>
             <td>${escapeHTML(order.date || "-")}</td>
             <td>
-                <select class="order-status"
-                    data-id="${escapeHTML(order.id)}">
-
+                <select class="order-status" data-id="${escapeHTML(order.id)}">
                     ${allowedStatuses.map(function(value) {
                         return `
                             <option value="${value}"
@@ -500,28 +451,21 @@ function displayOrders() {
                             </option>
                         `;
                     }).join("")}
-
                 </select>
             </td>
         `;
 
         orderList.appendChild(row);
     });
-
 }
-
-// UPDATE ORDER STATUS
 
 const orderListElement = document.getElementById("order-list");
 
 if (orderListElement) {
-
     orderListElement.addEventListener("change", function(event) {
-
         if (!event.target.classList.contains("order-status")) return;
 
         const id = event.target.dataset.id;
-
         const order = orders.find(function(item) {
             return String(item.id) === String(id);
         });
@@ -531,13 +475,11 @@ if (orderListElement) {
         order.status = event.target.value;
 
         saveOrders();
-
         displayRecentOrders();
         updateDashboard();
 
         alert("Order status updated successfully!");
     });
-
 }
 
 // ==========================================
@@ -545,9 +487,7 @@ if (orderListElement) {
 // ==========================================
 
 function displayCustomers() {
-
     const customerList = document.getElementById("customer-list");
-
     if (!customerList) return;
 
     customerList.innerHTML = "";
@@ -562,7 +502,6 @@ function displayCustomers() {
     }
 
     customers.forEach(function(customer) {
-
         const row = document.createElement("tr");
 
         row.innerHTML = `
@@ -573,7 +512,6 @@ function displayCustomers() {
 
         customerList.appendChild(row);
     });
-
 }
 
 // ==========================================
@@ -581,9 +519,7 @@ function displayCustomers() {
 // ==========================================
 
 function displayRecentOrders() {
-
     const recentOrders = document.getElementById("recent-orders");
-
     if (!recentOrders) return;
 
     recentOrders.innerHTML = "";
@@ -600,7 +536,6 @@ function displayRecentOrders() {
     }
 
     latestOrders.forEach(function(order) {
-
         const row = document.createElement("tr");
 
         row.innerHTML = `
@@ -612,7 +547,6 @@ function displayRecentOrders() {
 
         recentOrders.appendChild(row);
     });
-
 }
 
 // ==========================================
@@ -620,7 +554,6 @@ function displayRecentOrders() {
 // ==========================================
 
 function updateDashboard() {
-
     const totalProducts = document.getElementById("total-products");
     const totalOrders = document.getElementById("total-orders");
     const totalSales = document.getElementById("total-sales");
@@ -632,33 +565,15 @@ function updateDashboard() {
     });
 
     const sales = orders.reduce(function(total, order) {
-
         if (order.status === "Cancelled") return total;
-
         return total + Number(order.total || 0);
-
     }, 0);
 
-    if (totalProducts) {
-        totalProducts.textContent = products.length;
-    }
-
-    if (totalOrders) {
-        totalOrders.textContent = orders.length;
-    }
-
-    if (totalSales) {
-        totalSales.textContent = formatMoney(sales);
-    }
-
-    if (lowStock) {
-        lowStock.textContent = lowStockProducts.length;
-    }
-
-    if (reportSales) {
-        reportSales.textContent = formatMoney(sales);
-    }
-
+    if (totalProducts) totalProducts.textContent = products.length;
+    if (totalOrders) totalOrders.textContent = orders.length;
+    if (totalSales) totalSales.textContent = formatMoney(sales);
+    if (lowStock) lowStock.textContent = lowStockProducts.length;
+    if (reportSales) reportSales.textContent = formatMoney(sales);
 }
 
 // ==========================================
@@ -666,14 +581,12 @@ function updateDashboard() {
 // ==========================================
 
 function initializeAdminDashboard() {
-
     displayProducts();
     displayInventory();
     displayOrders();
     displayCustomers();
     displayRecentOrders();
     updateDashboard();
-
 }
 
 initializeAdminDashboard();
