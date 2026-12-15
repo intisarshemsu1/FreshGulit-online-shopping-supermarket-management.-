@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - FreshGulit</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="container">
+        <div class="header-main">
+            <a class="brand" href="../index.html">🌿 FreshGulit</a>
+            <a href="cart.html" style="text-decoration: none; color: inherit; font-weight: bold;">← Back to Cart</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 style="margin: 30px 0; color: #176b45;">Place Your Order</h2>
+
+        <div class="cart">
+            <h3>Order Summary</h3>
+            <div id="checkout-items" style="margin: 15px 0; color: #555;"></div>
+            <hr style="border: 1px solid #ddd; margin: 15px 0;">
+            <h3>Total: <span id="checkout-total">0</span> ETB</h3>
+        </div>
+
+        <div class="cart">
+            <h3>Delivery Information</h3>
+            <form id="checkout-form">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required placeholder="Abebe Kebede">
+                
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" required placeholder="0911223344">
+                
+                <label for="address">Address:</label>
+                <input type="text" id="address" required placeholder="Bole, Addis Ababa">
+                
+                <button type="submit" style="background-color: #176b45; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; border-radius: 5px; margin-top: 15px; cursor: pointer;">Confirm Order</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>
