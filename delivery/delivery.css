@@ -6,7 +6,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6fa;
+    background: #f5f7f5;
     color: #263248;
 }
 
@@ -18,7 +18,7 @@ body {
 /* Sidebar */
 .sidebar {
     width: 240px;
-    background-color: #17243a;
+    background: #176b45;
     color: white;
     padding: 25px 20px;
     display: flex;
@@ -28,6 +28,11 @@ body {
 .logo {
     margin-bottom: 40px;
     font-size: 23px;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #ffd54f;
 }
 
 .sidebar nav {
@@ -37,7 +42,7 @@ body {
 }
 
 .sidebar a {
-    color: #cbd5e1;
+    color: #eaf6ef;
     text-decoration: none;
     padding: 13px;
     border-radius: 8px;
@@ -46,7 +51,7 @@ body {
 
 .sidebar a:hover,
 .sidebar a.active {
-    background-color: #315fba;
+    background: #b51f32;
     color: white;
 }
 
@@ -82,15 +87,15 @@ body {
 .avatar {
     width: 40px;
     height: 40px;
-    background-color: #315fba;
-    color: white;
+    background: #ffd54f;
+    color: #176b45;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 .welcome {
-    background: linear-gradient(120deg, #315fba, #5989df);
+    background: linear-gradient(120deg, #075b39, #176b45);
     color: white;
     padding: 30px;
     border-radius: 15px;
@@ -140,15 +145,15 @@ body {
 }
 
 .blue {
-    background-color: #e2ecff;
+    background: #e6f3ec;
 }
 
 .orange {
-    background-color: #fff0d9;
+    background: #fff5cf;
 }
 
 .green {
-    background-color: #dcf7e7;
+    background: #e4f6e9;
 }
 
 .stat-card h3 {
@@ -201,13 +206,13 @@ body {
 }
 
 .delivering {
-    background-color: #e0edff;
-    color: #2563eb;
+    background: #fff0c4;
+    color: #8b6510;
 }
 
 .pending {
-    background-color: #fff0d9;
-    color: #c27a16;
+    background: #fde2e5;
+    color: #b51f32;
 }
 
 .order-info {
@@ -241,7 +246,7 @@ body {
 }
 
 .details-btn {
-    background-color: #315fba;
+    background: #176b45;
     color: white;
     border: none;
     padding: 11px 18px;
@@ -250,7 +255,7 @@ body {
 }
 
 .details-btn:hover {
-    background-color: #244b98;
+    background: #124f34;
 }
 
 table {
@@ -268,8 +273,8 @@ td {
 }
 
 th {
-    background-color: #edf2fa;
-    color: #475569;
+    background: #edf5ef;
+    color: #176b45;
     font-size: 14px;
 }
 
@@ -278,7 +283,7 @@ td {
 }
 
 .delivered {
-    color: #159447;
+    color: #176b45;
     font-weight: bold;
 }
 
@@ -342,4 +347,89 @@ footer {
     td {
         padding: 9px;
     }
+}
+
+/* FreshGulit delivery dashboard theme */
+.delivery-login-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(7, 91, 57, 0.82);
+}
+.delivery-login-card {
+    width: min(380px, 100%);
+    padding: 32px;
+    border-radius: 16px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+.delivery-login-logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #176b45;
+}
+.delivery-login-logo span {
+    color: #b51f32;
+}
+.delivery-login-icon {
+    margin: 12px 0 8px;
+    font-size: 48px;
+}
+.delivery-login-card h2 {
+    color: #176b45;
+    margin-bottom: 7px;
+}
+.delivery-login-card p {
+    color: #657269;
+    margin-bottom: 18px;
+}
+.delivery-login-card label {
+    display: block;
+    margin: 10px 0 6px;
+    color: #333;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+.delivery-login-card select,
+.delivery-login-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd8cf;
+    border-radius: 8px;
+    outline: none;
+}
+.delivery-login-card select:focus,
+.delivery-login-card input:focus {
+    border-color: #176b45;
+}
+.delivery-login-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #176b45;
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+}
+.delivery-login-btn:hover {
+    background: #124f34;
+}
+.delivery-login-card .login-error {
+    min-height: 18px;
+    margin: 10px 0 4px;
+    color: #b51f32;
+}
+.back-to-store {
+    color: #176b45;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
 }
