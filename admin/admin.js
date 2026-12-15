@@ -1,5 +1,7 @@
 "use strict";
 
+
+
 if (sessionStorage.getItem("freshGulitAdminLoggedIn") !== "true") {
     window.location.replace("admin-login.html");
     throw new Error("Redirecting to login");
@@ -107,10 +109,6 @@ const defaultProducts = [
     {name:"Air Freshener", price:160, category:"Household", image:"img/air-freshener.jpeg"}
 ];
 
-// ==========================================
-// 3. STORAGE FUNCTIONS
-// ==========================================
-
 function getStorage(key) {
     try {
         const data = JSON.parse(localStorage.getItem(key));
@@ -124,7 +122,7 @@ let products = getStorage("freshGulitProducts");
 let orders = getStorage("freshGulitOrders");
 let customers = getStorage("freshGulitCustomers");
 
-// If no products exist in localStorage yet, load the default 100 products
+
 if (products.length === 0) {
     products = defaultProducts.map(function(item, index) {
         return {
@@ -132,7 +130,7 @@ if (products.length === 0) {
             name: item.name,
             category: item.category,
             price: item.price,
-            stock: 20, // default initial stock
+            stock: 20, 
             image: item.image
         };
     });
@@ -151,9 +149,6 @@ function saveCustomers() {
     localStorage.setItem("freshGulitCustomers", JSON.stringify(customers));
 }
 
-// ==========================================
-// 4. HELPER FUNCTIONS
-// ==========================================
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, function(character) {
@@ -171,9 +166,6 @@ function formatMoney(amount) {
     return Number(amount || 0).toFixed(2) + " ETB";
 }
 
-// ==========================================
-// 5. LOGOUT
-// ==========================================
 
 const logoutButton = document.getElementById("logout-btn");
 
@@ -186,9 +178,6 @@ if (logoutButton) {
     });
 }
 
-// ==========================================
-// 6. PAGE NAVIGATION
-// ==========================================
 
 const navigationLinks = document.querySelectorAll("[data-page]");
 const pages = document.querySelectorAll(".page");
@@ -224,9 +213,7 @@ navigationLinks.forEach(function(link) {
     });
 });
 
-// ==========================================
-// 7. PRODUCT MANAGEMENT
-// ==========================================
+
 
 const productList = document.getElementById("product-list");
 const addProductButton = document.getElementById("add-product-btn");
@@ -419,9 +406,6 @@ if (productSearch) {
     });
 }
 
-// ==========================================
-// 8. INVENTORY MANAGEMENT
-// ==========================================
 
 function displayInventory() {
     const inventoryList = document.getElementById("inventory-list");
@@ -573,10 +557,6 @@ if (orderListElement) {
     });
 }
 
-// ==========================================
-// 10. CUSTOMER MANAGEMENT
-// ==========================================
-
 function displayCustomers() {
     const customerList = document.getElementById("customer-list");
     if (!customerList) return;
@@ -604,10 +584,6 @@ function displayCustomers() {
         customerList.appendChild(row);
     });
 }
-
-// ==========================================
-// 11. RECENT ORDERS
-// ==========================================
 
 function displayRecentOrders() {
     const recentOrders = document.getElementById("recent-orders");
@@ -640,9 +616,7 @@ function displayRecentOrders() {
     });
 }
 
-// ==========================================
-// 12. DASHBOARD STATISTICS
-// ==========================================
+
 
 function updateDashboard() {
     const totalProducts = document.getElementById("total-products");
@@ -667,9 +641,6 @@ function updateDashboard() {
     if (reportSales) reportSales.textContent = formatMoney(sales);
 }
 
-// ==========================================
-// 13. INITIALIZE DASHBOARD
-// ==========================================
 
 function initializeAdminDashboard() {
     displayProducts();
