@@ -1,44 +1,49 @@
 
+"use strict";
+
+// ==========================================
+// 1. ADMIN LOGIN PROTECTION
+// ==========================================
+
 if (sessionStorage.getItem("freshGulitAdminLoggedIn") !== "true") {
     window.location.replace("admin-login.html");
 }
 
-let products = JSON.parse(
-    localStorage.getItem("freshGulitProducts")
-) || [];
+// ==========================================
+// 2. STORAGE FUNCTIONS
+// ==========================================
 
-let orders = JSON.parse(
-    localStorage.getItem("freshGulitOrders")
-) || [];
+function getStorage(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(data) ? data : [];
+    } catch (error) {
+        return [];
+    }
+}
 
-let customers = JSON.parse(
-    localStorage.getItem("freshGulitCustomers")
-) || [];
-
+let products = getStorage("freshGulitProducts");
+let orders = getStorage("freshGulitOrders");
+let customers = getStorage("freshGulitCustomers");
 
 function saveProducts() {
-    localStorage.setItem(
-        "freshGulitProducts",
-        JSON.stringify(products)
-    );
+    localStorage.setItem("freshGulitProducts", JSON.stringify(products));
 }
 
 function saveOrders() {
-    localStorage.setItem(
-        "freshGulitOrders",
-        JSON.stringify(orders)
-    );
+    localStorage.setItem("freshGulitOrders", JSON.stringify(orders));
 }
 
 function saveCustomers() {
-    localStorage.setItem(
-        "freshGulitCustomers",
-        JSON.stringify(customers)
-    );
+    localStorage.setItem("freshGulitCustomers", JSON.stringify(customers));
 }
 
+// ==========================================
+// 3. HELPER FUNCTIONS
+// ==========================================
+
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(character) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
         return {
             "&": "&amp;",
             "<": "&lt;",
@@ -49,9 +54,34 @@ function escapeHTML(value) {
     });
 }
 
+function formatMoney(amount) {
+    return Number(amount || 0).toFixed(2) + " ETB";
+}
+
+// ==========================================
+// 4. LOGOUT
+// ==========================================
+
+const logoutButton = document.getElementById("logout-btn");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", function() {
+
+        if (confirm("Are you sure you want to logout?")) {
+            sessionStorage.removeItem("freshGulitAdminLoggedIn");
+            window.location.replace("admin-login.html");
+        }
+
+    });
+}
+
+// ==========================================
+// 5. PAGE NAVIGATION
+// ==========================================
 
 const navigationLinks = document.querySelectorAll("[data-page]");
 const pages = document.querySelectorAll(".page");
+const pageTitle = document.getElementById("page-title");
 
 navigationLinks.forEach(function(link) {
 
@@ -76,83 +106,82 @@ navigationLinks.forEach(function(link) {
 
         link.classList.add("active");
 
+        if (pageTitle) {
+            pageTitle.textContent =
+                pageName.charAt(0).toUpperCase() + pageName.slice(1);
+        }
+
         updateDashboard();
     });
 
 });
 
-
+// ==========================================
+// 6. PRODUCT MANAGEMENT
+// ==========================================
 
 const productList = document.getElementById("product-list");
-
 const addProductButton = document.getElementById("add-product-btn");
-
 const productFormPanel = document.getElementById("product-form-panel");
-
 const productForm = document.getElementById("product-form");
 
 const productName = document.getElementById("product-name");
-
 const productCategory = document.getElementById("product-category");
-
 const productPrice = document.getElementById("product-price");
-
 const productStock = document.getElementById("product-stock");
 
 const editProductId = document.getElementById("edit-product-id");
-
 const cancelProductButton = document.getElementById("cancel-product-btn");
-
 const formHeading = document.getElementById("form-heading");
 
+function openProductForm() {
+    if (!productForm || !productFormPanel) return;
 
+    productForm.reset();
+    editProductId.value = "";
+    formHeading.textContent = "Add New Product";
+
+    productFormPanel.hidden = false;
+    productFormPanel.style.display = "block";
+}
+
+function closeProductForm() {
+    if (!productForm || !productFormPanel) return;
+
+    productForm.reset();
+    editProductId.value = "";
+    productFormPanel.style.display = "none";
+}
 
 if (addProductButton) {
-    addProductButton.addEventListener("click", function() {
-
-        productForm.reset();
-
-        editProductId.value = "";
-
-        formHeading.textContent = "Add New Product";
-
-        productFormPanel.style.display = "block";
-
-    });
+    addProductButton.addEventListener("click", openProductForm);
 }
-
 
 if (cancelProductButton) {
-    cancelProductButton.addEventListener("click", function() {
-
-        productForm.reset();
-
-        editProductId.value = "";
-
-        productFormPanel.style.display = "none";
-
-    });
+    cancelProductButton.addEventListener("click", closeProductForm);
 }
+
+// ADD AND EDIT PRODUCT
 
 if (productForm) {
 
     productForm.addEventListener("submit", function(event) {
-
         event.preventDefault();
 
         const name = productName.value.trim();
-
         const category = productCategory.value;
-
         const price = Number(productPrice.value);
-
         const stock = Number(productStock.value);
 
-        if (!name || !category || price < 0 || stock < 0 ||
-            !Number.isFinite(price) || !Number.isFinite(stock)) {
-
+        if (
+            !name ||
+            !category ||
+            !Number.isFinite(price) ||
+            !Number.isInteger(stock) ||
+            price <= 0 ||
+            stock < 0
+        ) {
             alert("Please enter valid product information.");
-
             return;
         }
 
@@ -164,12 +193,15 @@ if (productForm) {
                 return String(item.id) === existingId;
             });
 
-            if (product) {
-                product.name = name;
-                product.category = category;
-                product.price = price;
-                product.stock = stock;
+            if (!product) {
+                alert("Product not found.");
+                return;
             }
+
+            product.name = name;
+            product.category = category;
+            product.price = price;
+            product.stock = stock;
 
             alert("Product updated successfully!");
 
@@ -186,85 +218,75 @@ if (productForm) {
             products.push(newProduct);
 
             alert("Product added successfully!");
-
         }
 
         saveProducts();
-
         displayProducts();
-
+        displayInventory();
         updateDashboard();
 
-        productForm.reset();
-
-        editProductId.value = "";
-
-        productFormPanel.style.display = "none";
-
+        closeProductForm();
     });
 
 }
 
-function displayProducts() {
+// DISPLAY PRODUCTS
+
+function displayProducts(productData = products) {
 
     if (!productList) return;
 
     productList.innerHTML = "";
 
-    if (products.length === 0) {
-
+    if (productData.length === 0) {
         productList.innerHTML = `
             <tr>
                 <td colspan="6">No products available.</td>
             </tr>
         `;
-
         return;
     }
 
-    products.forEach(function(product) {
+    productData.forEach(function(product) {
 
         const row = document.createElement("tr");
 
         row.innerHTML = `
+            <td>${escapeHTML(product.id)}</td>
             <td>${escapeHTML(product.name)}</td>
-            <td>${escapeHTML(product.category || "")}</td>
-            <td>${Number(product.price).toFixed(2)} ETB</td>
+            <td>${escapeHTML(product.category)}</td>
+            <td>${formatMoney(product.price)}</td>
             <td>${Number(product.stock)}</td>
             <td>
-                ${Number(product.stock) <= 5
-                    ? "Low Stock"
-                    : "Available"}
-            </td>
-            <td>
-                <button class="edit-product" data-id="${product.id}">
+                <button type="button" class="edit-product"
+                    data-id="${escapeHTML(product.id)}">
                     Edit
                 </button>
 
-                <button class="delete-product" data-id="${product.id}">
+                <button type="button" class="delete-product"
+                    data-id="${escapeHTML(product.id)}">
                     Delete
                 </button>
             </td>
         `;
 
         productList.appendChild(row);
-
     });
-
 }
 
+// EDIT AND DELETE PRODUCT BUTTONS
 
 if (productList) {
 
     productList.addEventListener("click", function(event) {
 
-        const id = event.target.dataset.id;
+        const button = event.target.closest("button");
 
-        if (!id) return;
+        if (!button) return;
 
-  
+        const id = button.dataset.id;
 
-        if (event.target.classList.contains("edit-product")) {
+        if (button.classList.contains("edit-product")) {
 
             const product = products.find(function(item) {
                 return String(item.id) === id;
@@ -273,50 +295,39 @@ if (productList) {
             if (!product) return;
 
             productName.value = product.name;
-
-            productCategory.value = product.category || "";
-
+            productCategory.value = product.category;
             productPrice.value = product.price;
-
             productStock.value = product.stock;
 
             editProductId.value = product.id;
-
             formHeading.textContent = "Edit Product";
 
+            productFormPanel.hidden = false;
             productFormPanel.style.display = "block";
-
         }
 
+        if (button.classList.contains("delete-product")) {
 
-
-        if (event.target.classList.contains("delete-product")) {
-
-            const confirmation = confirm(
-                "Are you sure you want to delete this product?"
-            );
-
-            if (confirmation) {
+            if (confirm("Are you sure you want to delete this product?")) {
 
                 products = products.filter(function(item) {
                     return String(item.id) !== id;
                 });
 
                 saveProducts();
-
                 displayProducts();
-
+                displayInventory();
                 updateDashboard();
 
+                alert("Product deleted successfully!");
             }
-
         }
 
     });
 
 }
 
-
+// SEARCH PRODUCTS
 
 const productSearch = document.getElementById("product-search");
 
@@ -324,56 +335,25 @@ if (productSearch) {
 
     productSearch.addEventListener("input", function() {
 
-        const searchText = productSearch.value.toLowerCase();
+        const searchText = productSearch.value.toLowerCase().trim();
 
         const filteredProducts = products.filter(function(product) {
 
-            return product.name.toLowerCase().includes(searchText) ||
-                String(product.category || "").toLowerCase().includes(searchText);
+            return (
+                String(product.name).toLowerCase().includes(searchText) ||
+                String(product.category).toLowerCase().includes(searchText)
+            );
 
         });
 
-        if (!productList) return;
-
-        productList.innerHTML = "";
-
-        if (filteredProducts.length === 0) {
-            productList.innerHTML = `
-                <tr>
-                    <td colspan="6">No matching products found.</td>
-                </tr>
-            `;
-            return;
-        }
-
-        filteredProducts.forEach(function(product) {
-
-            const row = document.createElement("tr");
-
-            row.innerHTML = `
-                <td>${escapeHTML(product.name)}</td>
-                <td>${escapeHTML(product.category || "")}</td>
-                <td>${Number(product.price).toFixed(2)} ETB</td>
-                <td>${Number(product.stock)}</td>
-                <td>${Number(product.stock) <= 5 ? "Low Stock" : "Available"}</td>
-                <td>
-                    <button class="edit-product" data-id="${product.id}">
-                        Edit
-                    </button>
-                    <button class="delete-product" data-id="${product.id}">
-                        Delete
-                    </button>
-                </td>
-            `;
-
-            productList.appendChild(row);
-
-        });
-
+        displayProducts(filteredProducts);
     });
 
 }
 
+// ==========================================
+// 7. INVENTORY MANAGEMENT
+// ==========================================
 
 function displayInventory() {
 
@@ -383,28 +363,94 @@ function displayInventory() {
 
     inventoryList.innerHTML = "";
 
+    if (products.length === 0) {
+        inventoryList.innerHTML = `
+            <tr>
+                <td colspan="5">No inventory available.</td>
+            </tr>
+        `;
+        return;
+    }
+
     products.forEach(function(product) {
 
         const row = document.createElement("tr");
 
+        const lowStock = Number(product.stock) <= 5;
+
         row.innerHTML = `
             <td>${escapeHTML(product.name)}</td>
-            <td>${escapeHTML(product.category || "")}</td>
+            <td>${escapeHTML(product.category)}</td>
             <td>${Number(product.stock)}</td>
+            <td>${lowStock ? "Restock Needed" : "In Stock"}</td>
             <td>
-                ${Number(product.stock) <= 5
-                    ? "Restock Needed"
-                    : "In Stock"}
+                <input
+                    type="number"
+                    class="stock-input"
+                    min="0"
+                    step="1"
+                    value="${Number(product.stock)}"
+                    data-id="${escapeHTML(product.id)}"
+                    aria-label="New stock quantity for ${escapeHTML(product.name)}"
+                >
+                <button
+                    type="button"
+                    class="update-stock"
+                    data-id="${escapeHTML(product.id)}">
+                    Update
+                </button>
             </td>
         `;
 
         inventoryList.appendChild(row);
-
     });
 
 }
 
+// UPDATE STOCK
 
+const inventoryListElement = document.getElementById("inventory-list");
+
+if (inventoryListElement) {
+
+    inventoryListElement.addEventListener("click", function(event) {
+
+        if (!event.target.classList.contains("update-stock")) return;
+
+        const id = event.target.dataset.id;
+
+        const input = inventoryListElement.querySelector(
+            `.stock-input[data-id="${CSS.escape(id)}"]`
+        );
+
+        const newStock = Number(input.value);
+
+        if (!Number.isInteger(newStock) || newStock < 0) {
+            alert("Enter a valid stock quantity.");
+            return;
+        }
+
+        const product = products.find(function(item) {
+            return String(item.id) === id;
+        });
+
+        if (!product) return;
+
+        product.stock = newStock;
+
+        saveProducts();
+        displayProducts();
+        displayInventory();
+        updateDashboard();
+
+        alert("Inventory updated successfully!");
+    });
+
+}
+
+// ==========================================
+// 8. ORDER MANAGEMENT
+// ==========================================
 
 function displayOrders() {
 
@@ -415,13 +461,11 @@ function displayOrders() {
     orderList.innerHTML = "";
 
     if (orders.length === 0) {
-
         orderList.innerHTML = `
             <tr>
                 <td colspan="5">No orders available.</td>
             </tr>
         `;
-
         return;
     }
 
@@ -429,28 +473,43 @@ function displayOrders() {
 
         const row = document.createElement("tr");
 
+        const status = order.status || "Pending";
+
+        const allowedStatuses = [
+            "Pending",
+            "Processing",
+            "Delivered",
+            "Cancelled"
+        ];
+
         row.innerHTML = `
             <td>${escapeHTML(order.id)}</td>
             <td>${escapeHTML(order.customer || "Customer")}</td>
-            <td>${Number(order.total || 0).toFixed(2)} ETB</td>
+            <td>${formatMoney(order.total)}</td>
+            <td>${escapeHTML(order.date || "-")}</td>
             <td>
-                <select class="order-status" data-id="${escapeHTML(order.id)}">
-                    <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
-                    <option value="Processing" ${order.status === "Processing" ? "selected" : ""}>Processing</option>
-                    <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
-                    <option value="Cancelled" ${order.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                <select class="order-status"
+                    data-id="${escapeHTML(order.id)}">
+
+                    ${allowedStatuses.map(function(value) {
+                        return `
+                            <option value="${value}"
+                                ${status === value ? "selected" : ""}>
+                                ${value}
+                            </option>
+                        `;
+                    }).join("")}
+
                 </select>
             </td>
-            <td>${escapeHTML(order.date || "-")}</td>
         `;
 
         orderList.appendChild(row);
-
     });
 
 }
 
-
+// UPDATE ORDER STATUS
 
 const orderListElement = document.getElementById("order-list");
 
@@ -458,33 +517,31 @@ if (orderListElement) {
 
     orderListElement.addEventListener("change", function(event) {
 
-        if (event.target.classList.contains("order-status")) {
+        if (!event.target.classList.contains("order-status")) return;
 
-            const id = event.target.dataset.id;
+        const id = event.target.dataset.id;
 
-            const order = orders.find(function(item) {
-                return String(item.id) === id;
-            });
+        const order = orders.find(function(item) {
+            return String(item.id) === id;
+        });
 
-            if (order) {
+        if (!order) return;
 
-                order.status = event.target.value;
+        order.status = event.target.value;
 
-                saveOrders();
+        saveOrders();
 
-                updateDashboard();
+        displayRecentOrders();
+        updateDashboard();
 
-                alert("Order status updated!");
-
-            }
-
-        }
-
+        alert("Order status updated successfully!");
     });
 
 }
 
-
+// ==========================================
+// 9. CUSTOMER MANAGEMENT
+// ==========================================
 
 function displayCustomers() {
 
@@ -495,13 +552,11 @@ function displayCustomers() {
     customerList.innerHTML = "";
 
     if (customers.length === 0) {
-
         customerList.innerHTML = `
             <tr>
                 <td colspan="3">No customers available.</td>
             </tr>
         `;
-
         return;
     }
 
@@ -510,18 +565,19 @@ function displayCustomers() {
         const row = document.createElement("tr");
 
         row.innerHTML = `
+            <td>${escapeHTML(customer.id || "-")}</td>
             <td>${escapeHTML(customer.name || "Customer")}</td>
             <td>${escapeHTML(customer.email || "-")}</td>
-            <td>${escapeHTML(customer.phone || "-")}</td>
         `;
 
         customerList.appendChild(row);
-
     });
 
 }
 
-
+// ==========================================
+// 10. RECENT ORDERS
+// ==========================================
 
 function displayRecentOrders() {
 
@@ -534,13 +590,11 @@ function displayRecentOrders() {
     const latestOrders = [...orders].reverse().slice(0, 5);
 
     if (latestOrders.length === 0) {
-
         recentOrders.innerHTML = `
             <tr>
                 <td colspan="4">No recent orders.</td>
             </tr>
         `;
-
         return;
     }
 
@@ -551,29 +605,26 @@ function displayRecentOrders() {
         row.innerHTML = `
             <td>${escapeHTML(order.id)}</td>
             <td>${escapeHTML(order.customer || "Customer")}</td>
-            <td>${Number(order.total || 0).toFixed(2)} ETB</td>
+            <td>${formatMoney(order.total)}</td>
             <td>${escapeHTML(order.status || "Pending")}</td>
         `;
 
         recentOrders.appendChild(row);
-
     });
 
 }
 
+// ==========================================
+// 11. DASHBOARD STATISTICS
+// ==========================================
 
 function updateDashboard() {
 
     const totalProducts = document.getElementById("total-products");
-
     const totalOrders = document.getElementById("total-orders");
-
     const totalSales = document.getElementById("total-sales");
-
     const lowStock = document.getElementById("low-stock");
-
     const reportSales = document.getElementById("report-sales");
-
 
     const lowStockProducts = products.filter(function(product) {
         return Number(product.stock) <= 5;
@@ -581,14 +632,11 @@ function updateDashboard() {
 
     const sales = orders.reduce(function(total, order) {
 
-        if (order.status === "Cancelled") {
-            return total;
-        }
+        if (order.status === "Cancelled") return total;
 
         return total + Number(order.total || 0);
 
     }, 0);
-
 
     if (totalProducts) {
         totalProducts.textContent = products.length;
@@ -599,7 +647,7 @@ function updateDashboard() {
     }
 
     if (totalSales) {
-        totalSales.textContent = sales.toFixed(2) + " ETB";
+        totalSales.textContent = formatMoney(sales);
     }
 
     if (lowStock) {
@@ -607,47 +655,22 @@ function updateDashboard() {
     }
 
     if (reportSales) {
-        reportSales.textContent = sales.toFixed(2) + " ETB";
+        reportSales.textContent = formatMoney(sales);
     }
 
 }
 
-
-const logoutButton = document.getElementById("logout-btn");
-
-if (logoutButton) {
-
-    logoutButton.addEventListener("click", function() {
-
-        const confirmation = confirm(
-            "Are you sure you want to logout?"
-        );
-
-        if (confirmation) {
-
-            sessionStorage.removeItem("freshGulitAdminLoggedIn");
-
-            window.location.replace("admin-login.html");
-
-        }
-
-    });
-
-}
-
+// ==========================================
+// 12. INITIALIZE DASHBOARD
+// ==========================================
 
 function initializeAdminDashboard() {
 
     displayProducts();
-
     displayInventory();
-
     displayOrders();
-
     displayCustomers();
-
     displayRecentOrders();
-
     updateDashboard();
 
 }
