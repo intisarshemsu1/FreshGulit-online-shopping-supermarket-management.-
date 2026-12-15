@@ -1,7 +1,5 @@
 "use strict";
 
-
-
 if (sessionStorage.getItem("freshGulitAdminLoggedIn") !== "true") {
     window.location.replace("admin-login.html");
     throw new Error("Redirecting to login");
@@ -86,16 +84,23 @@ const defaultProducts = [
     {name:"cookies", price:100, category:"Snacks", image:"img/cookies.jpeg"},
     {name:"granola Bar", price:85, category:"Snacks", image:"img/granola bar.jpeg"},
 
-    {name:"Face Wash", price:250, category:"Skincare", image:"img/face-wash.jpeg"},
-    {name:"Moisturizer", price:300, category:"Skincare", image:"img/moisturizer.jpeg"},
-    {name:"Sunscreen", price:450, category:"Skincare", image:"img/sunscreen.jpeg"},
-    {name:"Body Lotion", price:280, category:"Skincare", image:"img/body-lotion.jpeg"},
-    {name:"Facial Cleanser", price:320, category:"Skincare", image:"img/facial-cleanser.jpeg"},
-    {name:"Lip Balm", price:120, category:"Skincare", image:"img/lip-balm.jpeg"},
-    {name:"Face Serum", price:500, category:"Skincare", image:"img/face-serum.jpeg"},
-    {name:"Toner", price:350, category:"Skincare", image:"img/toner.jpeg"},
-    {name:"Hand Cream", price:180, category:"Skincare", image:"img/hand-cream.jpeg"},
-    {name:"Aloe Vera Gel", price:220, category:"Skincare", image:"img/aloe-vera-gel.jpeg"},
+    {name:"Face Wash", price:250, category:"Skincare", image:"img/image.png"},
+    {name:"Moisturizer", price:300, category:"Skincare", image:"img/image.png"},
+    {name:"Sunscreen", price:450, category:"Skincare", image:"img/image.png"},
+    {name:"Body Lotion", price:280, category:"Skincare", image:"img/image.png"},
+    {name:"Facial Cleanser", price:320, category:"Skincare", image:"img/image.png"},
+    {name:"Lip Balm", price:120, category:"Skincare", image:"img/image.png"},
+    {name:"Face Serum", price:500, category:"Skincare", image:"img/image.png"},
+    {name:"Toner", price:350, category:"Skincare", image:"img/image.png"},
+    {name:"Hand Cream", price:180, category:"Skincare", image:"img/image.png"},
+    {name:"Aloe Vera Gel", price:220, category:"Skincare", image:"img/image.png"},
+    {name:"Vitamin C Cream", price:380, category:"Skincare", image:"img/image.png"},
+    {name:"Night Cream", price:420, category:"Skincare", image:"img/image.png"},
+    {name:"Hand Sanitizer", price:150, category:"Skincare", image:"img/image.png"},
+    {name:"Makeup Remover", price:260, category:"Skincare", image:"img/image.png"},
+    {name:"Baby Lotion", price:240, category:"Skincare", image:"img/image.png"},
+    {name:"Foot Cream", price:200, category:"Skincare", image:"img/image.png"},
+    {name:"Exfoliating Scrub", price:330, category:"Skincare", image:"img/image.png"},
 
     {name:"Laundry Detergent", price:180, category:"Household", image:"img/laundry-detergent.jpeg"},
     {name:"Dishwashing Liquid", price:100, category:"Household", image:"img/dishwashing-liquid.jpeg"},
@@ -106,8 +111,17 @@ const defaultProducts = [
     {name:"Sponge", price:30, category:"Household", image:"img/sponge.jpeg"},
     {name:"Bleach", price:90, category:"Household", image:"img/bleach.jpeg"},
     {name:"Garbage Bags", price:70, category:"Household", image:"img/garbage-bags.jpeg"},
-    {name:"Air Freshener", price:160, category:"Household", image:"img/air-freshener.jpeg"}
+    {name:"Air Freshener", price:160, category:"Household", image:"img/air-freshener.jpeg"},
+
+    // Holiday Deals
+    {name:"Cozy Sweater", price:850, category:"Holiday", stock:20, image:"img/cozy sweater.jpg"},
+    {name:"Winter Scarf", price:450, category:"Holiday", stock:20, image:"img/winter scarf.jpg"},
+    {name:"Gift Box", price:600, category:"Holiday", stock:20, image:"img/gift-box.svg"},
+    {name:"Holiday Pajamas", price:750, category:"Holiday", stock:20, image:"img/holiday pajamas.jpg"},
+    {name:"Christmas Hat", price:300, category:"Holiday", stock:20, image:"img/christmas hat.jpg"},
+    {name:"Holiday Slippers", price:550, category:"Holiday", stock:20, image:"img/holiday slippers.jpg"},
 ];
+
 
 function getStorage(key) {
     try {
@@ -130,7 +144,7 @@ if (products.length === 0) {
             name: item.name,
             category: item.category,
             price: item.price,
-            stock: 20, 
+            stock: 20, // default initial stock
             image: item.image
         };
     });
@@ -148,6 +162,7 @@ function saveOrders() {
 function saveCustomers() {
     localStorage.setItem("freshGulitCustomers", JSON.stringify(customers));
 }
+
 
 
 function escapeHTML(value) {
@@ -212,7 +227,6 @@ navigationLinks.forEach(function(link) {
         updateDashboard();
     });
 });
-
 
 
 const productList = document.getElementById("product-list");
@@ -406,6 +420,9 @@ if (productSearch) {
     });
 }
 
+// ==========================================
+// 8. INVENTORY MANAGEMENT
+// ==========================================
 
 function displayInventory() {
     const inventoryList = document.getElementById("inventory-list");
@@ -491,9 +508,7 @@ if (inventoryListElement) {
     });
 }
 
-// ==========================================
-// 9. ORDER MANAGEMENT
-// ==========================================
+
 
 function displayOrders() {
     const orderList = document.getElementById("order-list");
@@ -557,6 +572,8 @@ if (orderListElement) {
     });
 }
 
+
+
 function displayCustomers() {
     const customerList = document.getElementById("customer-list");
     if (!customerList) return;
@@ -584,6 +601,7 @@ function displayCustomers() {
         customerList.appendChild(row);
     });
 }
+
 
 function displayRecentOrders() {
     const recentOrders = document.getElementById("recent-orders");
