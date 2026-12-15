@@ -6,8 +6,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6fa;
-    color: #263248;
+    background: #f5f7f5;
+    color: #222;
 }
 
 .dashboard {
@@ -18,7 +18,8 @@ body {
 /* Sidebar */
 .sidebar {
     width: 240px;
-    background-color: #17243a;
+    background: #176b45;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
     color: white;
     padding: 25px 20px;
     display: flex;
@@ -28,6 +29,11 @@ body {
 .logo {
     margin-bottom: 40px;
     font-size: 23px;
+    color: #fff;
+}
+
+.logo span {
+    color: #ffd54f;
 }
 
 .sidebar nav {
@@ -37,7 +43,7 @@ body {
 }
 
 .sidebar a {
-    color: #cbd5e1;
+    color: #eaf7f0;
     text-decoration: none;
     padding: 13px;
     border-radius: 8px;
@@ -46,8 +52,8 @@ body {
 
 .sidebar a:hover,
 .sidebar a.active {
-    background-color: #315fba;
-    color: white;
+    background: #b51f32;
+    color: #fff;
 }
 
 .sidebar-bottom {
@@ -66,10 +72,16 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
+    background: #fff;
+    border: 1px solid #e6eee9;
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: 0 3px 12px rgba(23, 107, 69, 0.05);
 }
 
 .header h1 {
     font-size: 27px;
+    color: #176b45;
 }
 
 .profile {
@@ -82,15 +94,17 @@ body {
 .avatar {
     width: 40px;
     height: 40px;
-    background-color: #315fba;
+    background: #176b45;
     color: white;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
+
 .welcome {
-    background: linear-gradient(120deg, #315fba, #5989df);
+    background: linear-gradient(110deg, #075b39, #16784d);
+    border-left: 8px solid #ffd54f;
     color: white;
     padding: 30px;
     border-radius: 15px;
@@ -106,7 +120,7 @@ body {
 }
 
 .welcome p {
-    color: #e5edff;
+    color: #effaf4;
 }
 
 .welcome-icon {
@@ -124,8 +138,9 @@ body {
 .stat-card {
     background-color: white;
     padding: 22px;
+    border: 1px solid #e6eee9;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 5px 16px rgba(23, 107, 69, 0.07);
 }
 
 .stat-icon {
@@ -139,20 +154,20 @@ body {
     font-size: 20px;
 }
 
-.blue {
-    background-color: #e2ecff;
+.stat-icon.blue {
+    background: #e8f5ee;
 }
 
-.orange {
-    background-color: #fff0d9;
+.stat-icon.orange {
+    background: #fff5dc;
 }
 
-.green {
-    background-color: #dcf7e7;
+.stat-icon.green {
+    background: #dff4e8;
 }
 
 .stat-card h3 {
-    color: #64748b;
+    color: #667268;
     font-size: 14px;
     margin-bottom: 10px;
 }
@@ -160,6 +175,7 @@ body {
 .stat-card p {
     font-size: 27px;
     font-weight: bold;
+    color: #176b45;
 }
 
 
@@ -172,11 +188,13 @@ body {
 .history-section h2 {
     margin-bottom: 20px;
     font-size: 21px;
+    color: #176b45;
 }
 
 .order-card {
     background-color: white;
     padding: 22px;
+    border: 1px solid #e6eee9;
     border-radius: 12px;
     margin-bottom: 18px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
@@ -191,6 +209,7 @@ body {
 
 .order-header h3 {
     font-size: 18px;
+    color: #176b45;
 }
 
 .status {
@@ -201,13 +220,13 @@ body {
 }
 
 .delivering {
-    background-color: #e0edff;
-    color: #2563eb;
+    background: #e3f3ea;
+    color: #176b45;
 }
 
 .pending {
-    background-color: #fff0d9;
-    color: #c27a16;
+    background: #fff4c8;
+    color: #9a7414;
 }
 
 .order-info {
@@ -241,7 +260,7 @@ body {
 }
 
 .details-btn {
-    background-color: #315fba;
+    background: #176b45;
     color: white;
     border: none;
     padding: 11px 18px;
@@ -250,7 +269,7 @@ body {
 }
 
 .details-btn:hover {
-    background-color: #244b98;
+    background: #b51f32;
 }
 
 table {
@@ -268,8 +287,8 @@ td {
 }
 
 th {
-    background-color: #edf2fa;
-    color: #475569;
+    background: #eef7f1;
+    color: #176b45;
     font-size: 14px;
 }
 
@@ -278,16 +297,34 @@ td {
 }
 
 .delivered {
-    color: #159447;
+    color: #176b45;
     font-weight: bold;
 }
 
 
 footer {
     text-align: center;
-    color: #94a3b8;
+    color: #6e7d73;
     padding: 20px;
     font-size: 13px;
+}
+
+#driver-login-gate input {
+    border: 1px solid #ccd8d1 !important;
+    outline: none;
+}
+
+#driver-login-gate input:focus {
+    border-color: #176b45 !important;
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.10);
+}
+
+#driver-login-gate button {
+    background: #176b45 !important;
+}
+
+#driver-login-gate button:hover {
+    background: #b51f32 !important;
 }
 
 
