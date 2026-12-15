@@ -3,507 +3,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-
     <title>FreshGulit | Christmas Shopping</title>
-
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="product.css">
     <script src="script.js" defer></script>
-      <script src="product.js" defer></script>
+    <script src="product.js" defer></script>
 </head>
-
 <body>
 
-    
     <div class="holiday-top">
-        🎄 Merry Christmas! Celebrate the holiday season with FreshGulit 🎁
-        <a href="customer/login.html" class="top-open-btn">open</a>
+        <span>🎄 Merry Christmas! Celebrate the holiday season with FreshGulit 🎁</span>
+        <a href="customer/login.html" class="top-open-btn">Open</a>
     </div>
+
     <header class="fresh-header">
         <div class="header-row">
+            <div class="header-left">
+                <button class="menu-btn" type="button" onclick="toggleMenu()" aria-label="Open Menu">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
 
-         
-            <button class="menu-btn" type="button" onclick="toggleMenu()" aria-label="Open Menu">
-                <span class="menu-line"></span>
-                <span class="menu-line"></span>
-                <span class="menu-line"></span>
-            </button>
-            
-
-    
-            <a href="index.html" class="logo" aria-label="FreshGulit Home">
-                <span class="logo-text">freshgulit</span>
-                <svg class="logo-curve" viewBox="0 0 100 22" width="76" height="16" fill="none">
-                    <path d="M8 4 C 30 20, 68 20, 88 6" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M82 4 L 92 5 L 89 15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-
-        
-            <a href="customer/login.html" class="account-btn">
-                <span>Sign in ›</span>
-                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M4 20 C4 15.5, 8 14, 12 14 C16 14, 20 15.5, 20 20"></path>
-                </svg>
-            </a>
-        <header class="freshguilt-header">
-            <button class="menu-btn" onclick="window.location.href='product.html'">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <div class="freshguilt-logo">
-            <a href="index.html"><i class="fa-solid fa-leaf" style="color:#ffc220;"></i></a>
-        </div>
-
-        <div class="search-container">
-            <input type="text" id="search-input" placeholder="Search FreshGulit">
-            <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </div>
-            <div class="cart-container">
-            <a href="customer/cart.html">
-                <div class="cart-icon-wrapper">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span class="cart-badge" id="count">0</span>
-                </div>
-                <span class="cart-price" id="cart-total-header">0.00 ETB</span>
-            </a>
-        </div>
-    </header>
-            <div class="location-bar">
-        <i class="fa-solid fa-hand-holding-dollar"></i>
-        <strong>How do you want your items?</strong>
-        <span class="location-text">
-            <a href="admin/admin.html">Admin</a> |
-            <a href="delivery/delivery.html">Delivery</a> |
-            <a href="customer/login.html">Sign In</a>
-        </span>
-    </div>
-            <nav class="category-rail">
-        <button class="pill active" data-category="All">All</button>
-        <button class="pill" data-category="Electronics">Electronics</button>
-        <button class="pill" data-category="Produce">Fruits & Veg</button>
-        <button class="pill" data-category="Meat">Meat & Fish</button>
-        <button class="pill" data-category="Dairy">Dairy & Eggs</button>
-        <button class="pill" data-category="Bakery">Bakery</button>
-        <button class="pill" data-category="Drinks">Drinks</button>
-        <button class="pill" data-category="Snacks">Snacks</button>
-        <button class="pill" data-category="Household">Household</button>
-        <button class="pill" data-category="Baby">Baby</button>
-        <button class="pill" data-category="School">School</button>
-        <button class="pill" data-category="Personal">Beauty</button>
-    </nav>
-            <section class="promo-grid" id="promo-section">
-        <div class="promo-card tall-card" style="background-color:#f7e8d0;">
-            <h3>Major gift savings—ooh!</h3>
-            <a href="product.html">Shop now</a>
-            <div class="promo-img-placeholder">🎁</div>
-            <div class="badge-red">Rollbacks & more</div>
-        </div>
-
-        <div class="right-column">
-            <div class="promo-card small-card" style="background-color:#f7e8d0;">
-                <h3>Fresh treats hit the bakery</h3>
-                <a href="product.html?category=Bakery">Shop now</a>
-                <div class="promo-img-placeholder">🍰</div>
+                <a href="index.html" class="logo" aria-label="FreshGulit Home">
+                    <span class="logo-text">freshgulit</span>
+                    <svg class="logo-curve" viewBox="0 0 100 22" width="76" height="16" fill="none">
+                        <path d="M8 4 C 30 20, 68 20, 88 6" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M82 4 L 92 5 L 89 15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             </div>
 
-            <div class="promo-card small-card" style="background-color:#004f27;">
-                <h3 style="color:white;">Home Savings</h3>
-                <a href="product.html?category=Household" style="color:white;">Shop now</a>
-                <div class="promo-img-placeholder">🧹</div>
-                <div class="price-tag"><s>1500 ETB</s><br>900 <sup>ETB</sup></div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search fresh groceries, gifts, and everyday essentials...">
+                <button type="button" class="search-btn" aria-label="Search">🔍</button>
             </div>
-        </div>
-    </section>
-            <section id="products-section" class="products-section">
-        <div class="section-heading-row">
-            <h2 class="section-title" id="product-heading">Featured Products</h2>
-            <a href="product.html" class="view-all-link">View All Products →</a>
-        </div>
 
-        <div class="product-grid" id="product-list"></div>
-        <p id="no-products" hidden style="text-align:center;padding:20px;">
-            No products found.
-        </p>
-    </section>
-
-    <a href="customer/cart.html" class="cart-btn" aria-label="Cart">
-                <svg viewBox="0 0 36 32" width="42" height="36" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4 H7 L12 21 H29 L33 10 H9"></path>
-                    <circle cx="14" cy="27" r="2.2" fill="#ffffff" stroke="none"></circle>
-                    <circle cx="27" cy="27" r="2.2" fill="#ffffff" stroke="none"></circle>
-                </svg>
-                <span class="cart-count" id="count">0</span>
-            </a>
-
-                </div>
-    </header>
-
-    <div class="old-header">
-        <div class="logo">Fresh<span>Gulit</span> 🎄</div>
-
-        <div class="search-box">
-            <input type="text" id="search-input"
-                placeholder="Search groceries and products...">
-            <button id="search-btn">🔍</button>
+            <div class="header-actions">
+                <a href="customer/login.html" class="account-btn">👤 Sign in ›</a>
+                <a href="customer/wishlist.html" class="account-btn">❤️ Wishlist</a>
+                <a href="customer/cart.html" class="cart-btn">🛒 <span id="cart-count">0</span> | <span id="cart-total">0.00 ETB</span></a>
+            </div>
         </div>
 
         <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="#product">Shop</a>
-            <a href="#categories">Categories</a>
-            <a href="admin/admin.html">Admin</a>
-            <a href="delivery/delivery.html">delivery</a>
-            <a href="customer/login.html">👤 Sign in</a>
-            <a href="customer/profile.html">orders</a>
-            <a href="customer/wishlist.html">❤️wishlist</a>
-            
-    
-            <a href="customer/cart.html" class="cart-btn">
-            </a>
+            <div class="nav-main">
+                <a href="index.html" class="active">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#holiday-deals">Christmas Offers</a>
+                <a href="customer/orders.html">Orders</a>
+                <a href="delivery/login.html">Delivery</a>
+                <a href="admin/login.html">Admin</a>
+            </div>
+            <span class="location-tag">📍 Deliver to <strong>Addis Ababa, Ethiopia</strong></span>
         </nav>
-    </div>
-        
 
-
-        
-
-    <nav class="sub-nav">
-        <a href="#offers">Deals</a>
-        <a href="#categories">All Categories</a>
-        <a href="#product">Groceries & Electronics</a>
-        <a href="#offers">Christmas Offers</a>
-        <a href="customer/wishlist.html">Admin</a>
-        <a href="admin/admin.html">Admin</a>
-        <a href="delivery/delivery.html">Delivery</a>
-    </nav>
-
-    <div class="location-bar">
-        📍 Deliver to Ethiopia 
-    </div>
-
-    <section class="hero">
-        <div class="hero-content">
-            <h1>🎄 Celebrate Christmas with FreshGulit!</h1>
-
-            <p>
-                Make your holiday special with fresh groceries,
-                delicious food, and everyday essentials.
-                Everything you need, all in one place!
-            </p>
-
-            <a id="shop-now-btn" href="products.html" class="hero-btn" style="display:inline-block; padding: 10px 20px; background: #176b45; color: white; text-decoration: none; border-radius: 5px; margin-top: 15px; font-weight: bold;">
-                Start Shopping →
-                
-            </a>
+        <div class="category-pills">
+            <button type="button" class="active">All</button>
+            <button type="button">Electronics</button>
+            <button type="button">Fruits & Veg</button>
+            <button type="button">Meat & Fish</button>
+            <button type="button">Dairy & Eggs</button>
+            <button type="button">Bakery</button>
+            <button type="button">Drinks</button>
+            <button type="button">Snacks</button>
+            <button type="button">Household</button>
+            <button type="button">Baby</button>
+            <button type="button">School</button>
+            <button type="button">Beauty</button>
         </div>
+    </header>
 
-        <div class="hero-decoration">
-            🎄🎁
+    <main>
+        <section class="hero-banner">
+            <div class="hero-content">
+                <span class="badge">🎄 FRESHGULIT HOLIDAY COLLECTION</span>
+                <h1>Celebrate Christmas with FreshGulit!</h1>
+                <p>Make your holiday special with fresh groceries, delicious food, gifts, and everyday essentials. Everything you need, all in one place!</p>
+                <div class="hero-perks">
+                    <span>🎁 Holiday Deals</span>
+                    <span>🚚 Free Delivery Over 500 ETB</span>
+                    <span>💚 Fresh Every Day</span>
+                </div>
+                <a href="#featured" class="cta-btn">Start Shopping →</a>
+            </div>
+            <div class="hero-art">🎄🎁</div>
+        </section>
+
+        <section class="holiday-hub">
+            <div class="countdown-card">
+                <div class="countdown-header">
+                    <span class="santa-icon">🎅</span>
+                    <div>
+                        <h2>Christmas Is Coming!</h2>
+                        <p>Get ready for the most wonderful shopping season.</p>
+                    </div>
+                </div>
+                <div class="countdown-grid" id="countdown">
+                    <div class="time-box"><span id="days">09</span><small>Days</small></div>
+                    <div class="time-box"><span id="hours">14</span><small>Hours</small></div>
+                    <div class="time-box"><span id="minutes">39</span><small>Minutes</small></div>
+                    <div class="time-box"><span id="seconds">13</span><small>Seconds</small></div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>🎁 Explore Christmas Collections</h2>
+                <p>Everything you need for a beautiful Christmas celebration.</p>
+            </div>
+
+            <div class="collections-grid">
+                <a href="#bakery" class="collection-card">
+                    <span class="card-emoji">🍰</span>
+                    <h3>Christmas Bakery</h3>
+                    <p>Discover delicious treats →</p>
+                </a>
+                <a href="#groceries" class="collection-card">
+                    <span class="card-emoji">🥑</span>
+                    <h3>Fresh Groceries</h3>
+                    <p>Shop fresh products →</p>
+                </a>
+                <a href="#gifts" class="collection-card">
+                    <span class="card-emoji">🎁</span>
+                    <h3>Holiday Gifts</h3>
+                    <p>Find special gifts →</p>
+                </a>
+                <a href="#drinks" class="collection-card">
+                    <span class="card-emoji">🥤</span>
+                    <h3>Party Drinks</h3>
+                    <p>Get ready to celebrate →</p>
+                </a>
+            </div>
+
+            <div class="signin-bar">
+                <div>
+                    <h3>Sign in for the best experience</h3>
+                    <p>Access saved items, track orders, and checkout faster.</p>
+                </div>
+                <div class="signin-links">
+                    <a href="customer/login.html" class="cta-btn small">Sign in securely</a>
+                    <a href="customer/register.html">Create an account</a> ·
+                    <a href="customer/profile.html">Your Profile</a> ·
+                    <a href="customer/checkout.html">Checkout</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="holiday-deals" class="promo-banner">
+            <div class="promo-info">
+                <span class="badge red">🎄 CHRISTMAS GIFT & APPAREL SALE</span>
+                <h2>Christmas Special Offers!</h2>
+                <p>Enjoy <strong>10% OFF</strong> holiday clothes & gifts above <strong>300 ETB</strong>, plus <strong>FREE Delivery</strong> over <strong>500 ETB</strong>!</p>
+            </div>
+
+            <div class="promo-items">
+                <div class="promo-item">
+                    <span class="promo-emoji">🧥</span>
+                    <span>Cozy Sweaters</span>
+                    <strong>From 850 ETB</strong>
+                </div>
+                <div class="promo-item">
+                    <span class="promo-emoji">🧣</span>
+                    <span>Winter Scarves</span>
+                    <strong>From 450 ETB</strong>
+                </div>
+                <div class="promo-item">
+                    <span class="promo-emoji">🎁</span>
+                    <span>Gift Boxes</span>
+                    <strong>From 600 ETB</strong>
+                </div>
+            </div>
+
+            <div class="promo-code-box">
+                <small>USE PROMO CODE AT CHECKOUT</small>
+                <div class="code-row">
+                    <span class="promo-code">FRESH10</span>
+                    <button type="button" onclick="navigator.clipboard.writeText('FRESH10'); this.textContent='Copied!'">Copy Code</button>
+                </div>
+                <a href="#featured" class="cta-btn">Shop Holiday Deals →</a>
+            </div>
+        </section>
+
+        <section id="categories" class="categories-section">
+                        <div class="category-grid">
+                <div class="category-card">
+                    <img src="img/Fruits and vegetables.jpeg" alt="Fruits and vegetables" onerror="this.src='https://unsplash.com'">
+                    <h3>🥑 Fruits & Vegetables</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/milk.jpeg" alt="Dairy products" onerror="this.src='https://unsplash.com'">
+                    <h3>🥛 Dairy Products</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/Meat and fish.jpeg" alt="Meat and fish" onerror="this.src='https://unsplash.com'">
+                    <h3>🍗 Meat & Fish</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/Bakery.jpeg" alt="Bakery" onerror="this.src='https://unsplash.com'">
+                    <h3>🍞 Bakery</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/Grains and pantry.jpeg" alt="Pantry" onerror="this.src='https://unsplash.com'">
+                    <h3>🌾 Grains & Pantry</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/Drinks.jpeg" alt="Drinks" onerror="this.src='https://unsplash.com'">
+                    <h3>🥤 Drinks</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/chips.jpg" alt="Snacks" onerror="this.src='https://unsplash.com'">
+                    <h3>🍿 Snacks</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/skincare.jpg" alt="Skincare" onerror="this.src='https://unsplash.com'">
+                    <h3>🧴 Skincare</h3>
+                </div>
+                <div class="category-card">
+                    <img src="img/soap.jpg" alt="Household" onerror="this.src='https://unsplash.com'">
+                    <h3>🧼 Household</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="featured" class="featured-section">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Check each product page for other buying options.</p>
+            </div>
+            <div id="product-list" class="products-grid">
+                <!-- Products loaded by product.js -->
+            </div>
+        </section>
+
+        <!-- Store Guarantees -->
+        <section class="features-strip">
+            <div class="feature-item">
+                <h3>🚚 Fast Delivery</h3>
+                <p>Get your shopping delivered directly to your door.</p>
+                <a href="delivery/login.html">Track delivery →</a>
+            </div>
+            <div class="feature-item">
+                <h3>🥬 Fresh Products</h3>
+                <p>Shop fresh groceries and daily essentials every day.</p>
+                <a href="#categories">Browse categories →</a>
+            </div>
+            <div class="feature-item">
+                <h3>💚 Great Prices</h3>
+                <p>Enjoy affordable prices and holiday special offers.</p>
+                <a href="#holiday-deals">See offers →</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="fresh-footer">
+        <div class="system-links">
+            <h4>System Links</h4>
+            <div class="links-row">
+                <a href="customer/login.html">Customer Login</a>
+                <a href="customer/cart.html">Cart</a>
+                <a href="customer/checkout.html">Checkout</a>
+                <a href="customer/wishlist.html">Wishlist</a>
+                <a href="customer/profile.html">Profile</a>
+                <a href="admin/login.html">Admin Panel</a>
+                <a href="delivery/login.html">Delivery Panel</a>
+            </div>
         </div>
-    </section>
-        <section class="christmas-video">
-
-    <video class="christmas-bg-video" autoplay muted loop playsinline>
-        <source src="img/christmas-shopping.mp4" type="video/mp4">
-    </video>
-
-    <div class="video-overlay"></div>
-
-    <div class="video-content">
-        <span class="video-tag">🎄 FRESHGULIT HOLIDAY COLLECTION</span>
-
-        <h2>Make This Christmas Magical!</h2>
-
-        <p>
-            Discover delicious holiday treats, fresh groceries,
-            gifts and everything you need for your celebration.
-        </p>
-
-        <a href="products.html" class="video-shop-btn">
-            Shop Christmas Collection →
-        </a>
-    </div>
-
-    <div class="video-bottom">
-        🎁 Holiday Deals &nbsp; | &nbsp;
-        🚚 Free Delivery Over 500 ETB &nbsp; | &nbsp;
-        💚 Fresh Every Day
-    </div>
-
-</section>
-
-
-<section class="christmas-countdown">
-
-    <div>
-        <span>🎅</span>
-        <h2>Christmas Is Coming!</h2>
-        <p>Get ready for the most wonderful shopping season.</p>
-    </div>
-
-    <div class="countdown-timer">
-        <div>
-            <strong id="days">00</strong>
-            <small>Days</small>
-        </div>
-
-        <div>
-            <strong id="hours">00</strong>
-            <small>Hours</small>
-        </div>
-
-        <div>
-            <strong id="minutes">00</strong>
-            <small>Minutes</small>
-        </div>
-
-        <div>
-            <strong id="seconds">00</strong>
-            <small>Seconds</small>
-        </div>
-    </div>
-
-</section>
-
-<section class="holiday-collections">
-
-    <h2>🎁 Explore Christmas Collections</h2>
-
-    <p>Everything you need for a beautiful Christmas celebration.</p>
-
-    <div class="holiday-collection-grid">
-
-        <a href="products.html" class="holiday-collection">
-            <div>🍰</div>
-            <h3>Christmas Bakery</h3>
-            <span>Discover delicious treats →</span>
-        </a>
-
-        <a href="products.html" class="holiday-collection">
-            <div>🥑</div>
-            <h3>Fresh Groceries</h3>
-            <span>Shop fresh products →</span>
-        </a>
-
-        <a href="products.html" class="holiday-collection">
-            <div>🎁</div>
-            <h3>Holiday Gifts</h3>
-            <span>Find special gifts →</span>
-        </a>
-
-        <a href="products.html" class="holiday-collection">
-            <div>🥤</div>
-            <h3>Party Drinks</h3>
-            <span>Get ready to celebrate →</span>
-        </a>
-
-    </div>
-
-</section>
-<section class="signin-prompt">
-        <h3>Sign in for the best experience</h3>
-        <a href="customer/login.html" class="signin-btn">Sign in securely</a>
-        <div class="signin-sub">
-            <a href="customer/login.html">Create an account</a>
-            <span>·</span>
-            <a href="customer/profile.html">Your Profile</a>
-            <span>·</span>
-            <a href="customer/checkout.html">Checkout</a>
-        </div>
-    </section>
-    
-<section id="offers" class="offers">
-  <div class="offers-left">
-    <span class="holiday-pill">🎄 CHRISTMAS GIFT & APPAREL SALE</span>
-    <h2>Christmas Special Offers!</h2>
-    <p>Enjoy <strong>10% OFF</strong> holiday clothes & gifts above <strong>300 ETB</strong>, plus <strong>FREE Delivery</strong> over <strong>500 ETB</strong>!</p>
-  </div>
-
-
-  <div class="offers-goods">
-    <a href="#products" class="mini-good">
-      <img src="img/sweater.jpg" alt="Holiday Sweater">
-      <span>🧥 Cozy Sweaters</span>
-      <strong>From 850 ETB</strong>
-    </a>
-
-    <a href="#products" class="mini-good">
-      <img src="img/pajamas.jpg" alt="Holiday Pajamas">
-      <span>🧣 Winter Scarves</span>
-      <strong>From 450 ETB</strong>
-    </a>
-
-    <a href="#products" class="mini-good">
-      <img src="img/gift-box.jpg" alt="Christmas Gift Box">
-      <span>🎁 Gift Boxes</span>
-      <strong>From 600 ETB</strong>
-    </a>
-  </div>
-
-
-  <div class="offers-right">
-    <div class="coupon-box">
-      <small>USE PROMO CODE AT CHECKOUT</small>
-      <div class="code-row">
-        <span id="promoCode">FRESH10</span>
-        <button id="copyBtn" onclick="copyPromo()">Copy Code</button>
-      </div>
-    </div>
-    <a href="#products" class="holiday-cta">Shop Holiday Deals →</a>
-  </div>
-</section>
-
-
-<script>
-  function copyPromo() {
-    navigator.clipboard.writeText('FRESH10');
-    const btn = document.getElementById('copyBtn');
-    btn.innerText = '✓ Copied!';
-    btn.style.background = '#176b45';
-    setTimeout(() => {
-      btn.innerText = 'Copy Code';
-      btn.style.background = '#b51f32';
-    }, 2000);
-  }
-</script>
-
-
-    <section class="categories" id="categories">
-        <div class="section-head-row">
-
-        <h2 class="section-title">Shop by Category</h2>
-            <span class="section-arrow">
-                
-            </span></div>
-
-        <div class="category-grid">
-
-            <a class="category-card" href="products.html"
-                data-category="Produce">
-                <img src="img/Fruits and vegetables.jpeg"
-                    alt="Fruits and vegetables">
-                <h3>🥑 Fruits & Vegetables</h3>
-            </a>
-
-            <a class="category-card" href="products.html"
-                data-category="Dairy">
-                <img src="img/milk.jpeg" alt="Dairy products">
-                <h3>🥛 Dairy Products</h3>
-            </a>
-
-            <a class="category-card" href="products.html"
-                data-category="Meat">
-                <img src="img/Meat and fish.jpeg" alt="Meat and fish">
-                <h3>🍗 Meat & Fish</h3>
-            </a>
-
-            <a class="category-card" href="products.html"
-                data-category="Bakery">
-                <img src="img/Bakery.jpeg" alt="Bakery">
-                <h3>🍞 Bakery</h3>
-            </a>
-
-            <a class="category-card" href="products.html"
-                data-category="Pantry">
-                <img src="img/Grains and pantry.jpeg" alt="Pantry">
-                <h3>🌾 Grains & Pantry</h3>
-            </a>
-
-            <a class="category-card" href="products.html"
-                data-category="Drinks">
-                <img src="img/Drinks.jpeg" alt="Drinks">
-                <h3>🥤 Drinks</h3>
-            </a>
-
-            <a class="category-card" href="products.html"
-                data-category="Snacks">
-                <img src="img/chips.jpg" alt="Snacks">
-                <h3>🍿 Snacks</h3>
-            </a>
-              <a class="category-card" href="products.html"
-                data-category="skincare">
-                <img src="img/skincare.jpg" alt="Skincare">
-                <h3>🧴 Skincare</h3>
-            </a>
-
-            <a class="category-card" href="products.html"
-                data-category="Household">
-                <img src="img/soap.jpg" alt="Household">
-                <h3>🧼 Household</h3>
-            </a>
-
-        </div>
-    </section>
-    <section id="products" class="products-section" style="padding: 40px 20px;">
-        <div class="section-head-row">
-        <h2 class="section-title" style="text-align: center; margin-bottom: 20px;">Featured Products</h2>
-            
-            <a href="customer/cart.html" class="section-arrow" title="view cart"></a>
-       </div>
-        <p class="product-note">check each product page for other buying options.</p>
-        
-
-        <div class="products" id="product-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;"></div>
-        
-        <p id="no-products" hidden style="text-align: center; color: red;">No products found. Try another category or search.</p>
-    </section>
-
-
-    <section class="benefits">
-
-        <div class="benefit">
-            
-            <h3>🚚 Fast Delivery</h3>
-            <p>Get your shopping delivered to your home.</p>
-            <a href="delivery/delivery.html" class="benefit-link">Track delivery</a>
-        </div>
-
-        <div class="benefit">
-            <h3>🥬 Fresh Products</h3>
-            <p>Shop fresh groceries and daily essentials.</p>
-            <a href="#categories" class="benefit-link">Browse categories</a>
-        </div>
-
-        <div class="benefit">
-            <h3>💚 Great Prices</h3>
-            <p>Enjoy affordable prices and special offers.</p>
-            <a href="#offers" class="benefit-link">see others</a>
-        </div>
-
-    </section>
-    <section class="quick-portals">
-        <h2 class="section-title">System Links</h2>
-        <div class="portal-links">
-            <a href="customer/login.html">Customer Login</a>
-            <a href="customer/cart.html">Cart</a>
-            <a href="customer/checkout.html">Checkout</a>
-            <a href="customer/wishlist.html">Wishlist</a>
-            <a href="customer/profile.html">Profile</a>
-            <a href="customer/success.html">Success</a>
-            <a href="admin/admin.html">Admin Panel</a>
-            <a href="delivery/delivery.html">Delivery Panel</a>
-        </div>
-    </section>
-
-
-    <footer>
-        <h2>FreshGulit 🛒</h2>
-        <p>Your everyday supermarket, made easier.</p>
-        <p>© 2026 FreshGulit. All Rights Reserved.</p>
-
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="#products">Shop</a>
-            <a href="customer/cart.html">Cart</a>
-            <a href="customer/wishlist.html">Wishlist</a>
-            <a href="customer/login.html">Sign In</a>
-            <a href="customer/checkout.html">Checkout</a>
-            <a href="customer/profile.html">Profile</a>
-            <a href="admin/admin.html">Admin</a>
-            <a href="delivery/delivery.html">Delivery</a>
+        <div class="footer-brand">
+            <h3>FreshGulit 🛒</h3>
+            <p>Your everyday supermarket, made easier.</p>
+            <small>© 2026 FreshGulit. All Rights Reserved.</small>
         </div>
     </footer>
 
