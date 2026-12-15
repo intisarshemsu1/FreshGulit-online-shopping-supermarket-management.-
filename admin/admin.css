@@ -18,19 +18,19 @@ body {
 
 .sidebar {
     width: 245px;
-    background: #176b45;
+    background: linear-gradient(180deg, #176b45, #10442e);
     color: white;
     padding: 25px 15px;
     position: fixed;
     height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
 }
 
 .logo {
-    font-size: 27px;
-    margin-bottom: 35px;
-    color: white;
+    font-size: 26px;
+    margin-bottom: 25px;
 }
 
 .logo span {
@@ -49,10 +49,10 @@ body {
     padding: 13px 12px;
     color: white;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 6px;
     margin-bottom: 5px;
     font-size: 14px;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .nav-link:hover,
@@ -60,6 +60,16 @@ body {
     background: white;
     color: #176b45;
     font-weight: bold;
+}
+
+.logout-btn {
+    margin-top: 20px;
+    background: #a52c27;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 .admin-profile {
@@ -103,19 +113,13 @@ body {
     border-bottom: 1px solid #e5eee8;
 }
 
-.topbar h2 {
-    font-size: 22px;
+.topbar h2,
+.content h2 {
     color: #176b45;
 }
 
 .topbar small {
     color: #777;
-}
-
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
 }
 
 .admin-name {
@@ -132,7 +136,6 @@ body {
 
 .content h2 {
     margin-bottom: 8px;
-    color: #176b45;
 }
 
 .subtitle {
@@ -148,13 +151,17 @@ body {
     margin-bottom: 30px;
 }
 
-.stat-card {
+.stat-card,
+.panel {
     background: white;
-    padding: 22px;
     border-radius: 8px;
     border: 1px solid #e3eee6;
-    border-left: 4px solid #176b45;
     box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-card {
+    padding: 22px;
+    border-left: 4px solid #176b45;
 }
 
 .stat-card p {
@@ -165,7 +172,6 @@ body {
 .stat-card h2 {
     margin: 12px 0;
     font-size: 25px;
-    color: #176b45;
 }
 
 .stat-card small {
@@ -173,12 +179,8 @@ body {
 }
 
 .panel {
-    background: white;
     padding: 22px;
     margin-bottom: 25px;
-    border-radius: 8px;
-    border: 1px solid #e3eee6;
-    box-shadow: 0 2px 8px #00000008;
 }
 
 .panel h3 {
@@ -198,7 +200,7 @@ table {
 }
 
 th, td {
-    padding: 15px 12px;
+    padding: 14px 12px;
     text-align: left;
     border-bottom: 1px solid #e9eee9;
     font-size: 13px;
@@ -233,7 +235,6 @@ tr:hover td {
     color: #a12c25;
 }
 
-
 .primary-btn {
     background: #176b45;
     color: white;
@@ -242,11 +243,20 @@ tr:hover td {
     border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.3s;
 }
 
 .primary-btn:hover {
     background: #105536;
+}
+
+.secondary-btn {
+    background: #e5eee8;
+    color: #176b45;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
 }
 
 .action-btn {
@@ -259,26 +269,38 @@ tr:hover td {
     margin: 2px;
 }
 
-.action-btn:hover {
-    background: #cce7d5;
-}
-
 .delete-btn {
     background: #fce4e4;
     color: #a12c25;
 }
 
-#product-search {
+#product-search,
+#product-form input,
+#product-form select {
     width: 100%;
     padding: 12px;
     border: 1px solid #cbdace;
     border-radius: 5px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     outline: none;
 }
 
-#product-search:focus {
+#product-search:focus,
+#product-form input:focus,
+#product-form select:focus {
     border-color: #176b45;
+}
+
+#product-form label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #176b45;
+}
+
+.product-form-panel[hidden] {
+    display: none;
 }
 
 .page {
@@ -310,33 +332,20 @@ tr:hover td {
 }
 
 select {
-    padding: 7px;
-    border: 1px solid #cbdace;
-    border-radius: 5px;
     color: #176b45;
     background: white;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .sidebar {
-        width: 190px;
-    }
-
-    .main-content {
-        margin-left: 190px;
-        width: calc(100% - 190px);
-    }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .sidebar {
         width: 65px;
         padding: 15px 5px;
-        overflow: hidden;
     }
 
     .sidebar .logo {
@@ -344,17 +353,19 @@ select {
     }
 
     .sidebar .logo span {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .sidebar-label,
-    .admin-profile div:not(.avatar) {
+    .admin-profile div:not(.avatar),
+    .logout-btn {
         display: none;
     }
 
     .nav-link {
         font-size: 0;
         text-align: center;
+        padding: 15px 2px;
     }
 
     .main-content {
@@ -379,5 +390,3 @@ select {
         flex-direction: column;
     }
 }
-
-
