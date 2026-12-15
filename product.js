@@ -67,7 +67,7 @@ const products = [
     {name:"chocolate drink", price:130, category:"Drinks", image:"img/chocolate drink.jpeg"},
 
 
-    {name:"potato chips", price:50, category:"Snacks", image:"img/potato chips.jpeg"},
+    {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
     {name:"popcorn", price:60, category:"Snacks", image:"img/popcorn.jpeg"},
     {name:"chocolate Bar", price:90, category:"Snacks", image:"img/chocolate bar.jpeg"},
     {name:"biscuits", price:70, category:"Snacks", image:"img/biscuits.jpeg"},
