@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
 
     <title>FreshGulit | Christmas Shopping</title>
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="product.css">
     <script src="script.js" defer></script>
+      <script src="product.js" defer></script>
 </head>
 
 <body>
@@ -26,6 +29,7 @@
                 <span class="menu-line"></span>
                 <span class="menu-line"></span>
             </button>
+            
 
     
             <a href="index.html" class="logo" aria-label="FreshGulit Home">
@@ -44,8 +48,88 @@
                     <path d="M4 20 C4 15.5, 8 14, 12 14 C16 14, 20 15.5, 20 20"></path>
                 </svg>
             </a>
+        <header class="freshguilt-header">
+            <button class="menu-btn" onclick="window.location.href='product.html'">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-            <a href="customer/cart.html" class="cart-btn" aria-label="Cart">
+        <div class="freshguilt-logo">
+            <a href="index.html"><i class="fa-solid fa-leaf" style="color:#ffc220;"></i></a>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search FreshGulit">
+            <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+            <div class="cart-container">
+            <a href="customer/cart.html">
+                <div class="cart-icon-wrapper">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="count">0</span>
+                </div>
+                <span class="cart-price" id="cart-total-header">0.00 ETB</span>
+            </a>
+        </div>
+    </header>
+            <div class="location-bar">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        <strong>How do you want your items?</strong>
+        <span class="location-text">
+            <a href="admin/admin.html">Admin</a> |
+            <a href="delivery/delivery.html">Delivery</a> |
+            <a href="customer/login.html">Sign In</a>
+        </span>
+    </div>
+            <nav class="category-rail">
+        <button class="pill active" data-category="All">All</button>
+        <button class="pill" data-category="Electronics">Electronics</button>
+        <button class="pill" data-category="Produce">Fruits & Veg</button>
+        <button class="pill" data-category="Meat">Meat & Fish</button>
+        <button class="pill" data-category="Dairy">Dairy & Eggs</button>
+        <button class="pill" data-category="Bakery">Bakery</button>
+        <button class="pill" data-category="Drinks">Drinks</button>
+        <button class="pill" data-category="Snacks">Snacks</button>
+        <button class="pill" data-category="Household">Household</button>
+        <button class="pill" data-category="Baby">Baby</button>
+        <button class="pill" data-category="School">School</button>
+        <button class="pill" data-category="Personal">Beauty</button>
+    </nav>
+            <section class="promo-grid" id="promo-section">
+        <div class="promo-card tall-card" style="background-color:#f7e8d0;">
+            <h3>Major gift savings—ooh!</h3>
+            <a href="product.html">Shop now</a>
+            <div class="promo-img-placeholder">🎁</div>
+            <div class="badge-red">Rollbacks & more</div>
+        </div>
+
+        <div class="right-column">
+            <div class="promo-card small-card" style="background-color:#f7e8d0;">
+                <h3>Fresh treats hit the bakery</h3>
+                <a href="product.html?category=Bakery">Shop now</a>
+                <div class="promo-img-placeholder">🍰</div>
+            </div>
+
+            <div class="promo-card small-card" style="background-color:#004f27;">
+                <h3 style="color:white;">Home Savings</h3>
+                <a href="product.html?category=Household" style="color:white;">Shop now</a>
+                <div class="promo-img-placeholder">🧹</div>
+                <div class="price-tag"><s>1500 ETB</s><br>900 <sup>ETB</sup></div>
+            </div>
+        </div>
+    </section>
+            <section id="products-section" class="products-section">
+        <div class="section-heading-row">
+            <h2 class="section-title" id="product-heading">Featured Products</h2>
+            <a href="product.html" class="view-all-link">View All Products →</a>
+        </div>
+
+        <div class="product-grid" id="product-list"></div>
+        <p id="no-products" hidden style="text-align:center;padding:20px;">
+            No products found.
+        </p>
+    </section>
+
+    <a href="customer/cart.html" class="cart-btn" aria-label="Cart">
                 <svg viewBox="0 0 36 32" width="42" height="36" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2 4 H7 L12 21 H29 L33 10 H9"></path>
                     <circle cx="14" cy="27" r="2.2" fill="#ffffff" stroke="none"></circle>
@@ -151,7 +235,7 @@
 
 </section>
 
-<!-- CHRISTMAS COUNTDOWN -->
+
 <section class="christmas-countdown">
 
     <div>
@@ -184,7 +268,6 @@
 
 </section>
 
-<!-- HOLIDAY SHOPPING COLLECTIONS -->
 <section class="holiday-collections">
 
     <h2>🎁 Explore Christmas Collections</h2>
