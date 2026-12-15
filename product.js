@@ -11,7 +11,7 @@ const products = [
     {name:"Cabbage", price:75, category:"Produce", image:"img/cabbage.jpeg"},
     {name:"strawberry", price:150, category:"Produce", image:"img/strawberry.jpeg"},
 
-   // ================= ELECTRONICS =================
+   
 {name:"Smartphone", price:15000, category:"Electronics", image:"img/smartphone.jpeg"},
 {name:"Laptop", price:45000, category:"Electronics", image:"img/laptop.jpeg"},
 {name:"Tablet", price:12000, category:"Electronics", image:"img/tablet.jpeg"},
