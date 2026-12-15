@@ -141,16 +141,13 @@ const products = [
     {name:"Garbage Bags", price:70, category:"Household", image:"img/garbage-bags.jpeg"},
     {name:"Air Freshener", price:160, category:"Household", image:"img/air-freshener.jpeg"},
 
-    {name:"Cozy Sweater", price:850, category:"Holiday", image:"img/cozy sweater.jpg"},
-    {name:"Winter Scarf", price:450, category:"Holiday", image:"img/winter scarf.jpg"},
-    {name:"Gift Box", price:600, category:"Holiday", image:"img/gift-box.svg"},
-    {name:"Holiday Pajamas", price:750, category:"Holiday", image:"img/holiday pajamas.jpg"},
-    {name:"Christmas Hat", price:300, category:"Holiday", image:"img/christmas hat.jpg"},
-    {name:"Holiday Slippers", price:550, category:"Holiday", image:"img/holiday slippers.jpg"},
-
-];
-
-
+   // ================= HOLIDAY DEALS =================
+{ name: "Cozy Sweater", price: 850, category: "Holiday", image: "img/cozy-sweater.svg" },
+{ name: "Winter Scarf", price: 450, category: "Holiday", image: "img/holiday-scarf.svg" },
+{ name: "Gift Box", price: 600, category: "Holiday", image: "img/gift-box.svg" },
+{ name: "Holiday Pajamas", price: 750, category: "Holiday", image: "img/holiday-pajamas.svg" },
+{ name: "Christmas Hat", price: 300, category: "Holiday", image: "img/christmas-hat.svg" },
+{ name: "Holiday Slippers", price: 550, category: "Holiday", image: "img/holiday-slippers.svg" },
 const productList = document.getElementById("product-list");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const searchInput = document.getElementById("search-input");
