@@ -1,12 +1,9 @@
-
 "use strict";
 
-// ==========================================
-// 1. ADMIN LOGIN PROTECTION
-// ==========================================
 
 if (sessionStorage.getItem("freshGulitAdminLoggedIn") !== "true") {
-    window.location.replace("admin-login.html");
+    window.location.replace("admin login.html");
+    throw new Error("Redirecting to login");
 }
 
 // ==========================================
@@ -69,7 +66,7 @@ if (logoutButton) {
 
         if (confirm("Are you sure you want to logout?")) {
             sessionStorage.removeItem("freshGulitAdminLoggedIn");
-            window.location.replace("admin-login.html");
+            window.location.replace("admin login.html");
         }
 
     });
@@ -258,12 +255,12 @@ function displayProducts(productData = products) {
             <td>${formatMoney(product.price)}</td>
             <td>${Number(product.stock)}</td>
             <td>
-                <button type="button" class="edit-product"
+                <button type="button" class="action-btn edit-product"
                     data-id="${escapeHTML(product.id)}">
                     Edit
                 </button>
 
-                <button type="button" class="delete-product"
+                <button type="button" class="action-btn delete-btn delete-product"
                     data-id="${escapeHTML(product.id)}">
                     Delete
                 </button>
@@ -289,7 +286,7 @@ if (productList) {
         if (button.classList.contains("edit-product")) {
 
             const product = products.find(function(item) {
-                return String(item.id) === id;
+                return String(item.id) === String(id);
             });
 
             if (!product) return;
@@ -311,7 +308,7 @@ if (productList) {
             if (confirm("Are you sure you want to delete this product?")) {
 
                 products = products.filter(function(item) {
-                    return String(item.id) !== id;
+                    return String(item.id) !== String(id);
                 });
 
                 saveProducts();
@@ -382,7 +379,11 @@ function displayInventory() {
             <td>${escapeHTML(product.name)}</td>
             <td>${escapeHTML(product.category)}</td>
             <td>${Number(product.stock)}</td>
-            <td>${lowStock ? "Restock Needed" : "In Stock"}</td>
+            <td>
+                <span class="status ${lowStock ? "low-status" : "active-status"}">
+                    ${lowStock ? "Restock Needed" : "In Stock"}
+                </span>
+            </td>
             <td>
                 <input
                     type="number"
@@ -395,7 +396,7 @@ function displayInventory() {
                 >
                 <button
                     type="button"
-                    class="update-stock"
+                    class="action-btn update-stock"
                     data-id="${escapeHTML(product.id)}">
                     Update
                 </button>
@@ -418,10 +419,10 @@ if (inventoryListElement) {
         if (!event.target.classList.contains("update-stock")) return;
 
         const id = event.target.dataset.id;
+        const row = event.target.closest("tr");
+        const input = row ? row.querySelector(".stock-input") : null;
 
-        const input = inventoryListElement.querySelector(
-            `.stock-input[data-id="${CSS.escape(id)}"]`
-        );
+        if (!input) return;
 
         const newStock = Number(input.value);
 
@@ -431,7 +432,7 @@ if (inventoryListElement) {
         }
 
         const product = products.find(function(item) {
-            return String(item.id) === id;
+            return String(item.id) === String(id);
         });
 
         if (!product) return;
@@ -522,7 +523,7 @@ if (orderListElement) {
         const id = event.target.dataset.id;
 
         const order = orders.find(function(item) {
-            return String(item.id) === id;
+            return String(item.id) === String(id);
         });
 
         if (!order) return;
