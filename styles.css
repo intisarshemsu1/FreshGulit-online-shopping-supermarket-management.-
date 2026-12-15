@@ -214,6 +214,26 @@ header {
     border-radius: 8px;
     margin-bottom: 6px;
 }
+.mini-good-icon {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    font-size: 58px;
+}
+
+.sweater-icon {
+    color: #a9102d;
+}
+
+.scarf-icon {
+    color: #176b45;
+}
+
+.gift-icon {
+    color: #c21835;
+}
 
 .mini-good span {
     display: block;
