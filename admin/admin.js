@@ -1,15 +1,7 @@
-// ======================================
-// FRESHGULIT ADMIN DASHBOARD
-// ======================================
 
-
-// 1. CHECK ADMIN LOGIN
 if (sessionStorage.getItem("freshGulitAdminLoggedIn") !== "true") {
     window.location.replace("admin-login.html");
 }
-
-
-// 2. GET DATA FROM LOCAL STORAGE
 
 let products = JSON.parse(
     localStorage.getItem("freshGulitProducts")
@@ -23,8 +15,6 @@ let customers = JSON.parse(
     localStorage.getItem("freshGulitCustomers")
 ) || [];
 
-
-// 3. SAVE DATA FUNCTIONS
 
 function saveProducts() {
     localStorage.setItem(
@@ -47,9 +37,6 @@ function saveCustomers() {
     );
 }
 
-
-// 4. HTML SECURITY FUNCTION
-
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
         return {
@@ -62,8 +49,6 @@ function escapeHTML(value) {
     });
 }
 
-
-// 5. PAGE NAVIGATION
 
 const navigationLinks = document.querySelectorAll("[data-page]");
 const pages = document.querySelectorAll(".page");
@@ -97,7 +82,6 @@ navigationLinks.forEach(function(link) {
 });
 
 
-// 6. PRODUCT MANAGEMENT
 
 const productList = document.getElementById("product-list");
 
@@ -122,7 +106,6 @@ const cancelProductButton = document.getElementById("cancel-product-btn");
 const formHeading = document.getElementById("form-heading");
 
 
-// SHOW PRODUCT FORM
 
 if (addProductButton) {
     addProductButton.addEventListener("click", function() {
@@ -139,8 +122,6 @@ if (addProductButton) {
 }
 
 
-// HIDE PRODUCT FORM
-
 if (cancelProductButton) {
     cancelProductButton.addEventListener("click", function() {
 
@@ -152,9 +133,6 @@ if (cancelProductButton) {
 
     });
 }
-
-
-// ADD OR UPDATE PRODUCT
 
 if (productForm) {
 
@@ -227,9 +205,6 @@ if (productForm) {
 
 }
 
-
-// DISPLAY PRODUCTS
-
 function displayProducts() {
 
     if (!productList) return;
@@ -279,8 +254,6 @@ function displayProducts() {
 }
 
 
-// EDIT AND DELETE PRODUCTS
-
 if (productList) {
 
     productList.addEventListener("click", function(event) {
@@ -289,7 +262,7 @@ if (productList) {
 
         if (!id) return;
 
-        // EDIT PRODUCT
+  
 
         if (event.target.classList.contains("edit-product")) {
 
@@ -316,7 +289,6 @@ if (productList) {
         }
 
 
-        // DELETE PRODUCT
 
         if (event.target.classList.contains("delete-product")) {
 
@@ -345,7 +317,6 @@ if (productList) {
 }
 
 
-// 7. PRODUCT SEARCH
 
 const productSearch = document.getElementById("product-search");
 
@@ -404,8 +375,6 @@ if (productSearch) {
 }
 
 
-// 8. INVENTORY MANAGEMENT
-
 function displayInventory() {
 
     const inventoryList = document.getElementById("inventory-list");
@@ -436,7 +405,6 @@ function displayInventory() {
 }
 
 
-// 9. ORDER MANAGEMENT
 
 function displayOrders() {
 
@@ -483,7 +451,6 @@ function displayOrders() {
 }
 
 
-// CHANGE ORDER STATUS
 
 const orderListElement = document.getElementById("order-list");
 
@@ -518,7 +485,6 @@ if (orderListElement) {
 }
 
 
-// 10. CUSTOMER MANAGEMENT
 
 function displayCustomers() {
 
@@ -556,7 +522,6 @@ function displayCustomers() {
 }
 
 
-// 11. RECENT ORDERS
 
 function displayRecentOrders() {
 
@@ -596,8 +561,6 @@ function displayRecentOrders() {
 
 }
 
-
-// 12. DASHBOARD STATISTICS
 
 function updateDashboard() {
 
@@ -650,8 +613,6 @@ function updateDashboard() {
 }
 
 
-// 13. LOGOUT
-
 const logoutButton = document.getElementById("logout-btn");
 
 if (logoutButton) {
@@ -674,8 +635,6 @@ if (logoutButton) {
 
 }
 
-
-// 14. INITIALIZE ADMIN DASHBOARD
 
 function initializeAdminDashboard() {
 
