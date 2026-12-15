@@ -6,13 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FreshGulit Admin Dashboard</title>
     <link rel="stylesheet" href="admin.css">
+  
 </head>
 <body>
 
 <div class="admin-layout">
 
     <aside class="sidebar">
-        <h2 class="logo">Fresh<span>Gulit</span></h2>
+        <h2 class="logo">Fresh<span>Gulit</span> 🎄</h2>
         <p class="sidebar-label">MANAGEMENT</p>
 
         <a href="#" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
@@ -25,6 +26,8 @@
 
         <p class="sidebar-label">SYSTEM</p>
         <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+
+        <button id="logout-btn" class="logout-btn">↪ Logout</button>
 
         <div class="admin-profile">
             <div class="avatar">A</div>
@@ -40,19 +43,17 @@
         <header class="topbar">
             <div>
                 <h2 id="page-title">Dashboard</h2>
-                <small>FreshGulit Management Center</small>
+                <small>🎄 FreshGulit Christmas Management Center</small>
             </div>
-            <div class="top-actions">
-                <span>🔔</span>
-                <span class="admin-name">Admin</span>
-            </div>
+            <span class="admin-name">Admin 👤</span>
         </header>
 
         <div class="content">
 
+
             <section class="page active" id="dashboard">
-                <h2>Business Overview</h2>
-                <p class="subtitle">Welcome back! Here's your store's performance.</p>
+                <h2>🎄 Business Overview</h2>
+                <p class="subtitle">Welcome to your FreshGulit store!</p>
 
                 <div class="stats-grid">
                     <div class="stat-card">
@@ -64,7 +65,7 @@
                     <div class="stat-card">
                         <p>Total Orders</p>
                         <h2 id="total-orders">0</h2>
-                        <small>All customer orders</small>
+                        <small>Customer orders</small>
                     </div>
 
                     <div class="stat-card">
@@ -98,17 +99,57 @@
                 </div>
             </section>
 
+            <!-- PRODUCTS -->
             <section class="page" id="products">
                 <div class="section-heading">
                     <div>
                         <h2>Product Management</h2>
-                        <p class="subtitle">Manage your supermarket products.</p>
+                        <p class="subtitle">Add, edit, search and delete products.</p>
                     </div>
                     <button class="primary-btn" id="add-product-btn">+ Add Product</button>
                 </div>
 
+                <div class="panel product-form-panel" id="product-form-panel" hidden>
+                    <h3 id="form-heading">Add New Product</h3>
+
+                    <form id="product-form">
+                        <input type="hidden" id="edit-product-id">
+
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" required placeholder="Product name">
+
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <option value="">Choose category</option>
+                            <option>Produce</option>
+                            <option>Dairy</option>
+                            <option>Meat</option>
+                            <option>Bakery</option>
+                            <option>Pantry</option>
+                            <option>Cooking</option>
+                            <option>Drinks</option>
+                            <option>Snacks</option>
+                            <option>Household</option>
+                            <option>Personal Care</option>
+                            <option>Baby</option>
+                            <option>School</option>
+                            <option>Electronics</option>
+                        </select>
+
+                        <label for="product-price">Price (ETB)</label>
+                        <input type="number" id="product-price" min="0.01" step="0.01" required>
+
+                        <label for="product-stock">Stock Quantity</label>
+                        <input type="number" id="product-stock" min="0" step="1" required>
+
+                        <button type="submit" class="primary-btn">Save Product</button>
+                        <button type="button" id="cancel-product-btn" class="secondary-btn">Cancel</button>
+                    </form>
+                </div>
+
                 <div class="panel">
-                    <input type="text" id="product-search" placeholder="Search products...">
+                    <input type="text" id="product-search" placeholder="🔍 Search products...">
+
                     <div class="table-container">
                         <table>
                             <thead>
@@ -127,9 +168,10 @@
                 </div>
             </section>
 
+            <!-- ORDERS -->
             <section class="page" id="orders">
                 <h2>Order Management</h2>
-                <p class="subtitle">View and manage customer orders.</p>
+                <p class="subtitle">View and update customer orders.</p>
                 <div class="panel table-container">
                     <table>
                         <thead>
@@ -146,9 +188,10 @@
                 </div>
             </section>
 
+            <!-- INVENTORY -->
             <section class="page" id="inventory">
                 <h2>Inventory Management</h2>
-                <p class="subtitle">Monitor available product quantities.</p>
+                <p class="subtitle">Monitor and update product quantities.</p>
                 <div class="panel table-container">
                     <table>
                         <thead>
@@ -165,9 +208,10 @@
                 </div>
             </section>
 
+            <!-- CUSTOMERS -->
             <section class="page" id="customers">
                 <h2>Customer Management</h2>
-                <p class="subtitle">View your registered customers.</p>
+                <p class="subtitle">View registered customers.</p>
                 <div class="panel table-container">
                     <table>
                         <thead>
@@ -182,19 +226,22 @@
                 </div>
             </section>
 
+            <!-- PROMOTIONS -->
             <section class="page" id="promotions">
                 <h2>Discounts & Promotions</h2>
                 <p class="subtitle">Manage supermarket promotional offers.</p>
+
                 <div class="panel">
-                    <h3>Available Promotion</h3>
+                    <h3>🎁 Christmas Promotion</h3>
                     <div class="promotion-card">
-                        <h2>FRESH10</h2>
+                        <h2>FRESH10 🎄</h2>
                         <p>10% discount on first orders over ETB 300.</p>
                         <span class="status active-status">Active</span>
                     </div>
                 </div>
             </section>
 
+            <!-- REPORTS -->
             <section class="page" id="reports">
                 <h2>Sales Reports</h2>
                 <p class="subtitle">Your store's sales performance.</p>
@@ -205,6 +252,7 @@
                 </div>
             </section>
 
+            <!-- SETTINGS -->
             <section class="page" id="settings">
                 <h2>Settings</h2>
                 <div class="panel">
@@ -212,6 +260,7 @@
                     <p>Store Name: FreshGulit</p>
                     <p>Currency: Ethiopian Birr (ETB)</p>
                     <p>Delivery: Free over ETB 500</p>
+                    <p>Holiday Theme: Christmas 🎄</p>
                 </div>
             </section>
 
@@ -219,7 +268,5 @@
     </main>
 </div>
 
-<script src="admin.js"></script>
 </body>
 </html>
-
