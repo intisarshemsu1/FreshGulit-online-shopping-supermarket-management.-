@@ -67,6 +67,12 @@ document.querySelectorAll(".category-card").forEach(function(card) {
     });
 });
 
+document.querySelectorAll(".mini-good, .holiday-cta").forEach(function(link) {
+    link.addEventListener("click", function() {
+        localStorage.setItem("selectedCategory", "Holiday");
+    });
+});
+
 const searchBtn = document.getElementById("search-btn");
 const searchInput = document.getElementById("search-input");
 
@@ -105,14 +111,27 @@ const defaultHomeProducts = [
     {name:"orange juice", price:100, category:"Drinks", image:"img/orange juice.jpeg"},
     {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
     {name:"popcorn", price:60, category:"Snacks", image:"img/popcorn.jpeg"},
-    {name:"Face Wash", price:250, category:"Skincare", image:"img/face-wash.jpeg"},
-    {name:"Moisturizer", price:300, category:"Skincare", image:"img/moisturizer.jpeg"}
+    {name:"Face Wash", price:250, category:"Skincare", image:"img/face-wash.svg"},
+    {name:"Moisturizer", price:300, category:"Skincare", image:"img/moisturizer.svg"},
+    {name:"Sunscreen", price:450, category:"Skincare", image:"img/sunscreen.svg"},
+    {name:"Body Lotion", price:280, category:"Skincare", image:"img/body-lotion.svg"},
+    {name:"Lip Balm", price:120, category:"Skincare", image:"img/lip-balm.svg"},
+    {name:"Vitamin C Cream", price:380, category:"Skincare", image:"img/vitamin-c-cream.svg"},
+    {name:"Night Cream", price:420, category:"Skincare", image:"img/night-cream.svg"},
 ];
 
 function getHomeProducts() {
     try {
         const saved = JSON.parse(localStorage.getItem("freshGulitProducts"));
-        if (Array.isArray(saved) && saved.length > 0) return saved;
+        if (Array.isArray(saved) && saved.length > 0) {
+            const refreshed = saved.map(function(item) {
+                const freshItem = defaultHomeProducts.find(function(product) {
+                    return product.name === item.name;
+                });
+                return freshItem ? Object.assign({}, item, { image: freshItem.image }) : item;
+            });
+            return refreshed;
+        }
     } catch (e) {}
     return defaultHomeProducts;
 }
@@ -182,3 +201,168 @@ function displayHomeProducts() {
 }
 
 displayHomeProducts();
+
+// Cart page
+function getCart() {
+    try {
+        const cart = JSON.parse(localStorage.getItem("freshCart"));
+        return Array.isArray(cart) ? cart : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem("freshCart", JSON.stringify(cart));
+    updateCartCount();
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.style.display = "block";
+    setTimeout(function() { toast.style.display = "none"; }, 1800);
+}
+
+function renderCart() {
+    const container = document.getElementById("cart-items");
+    if (!container) return;
+
+    const cart = getCart();
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = '<p style="padding:20px;text-align:center;color:#777;">Your cart is empty.</p>';
+        const total = document.getElementById("total");
+        if (total) total.textContent = "0";
+        return;
+    }
+
+    let grandTotal = 0;
+    cart.forEach(function(item, index) {
+        const quantity = Number(item.quantity) || 1;
+        const price = Number(item.price) || 0;
+        const subtotal = quantity * price;
+        grandTotal += subtotal;
+
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #eee;";
+        row.innerHTML = `
+            <div><strong>${item.name}</strong><br><small>${price} ETB each</small></div>
+            <div style="display:flex;align-items:center;gap:8px">
+                <button type="button" data-action="decrease" data-index="${index}" style="width:32px;height:32px">−</button>
+                <strong>${quantity}</strong>
+                <button type="button" data-action="increase" data-index="${index}" style="width:32px;height:32px">+</button>
+                <strong style="min-width:90px;text-align:right">${subtotal} ETB</strong>
+                <button type="button" data-action="remove" data-index="${index}" style="border:none;background:#b51f32;color:white;padding:7px 9px;border-radius:5px">Remove</button>
+            </div>`;
+        container.appendChild(row);
+    });
+
+    const promoInput = document.getElementById("promo-input");
+    const discounted = promoInput && promoInput.value.trim().toUpperCase() === "FRESH10" ? grandTotal * 0.9 : grandTotal;
+    document.getElementById("total").textContent = discounted.toFixed(2);
+}
+
+document.addEventListener("click", function(event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const cart = getCart();
+    const index = Number(button.dataset.index);
+    if (!cart[index]) return;
+
+    if (button.dataset.action === "increase") cart[index].quantity = (Number(cart[index].quantity) || 1) + 1;
+    if (button.dataset.action === "decrease") {
+        cart[index].quantity = (Number(cart[index].quantity) || 1) - 1;
+        if (cart[index].quantity <= 0) cart.splice(index, 1);
+    }
+    if (button.dataset.action === "remove") cart.splice(index, 1);
+
+    saveCart(cart);
+    renderCart();
+});
+
+function applyPromo() {
+    const input = document.getElementById("promo-input");
+    if (!input) return;
+
+    if (input.value.trim().toUpperCase() === "FRESH10") {
+        showToast("FRESH10 applied: 10% off!");
+    } else {
+        showToast("Invalid promo code.");
+    }
+    renderCart();
+}
+
+renderCart();
+
+// Checkout page
+function renderCheckout() {
+    const container = document.getElementById("checkout-items");
+    const totalElement = document.getElementById("checkout-total");
+    if (!container || !totalElement) return;
+
+    const cart = getCart();
+    container.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(function(item) {
+        const quantity = Number(item.quantity) || 1;
+        const price = Number(item.price) || 0;
+        total += quantity * price;
+        const row = document.createElement("p");
+        row.textContent = `${item.name} × ${quantity} — ${quantity * price} ETB`;
+        container.appendChild(row);
+    });
+
+    totalElement.textContent = total.toFixed(2);
+}
+
+renderCheckout();
+
+const checkoutForm = document.getElementById("checkout-form");
+if (checkoutForm) {
+    checkoutForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const cart = getCart();
+        if (cart.length === 0) {
+            alert("Your cart is empty.");
+            return;
+        }
+
+        const order = {
+            id: Date.now(),
+            customer: {
+                name: document.getElementById("name").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                address: document.getElementById("address").value.trim()
+            },
+            items: cart,
+            status: "Pending",
+            date: new Date().toISOString()
+        };
+
+        let orders = [];
+        try { orders = JSON.parse(localStorage.getItem("freshGulitOrders")) || []; } catch (error) {}
+        if (!Array.isArray(orders)) orders = [];
+        orders.push(order);
+        localStorage.setItem("freshGulitOrders", JSON.stringify(orders));
+        localStorage.removeItem("freshCart");
+        window.location.href = "success.html";
+    });
+}
+
+// Customer login
+const loginForm = document.getElementById("login-form");
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("login-msg");
+        localStorage.setItem("freshGulitCustomer", JSON.stringify({ email: email, loggedIn: true }));
+        if (message) message.style.display = "block";
+        setTimeout(function() { window.location.href = "../index.html"; }, 800);
+    });
+}
