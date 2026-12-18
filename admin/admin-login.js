@@ -1,7 +1,12 @@
+
+"use strict";
+
 const loginForm = document.getElementById("admin-login-form");
 
 if (loginForm) {
-    loginForm.addEventListener("submit", function (event) {
+
+    loginForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
         const username = document.getElementById("admin-username").value.trim();
@@ -11,11 +16,23 @@ if (loginForm) {
         const correctUsername = "admin";
         const correctPassword = "admin123";
 
-        if (username === correctUsername && password === correctPassword) {
-            sessionStorage.setItem("freshGulitAdminLoggedIn", "true");
+        if (username === correctUsername &&
+            password === correctPassword) {
+
+            sessionStorage.setItem(
+                "freshGulitAdminLoggedIn",
+                "true"
+            );
+
             window.location.href = "admin.html";
+
         } else {
-            message.textContent = "Incorrect username or password!";
+
+            message.textContent =
+                "Incorrect username or password!";
+
         }
+
     });
+
 }
