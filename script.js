@@ -144,9 +144,12 @@ function renderHomeList(list, titleText) {
 function goToSearch() {
     const value = searchInput ? searchInput.value.trim() : "";
     if (!value) {
-        renderHomeList(getHomeProducts().slice(0, 8), "Featured Products");
+       window.location.href = "product.html";
         return;
     }
+    window.location.href = "product.html?
+        search=" + encodeURIComponent(value);
+}
 
     const allHome = getHomeProducts();
     const lower = value.toLowerCase();
