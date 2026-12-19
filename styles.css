@@ -683,3 +683,67 @@ footer {
 .add-button:hover {
     background: #0b4a2f;
 }
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 2px solid #e0ece4;
+    margin-bottom: 10px;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: #176b45;
+    text-decoration: none;
+}
+
+.cart {
+    background: white;
+    border: 1px solid #dceade;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.cart h3 {
+    color: #176b45;
+    margin-bottom: 12px;
+}
+
+.cart label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+    color: #176b45;
+    font-size: 14px;
+}
+
+.cart input[type="text"],
+.cart input[type="tel"],
+.cart input[type="email"],
+.cart input[type="password"] {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.cart input:focus {
+    border-color: #176b45;
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.12);
+}
+
+.cart table th,
+.cart table td {
+    font-size: 14px;
+}
