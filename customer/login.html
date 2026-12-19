@@ -2,32 +2,57 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Sign In - FreshGulit</title>
-    <link rel="stylesheet" href="../styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Sign In - FreshGulit</title>
+    <link rel="stylesheet" href="../admin/admin-login.css">
 </head>
 <body>
-    <header class="container">
-        <div class="header-main">
-            <a class="brand" href="../index.html">🌿 FreshGulit</a>
-            <a href="index.html" style="text-decoration: none; color: inherit; font-weight: bold;">← Back to Store</a>
-        </div>
-    </header>
 
-    <main class="container" style="display: flex; justify-content: center; margin-top: 50px;">
-        <div class="cart" style="width: 400px;">
-            <h2 style="text-align: center; margin-bottom: 20px;">Sign In</h2>
-            <form id="login-form">
-                <label for="email">Email Address:</label>
-                <input type="email" id="email" required placeholder="you@example.com">
-                
-                <label for="password">Password:</label>
-                <input type="password" id="password" required placeholder="Enter password">
-                
-                <button type="submit" style="background-color: #176b45; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; border-radius: 5px; margin-top: 20px; cursor: pointer;">Sign In</button>
-            </form>
-            <p id="login-msg" style="display: none; color: green; font-weight: bold; margin-top: 15px; text-align: center;">Logged in successfully! Redirecting...</p>
-        </div>
-    </main>
+    <div class="login-container">
+
+        <h1 class="login-logo">
+            Fresh<span>Gulit</span> 🎄
+        </h1>
+
+        <h2>Customer Sign In</h2>
+
+        <p class="login-subtitle">
+            Sign in to shop fresh groceries and holiday deals.
+        </p>
+
+        <form id="login-form">
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">
+                Sign In
+            </button>
+
+            <p id="login-msg" style="display:none; color:#176b45; margin-top:15px; font-weight:bold;">
+                Logged in successfully! Redirecting...
+            </p>
+
+        </form>
+
+        <a href="../index.html">
+            ← Back to Store
+        </a>
+
+    </div>
 
     <script src="../script.js"></script>
 </body>
