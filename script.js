@@ -77,21 +77,104 @@ document.querySelectorAll(".mini-good, .holiday-cta").forEach(function(link) {
 const searchBtn = document.getElementById("search-btn");
 const searchInput = document.getElementById("search-input");
 
+function renderHomeList(list, titleText) {
+    const productList = document.getElementById("product-list");
+    if (!productList) return;
+
+    const sectionTitle = document.querySelector("#products .section-title");
+    if (sectionTitle && titleText) sectionTitle.textContent = titleText;
+
+    productList.innerHTML = "";
+
+    if (list.length === 0) {
+        productList.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#777;padding:20px;">No products found.</p>';
+        return;
+    }
+
+    list.forEach(function(product) {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = 
+            <div class="product-image">
+                <img src="${product.image || ''}" alt="${product.name}" loading="lazy">
+            </div>
+            <h3>${product.name}</h3>
+            <p class="product-category">${product.category || ''}</p>
+            <p class="product-price">${product.price} ETB</p>
+            <button class="add-button">🛒 Add to Cart</button>
+        ;
+
+        const img = card.querySelector("img");
+        img.addEventListener("error", function() {
+            this.style.display = "none";
+            this.parentElement.textContent = "Image not available";
+        });
+
+        const btn = card.querySelector(".add-button");
+        btn.addEventListener("click", function() {
+            let cartItems = [];
+            try { cartItems = JSON.parse(localStorage.getItem("freshCart")) || []; } catch (e) {}
+            const existing = cartItems.find(function(item) { return item.name === product.name; });
+            if (existing) {
+                existing.quantity = (Number(existing.quantity) || 1) + 1;
+            } else {
+                cartItems.push({
+                    name: product.name,
+                    price: product.price,
+                    category: product.category,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            try { localStorage.setItem("freshCart", JSON.stringify(cartItems)); } catch (e) {}
+            updateCartCount();
+
+            btn.textContent = "✓ Added!";
+            btn.style.background = "#b51f32";
+            setTimeout(function() {
+                btn.textContent = "🛒 Add to Cart";
+                btn.style.background = "";
+            }, 1200);
+        });
+
+        productList.appendChild(card);
+    });
+}
+
 function goToSearch() {
     const value = searchInput ? searchInput.value.trim() : "";
-    if (value) {
-        localStorage.setItem("searchProduct", value);
-        window.location.href = "product.html";
+    if (!value) {
+        renderHomeList(getHomeProducts().slice(0, 8), "Featured Products");
+        return;
+    }
+
+    const allHome = getHomeProducts();
+    const lower = value.toLowerCase();
+    const matches = allHome.filter(function(p) {
+        return (p.name  "").toLowerCase().includes(lower) 
+               (p.category || "").toLowerCase().includes(lower);
+    });
+
+    if (matches.length > 0) {
+        renderHomeList(matches, Search Results for "${value}");
+        const productsSection = document.getElementById("products");
+        if (productsSection) productsSection.scrollIntoView({ behavior: "smooth" });
+        try { localStorage.setItem("searchProduct", value); } catch (e) {}
+    } else {
+        try { localStorage.setItem("searchProduct", value); } catch (e) {}
+        window.location.href = "product.html?search=" + encodeURIComponent(value);
     }
 }
 
 if (searchBtn) searchBtn.addEventListener("click", goToSearch);
 if (searchInput) {
     searchInput.addEventListener("keypress", function(e) {
-        if (e.key === "Enter") goToSearch();
+        if (e.key === "Enter") {
+            e.preventDefault();
+            goToSearch();
+        }
     });
 }
-
 
 const defaultHomeProducts = [
     {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
