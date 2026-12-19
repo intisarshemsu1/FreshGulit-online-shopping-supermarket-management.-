@@ -479,12 +479,37 @@ const loginForm = document.getElementById("login-form");
 if (loginForm) {
     loginForm.addEventListener("submit", function(event) {
         event.preventDefault();
+
         const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
         const message = document.getElementById("login-msg");
-        try {
-            localStorage.setItem("freshGulitCustomer", JSON.stringify({ email: email, loggedIn: true }));
-        } catch (e) {}
-        if (message) message.style.display = "block";
-        setTimeout(function() { window.location.href = "../index.html"; }, 800);
+
+        const correctEmail = "abebe@example.com";
+        const correctPassword = "1234";
+
+        if (email === correctEmail && password === correctPassword) {
+            try {
+                localStorage.setItem("freshGulitCustomer", JSON.stringify({
+                    email: email,
+                    loggedIn: true
+                }));
+            } catch (e) {}
+
+            if (message) {
+                message.style.color = "#176b45";
+                message.textContent = "Logged in successfully! Redirecting...";
+                message.style.display = "block";
+            }
+
+            setTimeout(function() {
+                window.location.href = "../index.html";
+            }, 800);
+        } else {
+            if (message) {
+                message.style.color = "#b51f32";
+                message.textContent = "Incorrect email or password! (Try abebe@example.com / 1234)";
+                message.style.display = "block";
+            }
+        }
     });
 }
