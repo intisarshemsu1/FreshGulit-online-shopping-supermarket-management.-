@@ -34,8 +34,12 @@
         <div class="header-main">
             <a class="brand" href="../index.html">🌿 FreshGulit</a>
             <div>
-                <a href="../index.html" style="text-decoration: none; color: inherit; font-weight: bold; margin-right: 15px;">← Back to Store</a>
-                <button class="btn-red" onclick="logoutCustomer()">Logout</button>
+    <a href="../index.html" style="text-decoration: none; color: inherit; font-weight: bold; margin-right: 15px;">← Back to Store</a>
+    <a href="login.html?logout=1"
+   class="btn-red"
+   onclick="try{localStorage.removeItem('freshGulitCustomer');sessionStorage.clear();}catch(e){}">
+   Logout
+</a>
             </div>
         </div>
     </header>
