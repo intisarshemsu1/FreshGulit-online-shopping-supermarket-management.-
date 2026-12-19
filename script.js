@@ -37,7 +37,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// Cart Count
+
 function updateCartCount() {
     const countEl = document.getElementById("count");
     if (!countEl) return;
@@ -53,7 +53,8 @@ function updateCartCount() {
         return sum + (Number(item.quantity) || 1);
     }, 0);
 
-    countEl.textContent = total;
+    if (countE1) countE1.textcontent = total;
+    if (countE12) countE12.textcontent = total;
 }
 
 updateCartCount();
@@ -91,7 +92,7 @@ if (searchInput) {
     });
 }
 
-// Featured Products on Home Page (from Admin storage, or default)
+
 const defaultHomeProducts = [
     {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
     {name:"Avocado", price:60, category:"Produce", image:"img/Avocado.jpeg"},
@@ -202,7 +203,7 @@ function displayHomeProducts() {
 
 displayHomeProducts();
 
-// Cart page
+
 function getCart() {
     try {
         const cart = JSON.parse(localStorage.getItem("freshCart"));
@@ -298,7 +299,6 @@ function applyPromo() {
 
 renderCart();
 
-// Checkout page
 function renderCheckout() {
     const container = document.getElementById("checkout-items");
     const totalElement = document.getElementById("checkout-total");
@@ -354,7 +354,7 @@ if (checkoutForm) {
     });
 }
 
-// Customer login
+
 const loginForm = document.getElementById("login-form");
 if (loginForm) {
     loginForm.addEventListener("submit", function(event) {
