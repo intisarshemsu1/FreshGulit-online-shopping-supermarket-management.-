@@ -1,5 +1,6 @@
- "use strict";
-    const ALL_PRODUCTS = [
+"use strict";
+
+const ALL_PRODUCTS = [
     {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
     {name:"Avocado", price:60, category:"Produce", image:"img/Avocado.jpeg"},
     {name:"Orange", price:120, category:"Produce", image:"img/orange.jpeg"},
@@ -46,7 +47,7 @@
 
     {name:"Fresh Milk", price:100, category:"Dairy", image:"img/milk.jpeg"},
     {name:"Yogurt", price:90, category:"Dairy", image:"img/yogurt.jpeg"},
-    {name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
+ {name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
     {name:"Butter", price:180, category:"Dairy", image:"img/butter.jpeg"},
     {name:"Cream", price:160, category:"Dairy", image:"img/cream.jpeg"},
     {name:"Strawberry Yogurt", price:110, category:"Dairy", image:"img/strawberry-yogurt.jpeg"},
@@ -98,7 +99,7 @@
     {name:"coffee", price:180, category:"Drinks", image:"img/coffee.jpeg"},
     {name:"tea", price:100, category:"Drinks", image:"img/tea.jpeg"},
     {name:"chocolate drink", price:130, category:"Drinks", image:"img/chocolate drink.jpeg"},
-    {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
+ {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
     {name:"popcorn", price:60, category:"Snacks", image:"img/popcorn.jpeg"},
     {name:"chocolate Bar", price:90, category:"Snacks", image:"img/chocolate bar.jpeg"},
     {name:"biscuits", price:70, category:"Snacks", image:"img/biscuits.jpeg"},
@@ -146,21 +147,20 @@
     {name:"Holiday Slippers", price:550, category:"Holiday", image:"img/holiday-slippers.svg"}
 ];
 
-
 function updateCartCount() {
     const countEl = document.getElementById("count");
     const countEl2 = document.getElementById("cart-count");
     let cartItems = [];
     try { cartItems = JSON.parse(localStorage.getItem("freshCart")) || []; } catch (e) {}
-[12/19/2026 2:16 PM] Elbethel: const total = cartItems.reduce(function(sum, item) {
+[12/19/2026 2:29 PM] Elbethel: const total = cartItems.reduce(function(sum, item) {
         return sum + (Number(item.quantity) || 1);
     }, 0);
 
     if (countEl) countEl.textContent = total;
     if (countEl2) countEl2.textContent = total;
 }
-
 updateCartCount();
+
 function copyPromo() {
     if (navigator.clipboard) navigator.clipboard.writeText("FRESH10");
     const btn = document.getElementById("copyBtn");
@@ -190,7 +190,6 @@ function updateCountdown() {
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
 
 function renderHomeProducts(list, titleText, emptyText) {
     const productList = document.getElementById("product-list");
@@ -253,7 +252,8 @@ function renderHomeProducts(list, titleText, emptyText) {
             }
             try { localStorage.setItem("freshCart", JSON.stringify(cartItems)); } catch (e) {}
             updateCartCount();
-this.textContent = "✓ Added!";
+
+            this.textContent = "✓ Added!";
             this.style.background = "#b51f32";
             setTimeout(() => {
                 this.textContent = "🛒 Add to Cart";
@@ -264,7 +264,6 @@ this.textContent = "✓ Added!";
         productList.appendChild(card);
     });
 }
-
 function runHomeSearch() {
     const input = document.getElementById("search-input");
     const raw = input ? input.value.trim() : "";
@@ -314,7 +313,6 @@ if (homeSearchInput) {
         }
     });
 }
-
 
 renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products");
 
@@ -374,12 +372,12 @@ function renderCart() {
             </div>;
         container.appendChild(row);
     });
-[12/19/2026 2:16 PM] Elbethel: const promoInput = document.getElementById("promo-input");
+
+    const promoInput = document.getElementById("promo-input");
     const discounted = promoInput && promoInput.value.trim().toUpperCase() === "FRESH10" ? grandTotal * 0.9 : grandTotal;
     const totalEl = document.getElementById("total");
     if (totalEl) totalEl.textContent = discounted.toFixed(2);
 }
-
 document.addEventListener("click", function(event) {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
@@ -413,6 +411,7 @@ function applyPromo() {
 }
 
 renderCart();
+
 function renderCheckout() {
     const container = document.getElementById("checkout-items");
     const totalElement = document.getElementById("checkout-total");
@@ -482,7 +481,7 @@ if (loginForm) {
         event.preventDefault();
         const email = document.getElementById("email").value.trim();
         const message = document.getElementById("login-msg");
-[12/19/2026 2:16 PM] Elbethel: try {
+        try {
             localStorage.setItem("freshGulitCustomer", JSON.stringify({ email: email, loggedIn: true }));
         } catch (e) {}
         if (message) message.style.display = "block";
