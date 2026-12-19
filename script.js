@@ -1,14 +1,172 @@
-"use strict";
+ "use strict";
+    const ALL_PRODUCTS = [
+    {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
+    {name:"Avocado", price:60, category:"Produce", image:"img/Avocado.jpeg"},
+    {name:"Orange", price:120, category:"Produce", image:"img/orange.jpeg"},
+    {name:"Tomato", price:70, category:"Produce", image:"img/tomato.jpeg"},
+    {name:"Carrot", price:65, category:"Produce", image:"img/carrot.jpeg"},
+    {name:"Potato", price:55, category:"Produce", image:"img/potato.jpeg"},
+    {name:"Apple", price:180, category:"Produce", image:"img/apple.jpeg"},
+    {name:"Onion", price:90, category:"Produce", image:"img/onion.jpeg"},
+    {name:"Cabbage", price:75, category:"Produce", image:"img/cabbage.jpeg"},
+    {name:"strawberry", price:150, category:"Produce", image:"img/strawberry.jpeg"},
+
+    {name:"Smartphone", price:15000, category:"Electronics", image:"img/smartphone.jpeg"},
+    {name:"Laptop", price:45000, category:"Electronics", image:"img/laptop.jpeg"},
+    {name:"Tablet", price:12000, category:"Electronics", image:"img/tablet.jpeg"},
+    {name:"Smart TV 32\"", price:25000, category:"Electronics", image:"img/smart-tv.jpeg"},
+    {name:"Headphones", price:1800, category:"Electronics", image:"img/headphones.jpeg"},
+    {name:"Earphones", price:450, category:"Electronics", image:"img/earphones.jpeg"},
+    {name:"Bluetooth Speaker", price:2500, category:"Electronics", image:"img/speaker.jpeg"},
+    {name:"Smartwatch", price:3500, category:"Electronics", image:"img/smartwatch.jpeg"},
+    {name:"Power Bank 10000mAh", price:1500, category:"Electronics", image:"img/power-bank.jpeg"},
+    {name:"USB Flash Drive 32GB", price:500, category:"Electronics", image:"img/usb-drive.jpeg"},
+    {name:"Wireless Mouse", price:800, category:"Electronics", image:"img/mouse.jpeg"},
+    {name:"Keyboard", price:1200, category:"Electronics", image:"img/keyboard.jpeg"},
+    {name:"Phone Charger", price:350, category:"Electronics", image:"img/charger.jpg"},
+    {name:"Extension Cord", price:400, category:"Electronics", image:"img/extension-cord.jpeg"},
+    {name:"Printer", price:8500, category:"Electronics", image:"img/printer.jpeg"},
+    {name:"Digital Camera", price:32000, category:"Electronics", image:"img/camera.jpeg"},
+    {name:"Wi-Fi Router", price:2200, category:"Electronics", image:"img/router.jpeg"},
+    {name:"Microphone", price:3000, category:"Electronics", image:"img/microphone.jpeg"},
+    {name:"Gaming Console", price:35000, category:"Electronics", image:"img/console.jpeg"},
+    {name:"Electric Kettle", price:900, category:"Electronics", image:"img/kettle.jpeg"},
+    {name:"Blender", price:3500, category:"Electronics", image:"img/blender.jpeg"},
+    {name:"Electric Iron", price:1200, category:"Electronics", image:"img/iron.jpeg"},
+    {name:"Microwave Oven", price:8000, category:"Electronics", image:"img/microwave.jpeg"},
+    {name:"Electric Fan", price:2200, category:"Electronics", image:"img/fan.jpeg"},
+    {name:"AA Batteries Pack", price:120, category:"Electronics", image:"img/batteries.jpeg"},
+    {name:"HDMI Cable", price:300, category:"Electronics", image:"img/hdmi.jpeg"},
+    {name:"Webcam", price:1800, category:"Electronics", image:"img/webcam.jpeg"},
+    {name:"Monitor", price:12000, category:"Electronics", image:"img/monitor.jpeg"},
+    {name:"External Hard Drive", price:6500, category:"Electronics", image:"img/hard-drive.jpeg"},
+    {name:"Surge Protector", price:600, category:"Electronics", image:"img/surge-protector.jpeg"},
+    {name:"Air Conditioner", price:35000, category:"Electronics", image:"img/air-conditioner.jpeg"},
+    {name:"Rice Cooker", price:2500, category:"Electronics", image:"img/rice-cooker.jpeg"},
+
+    {name:"Fresh Milk", price:100, category:"Dairy", image:"img/milk.jpeg"},
+    {name:"Yogurt", price:90, category:"Dairy", image:"img/yogurt.jpeg"},
+    {name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
+    {name:"Butter", price:180, category:"Dairy", image:"img/butter.jpeg"},
+    {name:"Cream", price:160, category:"Dairy", image:"img/cream.jpeg"},
+    {name:"Strawberry Yogurt", price:110, category:"Dairy", image:"img/strawberry-yogurt.jpeg"},
+    {name:"eggs", price:25, category:"Dairy", image:"img/eggs.jpeg"},
+    {name:"Milk", price:220, category:"Dairy", image:"img/milk.jpeg"},
+    {name:"Ice Cream", price:200, category:"Dairy", image:"img/ice-cream.jpeg"},
+    {name:"Condensed Milk", price:170, category:"Dairy", image:"img/condensed-milk.jpeg"},
+
+    {name:"chicken breast", price:450, category:"Meat", image:"img/chicken breast.jpeg"},
+    {name:"whole chicken", price:700, category:"Meat", image:"img/whole chicken.jpeg"},
+    {name:"beef", price:550, category:"Meat", image:"img/beef.jpeg"},
+    {name:"Minced Beef", price:500, category:"Meat", image:"img/Minced Beef.jpeg"},
+    {name:"Fish Fillet", price:400, category:"Meat", image:"img/Fish Fillet.jpeg"},
+    {name:"Tilapia", price:350, category:"Meat", image:"img/Tilapia.jpeg"},
+    {name:"Chicken Wings", price:380, category:"Meat", image:"img/Chicken Wings.jpeg"},
+    {name:"beef sausage", price:300, category:"Meat", image:"img/beef sausage.jpeg"},
+    {name:"lamb meat", price:650, category:"Meat", image:"img/lamb meat.jpeg"},
+    {name:"chicken drumsticks", price:420, category:"Meat", image:"img/chicken drumsticks.jpeg"},
+
+    {name:"White Bread", price:30, category:"Bakery", image:"img/white-bread.jpeg"},
+    {name:"Barely Bread", price:45, category:"Bakery", image:"img/barely bread.jpeg"},
+    {name:"Croissant", price:80, category:"Bakery", image:"img/croissant.jpeg"},
+    {name:"Doughnut", price:100, category:"Bakery", image:"img/doughnut.jpeg"},
+    {name:"Cupcake", price:110, category:"Bakery", image:"img/cupcake.jpeg"},
+    {name:"Cookies", price:150, category:"Bakery", image:"img/cookies.jpeg"},
+    {name:"Chocolate Cake", price:250, category:"Bakery", image:"img/Chocolate cake.jpeg"},
+    {name:"Baguette", price:90, category:"Bakery", image:"img/baguette.jpeg"},
+    {name:"Banana Bread", price:120, category:"Bakery", image:"img/banana-bread.jpeg"},
+    {name:"Muffin", price:85, category:"Bakery", image:"img/muffin.jpeg"},
+
+    {name:"Rice", price:180, category:"Pantry", image:"img/rice.jpeg"},
+    {name:"Pasta", price:120, category:"Pantry", image:"img/pasta.jpeg"},
+    {name:"Macaroni", price:110, category:"Pantry", image:"img/macaroni.jpeg"},
+    {name:"Cooking Oil", price:250, category:"Pantry", image:"img/cooking-oil.jpeg"},
+    {name:"Sugar", price:100, category:"Pantry", image:"img/sugar.jpeg"},
+    {name:"Flour", price:90, category:"Pantry", image:"img/flour.jpeg"},
+    {name:"Red Lentils", price:140, category:"Pantry", image:"img/red-lentils.jpeg"},
+    {name:"Chickpeas", price:130, category:"Pantry", image:"img/chickpeas.jpeg"},
+    {name:"Spaghetti", price:125, category:"Pantry", image:"img/spaghetti.jpeg"},
+    {name:"Salt", price:35, category:"Pantry", image:"img/salt.jpeg"},
+
+    {name:"bottled water", price:25, category:"Drinks", image:"img/bottled water.jpeg"},
+    {name:"orange juice", price:100, category:"Drinks", image:"img/orange juice.jpeg"},
+    {name:"mango juice", price:110, category:"Drinks", image:"img/mango juice.jpeg"},
+    {name:"apple juice", price:120, category:"Drinks", image:"img/apple juice.jpeg"},
+    {name:"coca cola", price:45, category:"Drinks", image:"img/coca cola.jpeg"},
+    {name:"sprite", price:45, category:"Drinks", image:"img/sprite.jpeg"},
+    {name:"mineral water", price:40, category:"Drinks", image:"img/mineral water.jpeg"},
+    {name:"coffee", price:180, category:"Drinks", image:"img/coffee.jpeg"},
+    {name:"tea", price:100, category:"Drinks", image:"img/tea.jpeg"},
+    {name:"chocolate drink", price:130, category:"Drinks", image:"img/chocolate drink.jpeg"},
+    {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
+    {name:"popcorn", price:60, category:"Snacks", image:"img/popcorn.jpeg"},
+    {name:"chocolate Bar", price:90, category:"Snacks", image:"img/chocolate bar.jpeg"},
+    {name:"biscuits", price:70, category:"Snacks", image:"img/biscuits.jpeg"},
+    {name:"crackers", price:65, category:"Snacks", image:"img/crackers.jpeg"},
+    {name:"peanuts", price:80, category:"Snacks", image:"img/peanuts.jpeg"},
+    {name:"candy", price:40, category:"Snacks", image:"img/candy.jpeg"},
+    {name:"cashew nuts", price:180, category:"Snacks", image:"img/cashew nuts.jpeg"},
+    {name:"cookies", price:100, category:"Snacks", image:"img/cookies.jpeg"},
+    {name:"granola Bar", price:85, category:"Snacks", image:"img/granola bar.jpeg"},
+
+    {name:"Face Wash", price:250, category:"Skincare", image:"img/Face Wash.png"},
+    {name:"Moisturizer", price:300, category:"Skincare", image:"img/Moisturizer.png"},
+    {name:"Sunscreen", price:450, category:"Skincare", image:"img/Sunscreen.png"},
+    {name:"Body Lotion", price:280, category:"Skincare", image:"img/Body Lotion.png"},
+    {name:"Facial Cleanser", price:320, category:"Skincare", image:"img/Facial Cleanser.png"},
+    {name:"Lip Balm", price:120, category:"Skincare", image:"img/Lip Balm.png"},
+    {name:"Face Serum", price:500, category:"Skincare", image:"img/Face Serum.png"},
+    {name:"Toner", price:350, category:"Skincare", image:"img/Toner.png"},
+    {name:"Hand Cream", price:180, category:"Skincare", image:"img/Hand Cream.png"},
+    {name:"Aloe Vera Gel", price:220, category:"Skincare", image:"img/Aloe Vera Gel.png"},
+    {name:"Vitamin C Cream", price:380, category:"Skincare", image:"img/Vitamin C Cream.png"},
+    {name:"Night Cream", price:420, category:"Skincare", image:"img/Night Cream.png"},
+    {name:"Hand Sanitizer", price:150, category:"Skincare", image:"img/Hand Sanitizer.png"},
+    {name:"Makeup Remover", price:260, category:"Skincare", image:"img/Makeup Remover.png"},
+    {name:"Baby Lotion", price:240, category:"Skincare", image:"img/Baby Lotion.png"},
+    {name:"Foot Cream", price:200, category:"Skincare", image:"img/Foot Cream.png"},
+    {name:"Exfoliating Scrub", price:330, category:"Skincare", image:"img/Exfoliating Scrub.png"},
+
+    {name:"Laundry Detergent", price:180, category:"Household", image:"img/laundry-detergent.jpeg"},
+    {name:"Dishwashing Liquid", price:100, category:"Household", image:"img/dishwashing-liquid.jpeg"},
+    {name:"Bar Soap", price:35, category:"Household", image:"img/bar-soap.jpeg"},
+    {name:"Toilet Cleaner", price:150, category:"Household", image:"img/toilet-cleaner.jpeg"},
+    {name:"Tissue Paper", price:80, category:"Household", image:"img/tissue-paper.jpeg"},
+    {name:"Floor Cleaner", price:130, category:"Household", image:"img/floor-cleaner.jpeg"},
+    {name:"Sponge", price:30, category:"Household", image:"img/sponge.jpeg"},
+    {name:"Bleach", price:90, category:"Household", image:"img/bleach.jpeg"},
+    {name:"Garbage Bags", price:70, category:"Household", image:"img/garbage-bags.jpeg"},
+    {name:"Air Freshener", price:160, category:"Household", image:"img/air-freshener.jpeg"},
+
+    {name:"Cozy Sweater", price:850, category:"Holiday", image:"img/cozy-sweater.svg"},
+    {name:"Winter Scarf", price:450, category:"Holiday", image:"img/holiday-scarf.svg"},
+    {name:"Gift Box", price:600, category:"Holiday", image:"img/gift-box.svg"},
+    {name:"Holiday Pajamas", price:750, category:"Holiday", image:"img/holiday-pajamas.svg"},
+    {name:"Christmas Hat", price:300, category:"Holiday", image:"img/christmas-hat.svg"},
+    {name:"Holiday Slippers", price:550, category:"Holiday", image:"img/holiday-slippers.svg"}
+];
+
+
+function updateCartCount() {
+    const countEl = document.getElementById("count");
+    const countEl2 = document.getElementById("cart-count");
+    let cartItems = [];
+    try { cartItems = JSON.parse(localStorage.getItem("freshCart")) || []; } catch (e) {}
+[12/19/2026 2:16 PM] Elbethel: const total = cartItems.reduce(function(sum, item) {
+        return sum + (Number(item.quantity) || 1);
+    }, 0);
+
+    if (countEl) countEl.textContent = total;
+    if (countEl2) countEl2.textContent = total;
+}
+
+updateCartCount();
 function copyPromo() {
-    if (navigator.clipboard) {
-        navigator.clipboard.writeText("FRESH10");
-    }
+    if (navigator.clipboard) navigator.clipboard.writeText("FRESH10");
     const btn = document.getElementById("copyBtn");
     if (!btn) return;
-
     btn.innerText = "✓ Copied!";
     btn.style.background = "#176b45";
-
     setTimeout(function() {
         btn.innerText = "Copy Code";
         btn.style.background = "#b51f32";
@@ -17,9 +175,6 @@ function copyPromo() {
 
 function updateCountdown() {
     const daysEl = document.getElementById("days");
-    const hoursEl = document.getElementById("hours");
-    const minutesEl = document.getElementById("minutes");
-    const secondsEl = document.getElementById("seconds");
     if (!daysEl) return;
 
     const now = new Date();
@@ -28,80 +183,47 @@ function updateCountdown() {
     if (now > christmas) christmas = new Date(year + 1, 11, 25, 0, 0, 0);
 
     const diff = christmas - now;
-    daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
-    hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
-    minutesEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
-    secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
 }
-
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-function updateCartCount() {
-    const countEl = document.getElementById("count");
-    if (!countEl) return;
-
-    let cartItems = [];
-    try {
-        cartItems = JSON.parse(localStorage.getItem("freshCart")) || [];
-    } catch (e) {
-        cartItems = [];
-    }
-
-    const total = cartItems.reduce(function(sum, item) {
-        return sum + (Number(item.quantity) || 1);
-    }, 0);
-
-    if (countE1) countE1.textcontent = total;
-    if (countE12) countE12.textcontent = total;
-}
-
-updateCartCount();
-
-document.querySelectorAll(".category-card").forEach(function(card) {
-    card.addEventListener("click", function() {
-        const category = card.dataset.category;
-        if (category) {
-            localStorage.setItem("selectedCategory", category);
-        }
-    });
-});
-
-document.querySelectorAll(".mini-good, .holiday-cta").forEach(function(link) {
-    link.addEventListener("click", function() {
-        localStorage.setItem("selectedCategory", "Holiday");
-    });
-});
-
-const searchBtn = document.getElementById("search-btn");
-const searchInput = document.getElementById("search-input");
-
-function renderHomeList(list, titleText) {
+function renderHomeProducts(list, titleText, emptyText) {
     const productList = document.getElementById("product-list");
+    const noProducts = document.getElementById("no-products");
+    const sectionTitle = document.querySelector("#products .section-title");
+
     if (!productList) return;
 
-    const sectionTitle = document.querySelector("#products .section-title");
     if (sectionTitle && titleText) sectionTitle.textContent = titleText;
-
     productList.innerHTML = "";
 
     if (list.length === 0) {
-        productList.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#777;padding:20px;">No products found.</p>';
+        if (noProducts) {
+            noProducts.textContent = emptyText || "No products found.";
+            noProducts.hidden = false;
+        }
         return;
     }
+
+    if (noProducts) noProducts.hidden = true;
 
     list.forEach(function(product) {
         const card = document.createElement("div");
         card.className = "product-card";
+
         card.innerHTML = 
             <div class="product-image">
-                <img src="${product.image || ''}" alt="${product.name}" loading="lazy">
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
             </div>
             <h3>${product.name}</h3>
-            <p class="product-category">${product.category || ''}</p>
+            <p class="product-category">${product.category}</p>
             <p class="product-price">${product.price} ETB</p>
-            <button class="add-button">🛒 Add to Cart</button>
+            <button type="button" class="add-button">🛒 Add to Cart</button>
         ;
 
         const img = card.querySelector("img");
@@ -114,7 +236,10 @@ function renderHomeList(list, titleText) {
         btn.addEventListener("click", function() {
             let cartItems = [];
             try { cartItems = JSON.parse(localStorage.getItem("freshCart")) || []; } catch (e) {}
-            const existing = cartItems.find(function(item) { return item.name === product.name; });
+
+            const existing = cartItems.find(function(item) {
+                return item.name === product.name;
+            });
             if (existing) {
                 existing.quantity = (Number(existing.quantity) || 1) + 1;
             } else {
@@ -128,158 +253,11 @@ function renderHomeList(list, titleText) {
             }
             try { localStorage.setItem("freshCart", JSON.stringify(cartItems)); } catch (e) {}
             updateCartCount();
-
-            btn.textContent = "✓ Added!";
-            btn.style.background = "#b51f32";
-            setTimeout(function() {
-                btn.textContent = "🛒 Add to Cart";
-                btn.style.background = "";
-            }, 1200);
-        });
-
-        productList.appendChild(card);
-    });
-}
-
-function goToSearch() {
-    const value = searchInput ? searchInput.value.trim() : "";
-    if (!value) {
-       window.location.href = "product.html";
-        return;
-    }
-    window.location.href = "product.html?
-        search=" + encodeURIComponent(value);
-}
-
-    const allHome = getHomeProducts();
-    const lower = value.toLowerCase();
-    const matches = allHome.filter(function(p) {
-        return (p.name  "").toLowerCase().includes(lower) 
-               (p.category || "").toLowerCase().includes(lower);
-    });
-
-    if (matches.length > 0) {
-        renderHomeList(matches, Search Results for "${value}");
-        const productsSection = document.getElementById("products");
-        if (productsSection) productsSection.scrollIntoView({ behavior: "smooth" });
-        try { localStorage.setItem("searchProduct", value); } catch (e) {}
-    } else {
-        try { localStorage.setItem("searchProduct", value); } catch (e) {}
-        window.location.href = "product.html?search=" + encodeURIComponent(value);
-    }
-}
-
-if (searchBtn) searchBtn.addEventListener("click", goToSearch);
-if (searchInput) {
-    searchInput.addEventListener("keypress", function(e) {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            goToSearch();
-        }
-    });
-}
-
-const defaultHomeProducts = [
-    {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
-    {name:"Avocado", price:60, category:"Produce", image:"img/Avocado.jpeg"},
-    {name:"Orange", price:120, category:"Produce", image:"img/orange.jpeg"},
-    {name:"Tomato", price:70, category:"Produce", image:"img/tomato.jpeg"},
-    {name:"Carrot", price:65, category:"Produce", image:"img/carrot.jpeg"},
-    {name:"Potato", price:55, category:"Produce", image:"img/potato.jpeg"},
-    {name:"Apple", price:180, category:"Produce", image:"img/apple.jpeg"},
-    {name:"Fresh Milk", price:100, category:"Dairy", image:"img/milk.jpeg"},
-    {name:"Yogurt", price:90, category:"Dairy", image:"img/yogurt.jpeg"},
-    {name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
-    {name:"White Bread", price:30, category:"Bakery", image:"img/white-bread.jpeg"},
-    {name:"Croissant", price:80, category:"Bakery", image:"img/croissant.jpeg"},
-    {name:"Rice", price:180, category:"Pantry", image:"img/rice.jpeg"},
-    {name:"Pasta", price:120, category:"Pantry", image:"img/pasta.jpeg"},
-    {name:"bottled water", price:25, category:"Drinks", image:"img/bottled water.jpeg"},
-    {name:"orange juice", price:100, category:"Drinks", image:"img/orange juice.jpeg"},
-    {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
-    {name:"popcorn", price:60, category:"Snacks", image:"img/popcorn.jpeg"},
-    {name:"Face Wash", price:250, category:"Skincare", image:"img/face-wash.svg"},
-    {name:"Moisturizer", price:300, category:"Skincare", image:"img/moisturizer.svg"},
-    {name:"Sunscreen", price:450, category:"Skincare", image:"img/sunscreen.svg"},
-    {name:"Body Lotion", price:280, category:"Skincare", image:"img/body-lotion.svg"},
-    {name:"Lip Balm", price:120, category:"Skincare", image:"img/lip-balm.svg"},
-    {name:"Vitamin C Cream", price:380, category:"Skincare", image:"img/vitamin-c-cream.svg"},
-    {name:"Night Cream", price:420, category:"Skincare", image:"img/night-cream.svg"},
-];
-
-function getHomeProducts() {
-    try {
-        const saved = JSON.parse(localStorage.getItem("freshGulitProducts"));
-        if (Array.isArray(saved) && saved.length > 0) {
-            const refreshed = saved.map(function(item) {
-                const freshItem = defaultHomeProducts.find(function(product) {
-                    return product.name === item.name;
-                });
-                return freshItem ? Object.assign({}, item, { image: freshItem.image }) : item;
-            });
-            return refreshed;
-        }
-    } catch (e) {}
-    return defaultHomeProducts;
-}
-
-function displayHomeProducts() {
-    const productList = document.getElementById("product-list");
-    if (!productList) return;
-
-    const list = getHomeProducts();
-    productList.innerHTML = "";
-
-    list.slice(0, 8).forEach(function(product) {
-        const card = document.createElement("div");
-        card.className = "product-card";
-        card.style.cssText = "background:white; border:1px solid #eee; border-radius:10px; padding:12px; text-align:center; box-shadow:0 2px 8px #0000000c;";
-
-        card.innerHTML = `
-            <div style="width:100%; height:150px; overflow:hidden; border-radius:8px; margin-bottom:10px; background:#f2f2f2; display:flex; align-items:center; justify-content:center;">
-                <img src="${product.image || ''}" alt="${product.name}" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
-            </div>
-            <h3 style="font-size:16px; color:#176b45; margin-bottom:5px;">${product.name}</h3>
-            <p style="font-size:12px; color:#777; margin-bottom:6px;">${product.category || ''}</p>
-            <p style="font-size:15px; font-weight:bold; color:#b51f32; margin-bottom:10px;">${product.price} ETB</p>
-            <button class="add-button" style="background:#176b45; color:white; border:none; padding:9px 12px; border-radius:6px; cursor:pointer; font-weight:bold; width:100%;">
-                🛒 Add to Cart
-            </button>
-        `;
-
-        const img = card.querySelector("img");
-        img.addEventListener("error", function() {
-            this.style.display = "none";
-            this.parentElement.textContent = "Image not available";
-        });
-
-        const btn = card.querySelector(".add-button");
-        btn.addEventListener("click", function() {
-            let cartItems = [];
-            try {
-                cartItems = JSON.parse(localStorage.getItem("freshCart")) || [];
-            } catch (e) {
-                cartItems = [];
-            }
-            const existing = cartItems.find(item => item.name === product.name);
-            if (existing) {
-                existing.quantity = (Number(existing.quantity) || 1) + 1;
-            } else {
-                cartItems.push({
-                    name: product.name,
-                    price: product.price,
-                    category: product.category,
-                    quantity: 1
-                });
-            }
-            localStorage.setItem("freshCart", JSON.stringify(cartItems));
-            updateCartCount();
-
-            this.textContent = "✓ Added!";
+this.textContent = "✓ Added!";
             this.style.background = "#b51f32";
             setTimeout(() => {
                 this.textContent = "🛒 Add to Cart";
-                this.style.background = "#176b45";
+                this.style.background = "";
             }, 1200);
         });
 
@@ -287,20 +265,70 @@ function displayHomeProducts() {
     });
 }
 
-displayHomeProducts();
+function runHomeSearch() {
+    const input = document.getElementById("search-input");
+    const raw = input ? input.value.trim() : "";
+    const q = raw.toLowerCase();
 
+    if (!q) {
+        renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products");
+        return;
+    }
+
+    const matches = ALL_PRODUCTS.filter(function(product) {
+        return (
+            product.name.toLowerCase().includes(q) ||
+            product.category.toLowerCase().includes(q)
+        );
+    });
+
+    if (matches.length === 0) {
+        renderHomeProducts(
+            [],
+            Search Results for "${raw}",
+            ❌ There is no product named "${raw}".
+        );
+    } else {
+        renderHomeProducts(matches, Search Results for "${raw}");
+    }
+
+    const section = document.getElementById("products");
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+}
+
+const homeSearchBtn = document.getElementById("search-btn");
+const homeSearchInput = document.getElementById("search-input");
+
+if (homeSearchBtn) {
+    homeSearchBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        runHomeSearch();
+    });
+}
+
+if (homeSearchInput) {
+    homeSearchInput.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            runHomeSearch();
+        }
+    });
+}
+
+
+renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products");
 
 function getCart() {
     try {
         const cart = JSON.parse(localStorage.getItem("freshCart"));
         return Array.isArray(cart) ? cart : [];
-    } catch (error) {
+    } catch (e) {
         return [];
     }
 }
 
 function saveCart(cart) {
-    localStorage.setItem("freshCart", JSON.stringify(cart));
+    try { localStorage.setItem("freshCart", JSON.stringify(cart)); } catch (e) {}
     updateCartCount();
 }
 
@@ -335,7 +363,7 @@ function renderCart() {
 
         const row = document.createElement("div");
         row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #eee;";
-        row.innerHTML = `
+        row.innerHTML = 
             <div><strong>${item.name}</strong><br><small>${price} ETB each</small></div>
             <div style="display:flex;align-items:center;gap:8px">
                 <button type="button" data-action="decrease" data-index="${index}" style="width:32px;height:32px">−</button>
@@ -343,13 +371,13 @@ function renderCart() {
                 <button type="button" data-action="increase" data-index="${index}" style="width:32px;height:32px">+</button>
                 <strong style="min-width:90px;text-align:right">${subtotal} ETB</strong>
                 <button type="button" data-action="remove" data-index="${index}" style="border:none;background:#b51f32;color:white;padding:7px 9px;border-radius:5px">Remove</button>
-            </div>`;
+            </div>;
         container.appendChild(row);
     });
-
-    const promoInput = document.getElementById("promo-input");
+[12/19/2026 2:16 PM] Elbethel: const promoInput = document.getElementById("promo-input");
     const discounted = promoInput && promoInput.value.trim().toUpperCase() === "FRESH10" ? grandTotal * 0.9 : grandTotal;
-    document.getElementById("total").textContent = discounted.toFixed(2);
+    const totalEl = document.getElementById("total");
+    if (totalEl) totalEl.textContent = discounted.toFixed(2);
 }
 
 document.addEventListener("click", function(event) {
@@ -360,7 +388,9 @@ document.addEventListener("click", function(event) {
     const index = Number(button.dataset.index);
     if (!cart[index]) return;
 
-    if (button.dataset.action === "increase") cart[index].quantity = (Number(cart[index].quantity) || 1) + 1;
+    if (button.dataset.action === "increase") {
+        cart[index].quantity = (Number(cart[index].quantity) || 1) + 1;
+    }
     if (button.dataset.action === "decrease") {
         cart[index].quantity = (Number(cart[index].quantity) || 1) - 1;
         if (cart[index].quantity <= 0) cart.splice(index, 1);
@@ -374,7 +404,6 @@ document.addEventListener("click", function(event) {
 function applyPromo() {
     const input = document.getElementById("promo-input");
     if (!input) return;
-
     if (input.value.trim().toUpperCase() === "FRESH10") {
         showToast("FRESH10 applied: 10% off!");
     } else {
@@ -384,7 +413,6 @@ function applyPromo() {
 }
 
 renderCart();
-
 function renderCheckout() {
     const container = document.getElementById("checkout-items");
     const totalElement = document.getElementById("checkout-total");
@@ -399,7 +427,7 @@ function renderCheckout() {
         const price = Number(item.price) || 0;
         total += quantity * price;
         const row = document.createElement("p");
-        row.textContent = `${item.name} × ${quantity} — ${quantity * price} ETB`;
+        row.textContent = ${item.name} × ${quantity} — ${quantity * price} ETB;
         container.appendChild(row);
     });
 
@@ -418,28 +446,35 @@ if (checkoutForm) {
             return;
         }
 
+        const total = cart.reduce(function(sum, item) {
+            return sum + (Number(item.price)  0) * (Number(item.quantity)  1);
+        }, 0);
+
+        const customerName = document.getElementById("name").value.trim();
+
         const order = {
             id: Date.now(),
-            customer: {
-                name: document.getElementById("name").value.trim(),
+            customer: customerName,
+            customerInfo: {
+                name: customerName,
                 phone: document.getElementById("phone").value.trim(),
                 address: document.getElementById("address").value.trim()
             },
             items: cart,
+            total: total,
             status: "Pending",
-            date: new Date().toISOString()
+            date: new Date().toISOString().slice(0, 10)
         };
 
         let orders = [];
-        try { orders = JSON.parse(localStorage.getItem("freshGulitOrders")) || []; } catch (error) {}
+        try { orders = JSON.parse(localStorage.getItem("freshGulitOrders")) || []; } catch (e) {}
         if (!Array.isArray(orders)) orders = [];
         orders.push(order);
-        localStorage.setItem("freshGulitOrders", JSON.stringify(orders));
-        localStorage.removeItem("freshCart");
+        try { localStorage.setItem("freshGulitOrders", JSON.stringify(orders)); } catch (e) {}
+        try { localStorage.removeItem("freshCart"); } catch (e) {}
         window.location.href = "success.html";
     });
 }
-
 
 const loginForm = document.getElementById("login-form");
 if (loginForm) {
@@ -447,7 +482,9 @@ if (loginForm) {
         event.preventDefault();
         const email = document.getElementById("email").value.trim();
         const message = document.getElementById("login-msg");
-        localStorage.setItem("freshGulitCustomer", JSON.stringify({ email: email, loggedIn: true }));
+[12/19/2026 2:16 PM] Elbethel: try {
+            localStorage.setItem("freshGulitCustomer", JSON.stringify({ email: email, loggedIn: true }));
+        } catch (e) {}
         if (message) message.style.display = "block";
         setTimeout(function() { window.location.href = "../index.html"; }, 800);
     });
