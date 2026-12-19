@@ -2,7 +2,6 @@
 "use strict";
 
 var defaultProducts = [
-    // PRODUCE
     {name:"Banana",price:80,category:"Produce",image:"img/banana..jpeg"},
     {name:"Avocado",price:60,category:"Produce",image:"img/Avocado.jpeg"},
     {name:"Orange",price:120,category:"Produce",image:"img/orange.jpeg"},
@@ -107,7 +106,7 @@ var defaultProducts = [
     {name:"Tea",price:100,category:"Drinks",image:"img/tea.jpeg"},
     {name:"Chocolate Drink",price:130,category:"Drinks",image:"img/chocolate drink.jpeg"},
 
-    // SNACKS
+
     {name:"Chips",price:50,category:"Snacks",image:"img/chips.jpeg"},
     {name:"Popcorn",price:60,category:"Snacks",image:"img/popcorn.jpeg"},
     {name:"Chocolate Bar",price:90,category:"Snacks",image:"img/chocolate bar.jpeg"},
@@ -119,7 +118,7 @@ var defaultProducts = [
     {name:"Cookies",price:100,category:"Snacks",image:"img/cookies.jpeg"},
     {name:"Granola Bar",price:85,category:"Snacks",image:"img/granola bar.jpeg"},
 
-    // SKINCARE
+    
     {name:"Face Wash",price:250,category:"Skincare",image:"img/Face Wash.png"},
     {name:"Moisturizer",price:300,category:"Skincare",image:"img/Moisturizer.png"},
     {name:"Sunscreen",price:450,category:"Skincare",image:"img/Sunscreen.png"},
@@ -138,7 +137,7 @@ var defaultProducts = [
     {name:"Foot Cream",price:200,category:"Skincare",image:"img/Foot Cream.png"},
     {name:"Exfoliating Scrub",price:330,category:"Skincare",image:"img/Exfoliating Scrub.png"},
 
-    // HOUSEHOLD
+    
     {name:"Laundry Detergent",price:180,category:"Household",image:"img/laundry-detergent.jpeg"},
     {name:"Dishwashing Liquid",price:100,category:"Household",image:"img/dishwashing-liquid.jpeg"},
     {name:"Bar Soap",price:35,category:"Household",image:"img/bar-soap.jpeg"},
@@ -150,7 +149,6 @@ var defaultProducts = [
     {name:"Garbage Bags",price:70,category:"Household",image:"img/garbage-bags.jpeg"},
     {name:"Air Freshener",price:160,category:"Household",image:"img/air-freshener.jpeg"},
 
-    // HOLIDAY
     {name:"Cozy Sweater",price:850,category:"Holiday",image:"img/cozy-sweater.svg"},
     {name:"Winter Scarf",price:450,category:"Holiday",image:"img/holiday-scarf.svg"},
     {name:"Gift Box",price:600,category:"Holiday",image:"img/gift-box.svg"},
@@ -159,9 +157,6 @@ var defaultProducts = [
     {name:"Holiday Slippers",price:550,category:"Holiday",image:"img/holiday-slippers.svg"}
 ];
 
-// =============================================
-// 2. GET HTML ELEMENTS
-// =============================================
 
 var productList = document.getElementById("product-list");
 var categoryButtons = document.querySelectorAll(".category-btn");
@@ -171,9 +166,7 @@ var categoryTitle = document.getElementById("category-title");
 var productCount = document.getElementById("product-count");
 var noProducts = document.getElementById("no-products");
 
-// =============================================
-// 3. LOAD PRODUCTS FROM ADMIN
-// =============================================
+
 
 function loadProducts() {
     var allProducts = defaultProducts.slice();
@@ -221,9 +214,6 @@ function loadProducts() {
 
 var products = loadProducts();
 
-// =============================================
-// 4. SHOPPING CART FUNCTIONS
-// =============================================
 
 function getCart() {
     try {
@@ -288,9 +278,7 @@ function addToCart(product, button) {
     }
 }
 
-// =============================================
-// 5. DISPLAY PRODUCTS
-// =============================================
+
 
 function displayProducts(productArray) {
     if (!productList) return;
@@ -356,9 +344,7 @@ function displayProducts(productArray) {
     });
 }
 
-// =============================================
-// 6. CATEGORY FILTERING
-// =============================================
+
 
 function filterCategory(category) {
     if (searchInput) {
@@ -399,9 +385,7 @@ categoryButtons.forEach(function(button) {
     });
 });
 
-// =============================================
-// 7. PRODUCT SEARCH
-// =============================================
+
 
 function searchProducts() {
     if (!searchInput) return;
@@ -449,9 +433,6 @@ if (searchInput) {
     });
 }
 
-// =============================================
-// 8. INITIALIZE PRODUCT PAGE
-// =============================================
 
 updateCartCount();
 
@@ -489,9 +470,6 @@ if (savedSearch) {
     filterCategory("All");
 }
 
-// =============================================
-// 9. REFRESH PRODUCTS WHEN RETURNING TO SHOP
-// =============================================
 
 window.addEventListener("pageshow", function() {
     products = loadProducts();
