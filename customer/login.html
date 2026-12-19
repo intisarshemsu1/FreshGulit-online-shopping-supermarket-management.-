@@ -26,7 +26,8 @@
             <input
                 type="email"
                 id="email"
-                placeholder="you@example.com"
+                placeholder="abebe@example.com"
+                value="abebe@example.com"
                 required
             >
 
@@ -34,7 +35,8 @@
             <input
                 type="password"
                 id="password"
-                placeholder="Enter password"
+                placeholder="1234"
+                value="1234"
                 required
             >
 
@@ -42,9 +44,7 @@
                 Sign In
             </button>
 
-            <p id="login-msg" style="display:none; color:#176b45; margin-top:15px; font-weight:bold;">
-                Logged in successfully! Redirecting...
-            </p>
+            <p id="login-msg" style="display:none; margin-top:15px; font-weight:bold; text-align:center;"></p>
 
         </form>
 
@@ -54,6 +54,50 @@
 
     </div>
 
-    <script src="../script.js"></script>
+    <script>
+    (function () {
+        const form = document.getElementById("login-form");
+        const msg = document.getElementById("login-msg");
+
+        if (!form) return;
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            // Accept any email + password with 4+ characters
+            if (email && password.length >= 4) {
+                try {
+                    localStorage.setItem("freshGulitCustomer", JSON.stringify({
+                        name: "Abebe Kebede",
+                        email: email,
+                        phone: "0911223344",
+                        address: "Bole, Addis Ababa",
+                        loggedIn: true
+                    }));
+                } catch (e) {}
+
+                if (msg) {
+                    msg.style.display = "block";
+                    msg.style.color = "#176b45";
+                    msg.textContent = "Logged in successfully! Opening your account...";
+                }
+
+                setTimeout(function () {
+                    window.location.href = "profile.html";
+                }, 600);
+            } else {
+                if (msg) {
+                    msg.style.display = "block";
+                    msg.style.color = "#b51f32";
+                    msg.textContent = "Please enter a valid email and password (at least 4 characters).";
+                }
+            }
+        });
+    })();
+    </script>
+
 </body>
 </html>
