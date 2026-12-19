@@ -100,4 +100,15 @@
     </script>
 
 </body>
+    <script>
+if (window.location.search.indexOf("logout=1") !== -1) {
+    try {
+        localStorage.removeItem("freshGulitCustomer");
+        sessionStorage.clear();
+    } catch (e) {}
+    if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "login.html");
+    }
+}
+</script>
 </html>
