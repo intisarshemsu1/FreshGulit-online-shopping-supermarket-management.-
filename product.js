@@ -1,7 +1,6 @@
 "use strict";
 
-const products = [
-
+var products = [
     {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
     {name:"Avocado", price:60, category:"Produce", image:"img/Avocado.jpeg"},
     {name:"Orange", price:120, category:"Produce", image:"img/orange.jpeg"},
@@ -13,43 +12,42 @@ const products = [
     {name:"Cabbage", price:75, category:"Produce", image:"img/cabbage.jpeg"},
     {name:"strawberry", price:150, category:"Produce", image:"img/strawberry.jpeg"},
 
-   
-{name:"Smartphone", price:15000, category:"Electronics", image:"img/smartphone.jpeg"},
-{name:"Laptop", price:45000, category:"Electronics", image:"img/laptop.jpeg"},
-{name:"Tablet", price:12000, category:"Electronics", image:"img/tablet.jpeg"},
-{name:"Smart TV 32\"", price:25000, category:"Electronics", image:"img/smart-tv.jpeg"},
-{name:"Headphones", price:1800, category:"Electronics", image:"img/headphones.jpeg"},
-{name:"Earphones", price:450, category:"Electronics", image:"img/earphones.jpeg"},
-{name:"Bluetooth Speaker", price:2500, category:"Electronics", image:"img/speaker.jpeg"},
-{name:"Smartwatch", price:3500, category:"Electronics", image:"img/smartwatch.jpeg"},
-{name:"Power Bank 10000mAh", price:1500, category:"Electronics", image:"img/power-bank.jpeg"},
-{name:"USB Flash Drive 32GB", price:500, category:"Electronics", image:"img/usb-drive.jpeg"},
-{name:"Wireless Mouse", price:800, category:"Electronics", image:"img/mouse.jpeg"},
-{name:"Keyboard", price:1200, category:"Electronics", image:"img/keyboard.jpeg"},
-{name:"Phone Charger", price:350, category:"Electronics", image:"img/charger.jpg"},
-{name:"Extension Cord", price:400, category:"Electronics", image:"img/extension-cord.jpeg"},
-{name:"Printer", price:8500, category:"Electronics", image:"img/printer.jpeg"},
-{name:"Digital Camera", price:32000, category:"Electronics", image:"img/camera.jpeg"},
-{name:"Wi-Fi Router", price:2200, category:"Electronics", image:"img/router.jpeg"},
-{name:"Microphone", price:3000, category:"Electronics", image:"img/microphone.jpeg"},
-{name:"Gaming Console", price:35000, category:"Electronics", image:"img/console.jpeg"},
-{name:"Electric Kettle", price:900, category:"Electronics", image:"img/kettle.jpeg"},
-{name:"Blender", price:3500, category:"Electronics", image:"img/blender.jpeg"},
-{name:"Electric Iron", price:1200, category:"Electronics", image:"img/iron.jpeg"},
-{name:"Microwave Oven", price:8000, category:"Electronics", image:"img/microwave.jpeg"},
-{name:"Electric Fan", price:2200, category:"Electronics", image:"img/fan.jpeg"},
-{name:"AA Batteries Pack", price:120, category:"Electronics", image:"img/batteries.jpeg"},
-{name:"HDMI Cable", price:300, category:"Electronics", image:"img/hdmi.jpeg"},
-{name:"Webcam", price:1800, category:"Electronics", image:"img/webcam.jpeg"},
-{name:"Monitor", price:12000, category:"Electronics", image:"img/monitor.jpeg"},
-{name:"External Hard Drive", price:6500, category:"Electronics", image:"img/hard-drive.jpeg"},
-{name:"Surge Protector", price:600, category:"Electronics", image:"img/surge-protector.jpeg"},
-{name:"Air Conditioner", price:35000, category:"Electronics", image:"img/air-conditioner.jpeg"},
-{name:"Rice Cooker", price:2500, category:"Electronics", image:"img/rice-cooker.jpeg"}, 
+    {name:"Smartphone", price:15000, category:"Electronics", image:"img/smartphone.jpeg"},
+    {name:"Laptop", price:45000, category:"Electronics", image:"img/laptop.jpeg"},
+    {name:"Tablet", price:12000, category:"Electronics", image:"img/tablet.jpeg"},
+    {name:"Smart TV 32\"", price:25000, category:"Electronics", image:"img/smart-tv.jpeg"},
+    {name:"Headphones", price:1800, category:"Electronics", image:"img/headphones.jpeg"},
+    {name:"Earphones", price:450, category:"Electronics", image:"img/earphones.jpeg"},
+    {name:"Bluetooth Speaker", price:2500, category:"Electronics", image:"img/speaker.jpeg"},
+    {name:"Smartwatch", price:3500, category:"Electronics", image:"img/smartwatch.jpeg"},
+    {name:"Power Bank 10000mAh", price:1500, category:"Electronics", image:"img/power-bank.jpeg"},
+    {name:"USB Flash Drive 32GB", price:500, category:"Electronics", image:"img/usb-drive.jpeg"},
+    {name:"Wireless Mouse", price:800, category:"Electronics", image:"img/mouse.jpeg"},
+    {name:"Keyboard", price:1200, category:"Electronics", image:"img/keyboard.jpeg"},
+    {name:"Phone Charger", price:350, category:"Electronics", image:"img/charger.jpg"},
+    {name:"Extension Cord", price:400, category:"Electronics", image:"img/extension-cord.jpeg"},
+    {name:"Printer", price:8500, category:"Electronics", image:"img/printer.jpeg"},
+    {name:"Digital Camera", price:32000, category:"Electronics", image:"img/camera.jpeg"},
+    {name:"Wi-Fi Router", price:2200, category:"Electronics", image:"img/router.jpeg"},
+    {name:"Microphone", price:3000, category:"Electronics", image:"img/microphone.jpeg"},
+    {name:"Gaming Console", price:35000, category:"Electronics", image:"img/console.jpeg"},
+    {name:"Electric Kettle", price:900, category:"Electronics", image:"img/kettle.jpeg"},
+    {name:"Blender", price:3500, category:"Electronics", image:"img/blender.jpeg"},
+    {name:"Electric Iron", price:1200, category:"Electronics", image:"img/iron.jpeg"},
+    {name:"Microwave Oven", price:8000, category:"Electronics", image:"img/microwave.jpeg"},
+    {name:"Electric Fan", price:2200, category:"Electronics", image:"img/fan.jpeg"},
+    {name:"AA Batteries Pack", price:120, category:"Electronics", image:"img/batteries.jpeg"},
+    {name:"HDMI Cable", price:300, category:"Electronics", image:"img/hdmi.jpeg"},
+    {name:"Webcam", price:1800, category:"Electronics", image:"img/webcam.jpeg"},
+    {name:"Monitor", price:12000, category:"Electronics", image:"img/monitor.jpeg"},
+    {name:"External Hard Drive", price:6500, category:"Electronics", image:"img/hard-drive.jpeg"},
+    {name:"Surge Protector", price:600, category:"Electronics", image:"img/surge-protector.jpeg"},
+    {name:"Air Conditioner", price:35000, category:"Electronics", image:"img/air-conditioner.jpeg"},
+    {name:"Rice Cooker", price:2500, category:"Electronics", image:"img/rice-cooker.jpeg"},
 
     {name:"Fresh Milk", price:100, category:"Dairy", image:"img/milk.jpeg"},
     {name:"Yogurt", price:90, category:"Dairy", image:"img/yogurt.jpeg"},
-    {name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
+{name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
     {name:"Butter", price:180, category:"Dairy", image:"img/butter.jpeg"},
     {name:"Cream", price:160, category:"Dairy", image:"img/cream.jpeg"},
     {name:"Strawberry Yogurt", price:110, category:"Dairy", image:"img/strawberry-yogurt.jpeg"},
@@ -101,9 +99,7 @@ const products = [
     {name:"coffee", price:180, category:"Drinks", image:"img/coffee.jpeg"},
     {name:"tea", price:100, category:"Drinks", image:"img/tea.jpeg"},
     {name:"chocolate drink", price:130, category:"Drinks", image:"img/chocolate drink.jpeg"},
-
-
-    {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
+ {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
     {name:"popcorn", price:60, category:"Snacks", image:"img/popcorn.jpeg"},
     {name:"chocolate Bar", price:90, category:"Snacks", image:"img/chocolate bar.jpeg"},
     {name:"biscuits", price:70, category:"Snacks", image:"img/biscuits.jpeg"},
@@ -143,78 +139,89 @@ const products = [
     {name:"Garbage Bags", price:70, category:"Household", image:"img/garbage-bags.jpeg"},
     {name:"Air Freshener", price:160, category:"Household", image:"img/air-freshener.jpeg"},
 
-   
-{ name: "Cozy Sweater", price: 850, category: "Holiday", image: "img/cozy-sweater.svg" },
-{ name: "Winter Scarf", price: 450, category: "Holiday", image: "img/holiday-scarf.svg" },
-{ name: "Gift Box", price: 600, category: "Holiday", image: "img/gift-box.svg" },
-{ name: "Holiday Pajamas", price: 750, category: "Holiday", image: "img/holiday-pajamas.svg" },
-{ name: "Christmas Hat", price: 300, category: "Holiday", image: "img/christmas-hat.svg" },
-{ name: "Holiday Slippers", price: 550, category: "Holiday", image: "img/holiday-slippers.svg" }
-    ];
+    {name:"Cozy Sweater", price:850, category:"Holiday", image:"img/cozy-sweater.svg"},
+    {name:"Winter Scarf", price:450, category:"Holiday", image:"img/holiday-scarf.svg"},
+    {name:"Gift Box", price:600, category:"Holiday", image:"img/gift-box.svg"},
+    {name:"Holiday Pajamas", price:750, category:"Holiday", image:"img/holiday-pajamas.svg"},
+    {name:"Christmas Hat", price:300, category:"Holiday", image:"img/christmas-hat.svg"},
+    {name:"Holiday Slippers", price:550, category:"Holiday", image:"img/holiday-slippers.svg"}
+];
 
-    
-const productList = document.getElementById("product-list");
-const categoryButtons = document.querySelectorAll(".category-btn");
-const searchInput = document.getElementById("search-input");
-const searchButton = document.getElementById("search-btn");
-const categoryTitle = document.getElementById("category-title");
-const productCount = document.getElementById("product-count");
-const noProducts = document.getElementById("no-products");
+var productList = document.getElementById("product-list");
+var categoryButtons = document.querySelectorAll(".category-btn");
+[12/19/2026 3:41 PM] Elbethel: var searchInput = document.getElementById("search-input");
+var searchButton = document.getElementById("search-btn");
+var categoryTitle = document.getElementById("category-title");
+var productCount = document.getElementById("product-count");
+var noProducts = document.getElementById("no-products");
 
-let cartItems = [];
+var cartItems = [];
 try {
-    cartItems = JSON.parse(localStorage.getItem("freshCart")) || [];
+    var parsedCart = JSON.parse(localStorage.getItem("freshCart"));
+    if (Array.isArray(parsedCart)) cartItems = parsedCart;
 } catch (e) {
     cartItems = [];
 }
 
 function updateCartCount() {
-    const total = cartItems.reduce(function(sum, item) {
-        return sum + (Number(item.quantity) || 1);
-    }, 0);
+    var total = 0;
+    cartItems.forEach(function(item) {
+        var q = Number(item.quantity);
+        if (!q) q = 1;
+        total = total + q;
+    });
 
-    const countEl = document.getElementById("cart-count");
+    var countEl = document.getElementById("cart-count");
     if (countEl) countEl.textContent = total;
 }
 
 function displayProducts(productArray) {
-    if(!productList) return;
+    if (!productList) return;
     productList.innerHTML = "";
 
-    if (productCount) productCount.textContent = productArray.length + " products found";
+    if (productCount) {
+        productCount.textContent = productArray.length + " products found";
+    }
+
     if (noProducts) {
-        noProducts.hidden = productArray.length !== 0;
-        if (productArray.length != 0{
-            noProducts.textContent = "No products found. Try another category or search.";
+        if (productArray.length === 0) {
+            noProducts.hidden = false;
+        } else {
+            noProducts.hidden = true;
+            noProducts.textContent = "😔 No products found. Try another search.";
         }
     }
 
     productArray.forEach(function(product) {
-        const card = document.createElement("div");
+        var card = document.createElement("div");
         card.className = "product-card";
 
-        card.innerHTML = '
-            <div class="product-image">
-                <img src="${product.image}" 
-            alt="${product.name}" loading="lazy">
-            </div>
-            <h3>${product.name}</h3>
-            <p class="product-category">${product.category}</p>
-            <p class="product-price">${product.price} ETB</p>
-            <button class="add-button">🛒 Add to Cart</button>
-        ';
+        var html = "";
+        html = html + '<div class="product-image">';
+        html = html + '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy">';
+        html = html + '</div>';
+        html = html + '<h3>' + product.name + '</h3>';
+        html = html + '<p class="product-category">' + product.category + '</p>';
+        html = html + '<p class="product-price">' + product.price + ' ETB</p>';
+        html = html + '<button type="button" class="add-button">🛒 Add to Cart</button>';
 
-        const image = card.querySelector("img");
-        image.addEventListener("error", function() {
-            this.alt = "Image not available";
-            this.style.display = "none";
-            this.parentElement.textContent = "Image not available";
-        });
+        card.innerHTML = html;
 
-        const addButton = card.querySelector(".add-button");
-        addButton.addEventListener("click", function() {
-            addToCart(product, this);
-        });
+        var image = card.querySelector("img");
+        if (image) {
+            image.addEventListener("error", function() {
+                this.alt = "Image not available";
+                this.style.display = "none";
+                this.parentElement.textContent = "Image not available";
+            });
+        }
+
+        var addButton = card.querySelector(".add-button");
+        if (addButton) {
+            addButton.addEventListener("click", function() {
+                addToCart(product, this);
+            });
+        }
 
         productList.appendChild(card);
     });
@@ -223,8 +230,7 @@ function displayProducts(productArray) {
 function filterCategory(category) {
     if (searchInput) searchInput.value = "";
 
-    let filteredProducts;
-
+    var filteredProducts = [];
     if (category === "All") {
         filteredProducts = products;
         if (categoryTitle) categoryTitle.textContent = "🎄 All Products";
@@ -238,7 +244,11 @@ function filterCategory(category) {
     displayProducts(filteredProducts);
 
     categoryButtons.forEach(function(button) {
-        button.classList.toggle("active", button.dataset.category === category);
+        if (button.dataset.category === category) {
+            button.classList.add("active");
+        } else {
+            button.classList.remove("active");
+        }
     });
 }
 
@@ -251,51 +261,55 @@ categoryButtons.forEach(function(button) {
 function searchProducts() {
     if (!searchInput) return;
 
-    const rawValue = searchInput.value.trim();
-    const searchValue = rawValue.toLowerCase();
+    var rawValue = searchInput.value.trim();
+    var searchValue = rawValue.toLowerCase();
 
     if (searchValue === "") {
         filterCategory("All");
         return;
     }
 
-    const results = products.filter(function(product) {
-        return (
-            product.name.toLowerCase().includes(searchValue) ||
-            product.category.toLowerCase().includes(searchValue)
-        );
+    var results = products.filter(function(product) {
+        var nameMatch = product.name.toLowerCase().indexOf(searchValue) !== -1;
+        var catMatch = product.category.toLowerCase().indexOf(searchValue) !== -1;
+        if (nameMatch) return true;
+        if (catMatch) return true;
+        return false;
     });
 
     if (categoryTitle) categoryTitle.textContent = "🔍 Search Results";
-    categoryButtons.forEach(function(button) {
+categoryButtons.forEach(function(button) {
         button.classList.remove("active");
     });
 
     displayProducts(results);
 
     if (results.length === 0 && noProducts) {
-        noProducts.textContent = '❌ There is no product named "${rawValue}".`;
+        noProducts.textContent = '❌ There is no product named "' + rawValue + '".';
         noProducts.hidden = false;
     }
-}    
+}
 
 if (searchButton) searchButton.addEventListener("click", searchProducts);
 if (searchInput) {
     searchInput.addEventListener("keypress", function(event) {
-        if (event.key === "Enter") 
+        if (event.key === "Enter") {
             event.preventDefault();
             searchProducts();
-    }
+        }
     });
 }
 
 function addToCart(product, button) {
-    const existingProduct = cartItems.find(function(item) {
-        return item.name === product.name;
+    var existingProduct = null;
+    cartItems.forEach(function(item) {
+        if (item.name === product.name) existingProduct = item;
     });
 
     if (existingProduct) {
-        existingProduct.quantity = (Number(existingProduct.quantity) || 1) + 1;
+        var q = Number(existingProduct.quantity);
+        if (!q) q = 1;
+        existingProduct.quantity = q + 1;
     } else {
         cartItems.push({
             name: product.name,
@@ -306,9 +320,10 @@ function addToCart(product, button) {
         });
     }
 
-    try{localStorage.setItem("freshCart", JSON.stringify(cartItems));} catch (e) {}
+    try { localStorage.setItem("freshCart", JSON.stringify(cartItems)); } catch (e) {}
     updateCartCount();
- if (button) {
+
+    if (button) {
         button.textContent = "✓ Added!";
         button.style.background = "#b51f32";
         setTimeout(function() {
@@ -320,28 +335,24 @@ function addToCart(product, button) {
 
 updateCartCount();
 
-const urlParams = new URLSearchParams(window.location.search);
-const urlSearch = urlParams.get("search");
+var urlParams = new URLSearchParams(window.location.search);
+var urlSearch = urlParams.get("search");
 
-let savedsearch = urlSearch;
+var savedSearch = urlSearch;
 if (!savedSearch) {
     try { savedSearch = localStorage.getItem("searchProduct"); } catch (e) {}
 }
 
-let savedCategory = null;
-try { savedSearch = localStorage.getItem("selectedProduct"); } catch (e) {}
+var savedCategory = null;
+try { savedCategory = localStorage.getItem("selectedCategory"); } catch (e) {}
 
-
-if(savedSearch) {
+if (savedSearch) {
     if (searchInput) searchInput.value = savedSearch;
     try { localStorage.removeItem("searchProduct"); } catch (e) {}
     searchProducts();
 } else if (savedCategory) {
     try { localStorage.removeItem("selectedCategory"); } catch (e) {}
     filterCategory(savedCategory);
-}else{
+} else {
     filterCategory("All");
 }
-
-
-
