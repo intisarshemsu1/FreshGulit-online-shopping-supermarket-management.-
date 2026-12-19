@@ -178,24 +178,31 @@ function updateCartCount() {
 }
 
 function displayProducts(productArray) {
+    if(!productList) return;
     productList.innerHTML = "";
 
     if (productCount) productCount.textContent = productArray.length + " products found";
-    if (noProducts) noProducts.hidden = productArray.length !== 0;
+    if (noProducts) {
+        noProducts.hidden = productArray.length !== 0;
+        if (productArray.length != 0{
+            noProducts.textContent = "No products found. Try another category or search.";
+        }
+    }
 
     productArray.forEach(function(product) {
         const card = document.createElement("div");
         card.className = "product-card";
 
-        card.innerHTML = 
+        card.innerHTML = '
             <div class="product-image">
-                <img src="${product.image}" alt="${product.name}" loading="lazy">
+                <img src="${product.image}" 
+            alt="${product.name}" loading="lazy">
             </div>
             <h3>${product.name}</h3>
             <p class="product-category">${product.category}</p>
             <p class="product-price">${product.price} ETB</p>
             <button class="add-button">🛒 Add to Cart</button>
-        ;
+        ';
 
         const image = card.querySelector("img");
         image.addEventListener("error", function() {
@@ -242,7 +249,10 @@ categoryButtons.forEach(function(button) {
 });
 
 function searchProducts() {
-    const searchValue = searchInput.value.trim().toLowerCase();
+    if (!searchInput) return;
+
+    const rawValue = searchInput.value.trim();
+    const searchValue = rawValue.toLowerCase();
 
     if (searchValue === "") {
         filterCategory("All");
@@ -262,12 +272,20 @@ function searchProducts() {
     });
 
     displayProducts(results);
-}
+
+    if (results.length === 0 && noProducts) {
+        noProducts.textContent = '❌ There is no product named "${rawValue}".`;
+        noProducts.hidden = false;
+    }
+}    
 
 if (searchButton) searchButton.addEventListener("click", searchProducts);
 if (searchInput) {
     searchInput.addEventListener("keypress", function(event) {
-        if (event.key === "Enter") searchProducts();
+        if (event.key === "Enter") 
+            event.preventDefault();
+            searchProducts();
+    }
     });
 }
 
@@ -288,9 +306,9 @@ function addToCart(product, button) {
         });
     }
 
-    localStorage.setItem("freshCart", JSON.stringify(cartItems));
+    try{localStorage.setItem("freshCart", JSON.stringify(cartItems));} catch (e) {}
     updateCartCount();
-[12/19/2026 12:26 PM] Elbethel: if (button) {
+ if (button) {
         button.textContent = "✓ Added!";
         button.style.background = "#b51f32";
         setTimeout(function() {
@@ -305,27 +323,25 @@ updateCartCount();
 const urlParams = new URLSearchParams(window.location.search);
 const urlSearch = urlParams.get("search");
 
-if(urlSearch){
-    searchInput.value = urlSearch;
-    searchProducts();
-}
-
-let savedSearch = urlSearch;
+let savedsearch = urlSearch;
 if (!savedSearch) {
     try { savedSearch = localStorage.getItem("searchProduct"); } catch (e) {}
 }
 
 let savedCategory = null;
-try { savedCategory = localStorage.getItem("selectedCategory"); } catch (e) {}
+try { savedSearch = localStorage.getItem("selectedProduct"); } catch (e) {}
 
-if (savedSearch) {
+
+if(savedSearch) {
     if (searchInput) searchInput.value = savedSearch;
     try { localStorage.removeItem("searchProduct"); } catch (e) {}
     searchProducts();
 } else if (savedCategory) {
     try { localStorage.removeItem("selectedCategory"); } catch (e) {}
     filterCategory(savedCategory);
-} else {
+}else{
     filterCategory("All");
 }
+
+
 
