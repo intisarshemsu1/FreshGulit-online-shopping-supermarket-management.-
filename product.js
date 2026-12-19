@@ -305,6 +305,11 @@ updateCartCount();
 const urlParams = new URLSearchParams(window.location.search);
 const urlSearch = urlParams.get("search");
 
+if(urlSearch){
+    searchInput.value = urlSearch;
+    searchProducts();
+}
+
 let savedSearch = urlSearch;
 if (!savedSearch) {
     try { savedSearch = localStorage.getItem("searchProduct"); } catch (e) {}
