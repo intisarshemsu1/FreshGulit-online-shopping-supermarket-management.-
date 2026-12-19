@@ -1,6 +1,5 @@
 "use strict";
-
-const ALL_PRODUCTS = [
+var ALL_PRODUCTS = [
     {name:"Banana", price:80, category:"Produce", image:"img/banana..jpeg"},
     {name:"Avocado", price:60, category:"Produce", image:"img/Avocado.jpeg"},
     {name:"Orange", price:120, category:"Produce", image:"img/orange.jpeg"},
@@ -47,7 +46,7 @@ const ALL_PRODUCTS = [
 
     {name:"Fresh Milk", price:100, category:"Dairy", image:"img/milk.jpeg"},
     {name:"Yogurt", price:90, category:"Dairy", image:"img/yogurt.jpeg"},
- {name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
+{name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
     {name:"Butter", price:180, category:"Dairy", image:"img/butter.jpeg"},
     {name:"Cream", price:160, category:"Dairy", image:"img/cream.jpeg"},
     {name:"Strawberry Yogurt", price:110, category:"Dairy", image:"img/strawberry-yogurt.jpeg"},
@@ -147,15 +146,24 @@ const ALL_PRODUCTS = [
     {name:"Holiday Slippers", price:550, category:"Holiday", image:"img/holiday-slippers.svg"}
 ];
 
-function updateCartCount() {
-    const countEl = document.getElementById("count");
-    const countEl2 = document.getElementById("cart-count");
-    let cartItems = [];
-    try { cartItems = JSON.parse(localStorage.getItem("freshCart")) || []; } catch (e) {}
-[12/19/2026 2:29 PM] Elbethel: const total = cartItems.reduce(function(sum, item) {
-        return sum + (Number(item.quantity) || 1);
-    }, 0);
+function getCartArray() {
+    try {
+        var parsed = JSON.parse(localStorage.getItem("freshCart"));
+        if (Array.isArray(parsed)) return parsed;
+    } catch (e) {}
+    return [];
+}
+[12/19/2026 3:34 PM] Elbethel: function updateCartCount() {
+    var cartItems = getCartArray();
+    var total = 0;
+    cartItems.forEach(function(item) {
+        var q = Number(item.quantity);
+        if (!q) q = 1;
+        total = total + q;
+    });
 
+    var countEl = document.getElementById("count");
+    var countEl2 = document.getElementById("cart-count");
     if (countEl) countEl.textContent = total;
     if (countEl2) countEl2.textContent = total;
 }
@@ -163,7 +171,7 @@ updateCartCount();
 
 function copyPromo() {
     if (navigator.clipboard) navigator.clipboard.writeText("FRESH10");
-    const btn = document.getElementById("copyBtn");
+    var btn = document.getElementById("copyBtn");
     if (!btn) return;
     btn.innerText = "✓ Copied!";
     btn.style.background = "#176b45";
@@ -172,29 +180,35 @@ function copyPromo() {
         btn.style.background = "#b51f32";
     }, 2000);
 }
+window.copyPromo = copyPromo;
 
 function updateCountdown() {
-    const daysEl = document.getElementById("days");
+    var daysEl = document.getElementById("days");
+    var hoursEl = document.getElementById("hours");
+    var minutesEl = document.getElementById("minutes");
+    var secondsEl = document.getElementById("seconds");
     if (!daysEl) return;
 
-    const now = new Date();
-    let year = now.getFullYear();
-    let christmas = new Date(year, 11, 25, 0, 0, 0);
+    var now = new Date();
+    var year = now.getFullYear();
+    var christmas = new Date(year, 11, 25, 0, 0, 0);
     if (now > christmas) christmas = new Date(year + 1, 11, 25, 0, 0, 0);
 
-    const diff = christmas - now;
+    var diff = christmas - now;
+    if (diff < 0) diff = 0;
+
     daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-    document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-    document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-    document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    if (hoursEl) hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+    if (minutesEl) minutesEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+    if (secondsEl) secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
 function renderHomeProducts(list, titleText, emptyText) {
-    const productList = document.getElementById("product-list");
-    const noProducts = document.getElementById("no-products");
-    const sectionTitle = document.querySelector("#products .section-title");
+    var productList = document.getElementById("product-list");
+    var noProducts = document.getElementById("no-products");
+    var sectionTitle = document.querySelector("#products .section-title");
 
     if (!productList) return;
 
@@ -203,7 +217,8 @@ function renderHomeProducts(list, titleText, emptyText) {
 
     if (list.length === 0) {
         if (noProducts) {
-            noProducts.textContent = emptyText || "No products found.";
+            if (emptyText) noProducts.textContent = emptyText;
+            else noProducts.textContent = "No products found.";
             noProducts.hidden = false;
         }
         return;
@@ -212,91 +227,98 @@ function renderHomeProducts(list, titleText, emptyText) {
     if (noProducts) noProducts.hidden = true;
 
     list.forEach(function(product) {
-        const card = document.createElement("div");
+        var card = document.createElement("div");
         card.className = "product-card";
 
-        card.innerHTML = 
-            <div class="product-image">
-                <img src="${product.image}" alt="${product.name}" loading="lazy">
-            </div>
-            <h3>${product.name}</h3>
-            <p class="product-category">${product.category}</p>
-            <p class="product-price">${product.price} ETB</p>
-            <button type="button" class="add-button">🛒 Add to Cart</button>
-        ;
+        var html = "";
+        html = html + '<div class="product-image">';
+        html = html + '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy">';
+        html = html + '</div>';
+        html = html + '<h3>' + product.name + '</h3>';
+        html = html + '<p class="product-category">' + product.category + '</p>';
+        html = html + '<p class="product-price">' + product.price + ' ETB</p>';
+        html = html + '<button type="button" class="add-button">🛒 Add to Cart</button>';
 
-        const img = card.querySelector("img");
-        img.addEventListener("error", function() {
-            this.style.display = "none";
-            this.parentElement.textContent = "Image not available";
-        });
+        card.innerHTML = html;
 
-        const btn = card.querySelector(".add-button");
-        btn.addEventListener("click", function() {
-            let cartItems = [];
-            try { cartItems = JSON.parse(localStorage.getItem("freshCart")) || []; } catch (e) {}
-
-            const existing = cartItems.find(function(item) {
-                return item.name === product.name;
+        var img = card.querySelector("img");
+        if (img) {
+            img.addEventListener("error", function() {
+                this.style.display = "none";
+                this.parentElement.textContent = "Image not available";
             });
-            if (existing) {
-                existing.quantity = (Number(existing.quantity) || 1) + 1;
-            } else {
-                cartItems.push({
-                    name: product.name,
-                    price: product.price,
-                    category: product.category,
-                    image: product.image,
-                    quantity: 1
-                });
-            }
-            try { localStorage.setItem("freshCart", JSON.stringify(cartItems)); } catch (e) {}
-            updateCartCount();
+        }
 
-            this.textContent = "✓ Added!";
-            this.style.background = "#b51f32";
-            setTimeout(() => {
-                this.textContent = "🛒 Add to Cart";
-                this.style.background = "";
-            }, 1200);
-        });
+        var btn = card.querySelector(".add-button");
+        if (btn) {
+            btn.addEventListener("click", function() {
+                var cartItems = getCartArray();
+                var existing = null;
+                cartItems.forEach(function(item) {
+                    if (item.name === product.name) existing = item;
+                });
+
+                if (existing) {
+[12/19/2026 3:34 PM] Elbethel: var q = Number(existing.quantity);
+                    if (!q) q = 1;
+                    existing.quantity = q + 1;
+                } else {
+                    cartItems.push({
+                        name: product.name,
+                        price: product.price,
+                        category: product.category,
+                        image: product.image,
+                        quantity: 1
+                    });
+                }
+
+                try { localStorage.setItem("freshCart", JSON.stringify(cartItems)); } catch (e) {}
+                updateCartCount();
+
+                btn.textContent = "✓ Added!";
+                btn.style.background = "#b51f32";
+                setTimeout(function() {
+                    btn.textContent = "🛒 Add to Cart";
+                    btn.style.background = "";
+                }, 1200);
+            });
+        }
 
         productList.appendChild(card);
     });
 }
-function runHomeSearch() {
-    const input = document.getElementById("search-input");
-    const raw = input ? input.value.trim() : "";
-    const q = raw.toLowerCase();
 
-    if (!q) {
-        renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products");
+function runHomeSearch() {
+    var input = document.getElementById("search-input");
+    var raw = "";
+    if (input) raw = input.value.trim();
+    var q = raw.toLowerCase();
+
+    if (q === "") {
+        renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products", "");
         return;
     }
 
-    const matches = ALL_PRODUCTS.filter(function(product) {
-        return (
-            product.name.toLowerCase().includes(q) ||
-            product.category.toLowerCase().includes(q)
-        );
+    var matches = ALL_PRODUCTS.filter(function(product) {
+        var nameMatch = product.name.toLowerCase().indexOf(q) !== -1;
+        var catMatch = product.category.toLowerCase().indexOf(q) !== -1;
+        if (nameMatch) return true;
+        if (catMatch) return true;
+        return false;
     });
 
     if (matches.length === 0) {
-        renderHomeProducts(
-            [],
-            Search Results for "${raw}",
-            ❌ There is no product named "${raw}".
-        );
+        renderHomeProducts([], 'Search Results for "' + raw + '"', '❌ There is no product named "' + raw + '".');
     } else {
-        renderHomeProducts(matches, Search Results for "${raw}");
+        renderHomeProducts(matches, 'Search Results for "' + raw + '"', "");
     }
 
-    const section = document.getElementById("products");
+    var section = document.getElementById("products");
     if (section) section.scrollIntoView({ behavior: "smooth" });
 }
 
-const homeSearchBtn = document.getElementById("search-btn");
-const homeSearchInput = document.getElementById("search-input");
+var homeSearchBtn = document.getElementById("search-btn");
+var homeSearchInput = document.getElementById("search-input");
 
 if (homeSearchBtn) {
     homeSearchBtn.addEventListener("click", function(e) {
@@ -314,15 +336,9 @@ if (homeSearchInput) {
     });
 }
 
-renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products");
-
+renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products", "");
 function getCart() {
-    try {
-        const cart = JSON.parse(localStorage.getItem("freshCart"));
-        return Array.isArray(cart) ? cart : [];
-    } catch (e) {
-        return [];
-    }
+    return getCartArray();
 }
 
 function saveCart(cart) {
@@ -331,7 +347,7 @@ function saveCart(cart) {
 }
 
 function showToast(message) {
-    const toast = document.getElementById("toast");
+    var toast = document.getElementById("toast");
     if (!toast) return;
     toast.textContent = message;
     toast.style.display = "block";
@@ -339,68 +355,82 @@ function showToast(message) {
 }
 
 function renderCart() {
-    const container = document.getElementById("cart-items");
+    var container = document.getElementById("cart-items");
     if (!container) return;
 
-    const cart = getCart();
+    var cart = getCart();
     container.innerHTML = "";
 
     if (cart.length === 0) {
         container.innerHTML = '<p style="padding:20px;text-align:center;color:#777;">Your cart is empty.</p>';
-        const total = document.getElementById("total");
-        if (total) total.textContent = "0";
+        var totalZero = document.getElementById("total");
+        if (totalZero) totalZero.textContent = "0";
         return;
     }
 
-    let grandTotal = 0;
+    var grandTotal = 0;
     cart.forEach(function(item, index) {
-        const quantity = Number(item.quantity) || 1;
-        const price = Number(item.price) || 0;
-        const subtotal = quantity * price;
-        grandTotal += subtotal;
+        var quantity = Number(item.quantity);
+        if (!quantity) quantity = 1;
+        var price = Number(item.price);
+        if (!price) price = 0;
+        var subtotal = quantity * price;
+        grandTotal = grandTotal + subtotal;
 
-        const row = document.createElement("div");
+        var row = document.createElement("div");
         row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #eee;";
-        row.innerHTML = 
-            <div><strong>${item.name}</strong><br><small>${price} ETB each</small></div>
-            <div style="display:flex;align-items:center;gap:8px">
-                <button type="button" data-action="decrease" data-index="${index}" style="width:32px;height:32px">−</button>
-                <strong>${quantity}</strong>
-                <button type="button" data-action="increase" data-index="${index}" style="width:32px;height:32px">+</button>
-                <strong style="min-width:90px;text-align:right">${subtotal} ETB</strong>
-                <button type="button" data-action="remove" data-index="${index}" style="border:none;background:#b51f32;color:white;padding:7px 9px;border-radius:5px">Remove</button>
-            </div>;
+ var html = "";
+        html = html + '<div><strong>' + item.name + '</strong><br><small>' + price + ' ETB each</small></div>';
+        html = html + '<div style="display:flex;align-items:center;gap:8px">';
+        html = html + '<button type="button" data-action="decrease" data-index="' + index + '" style="width:32px;height:32px">−</button>';
+        html = html + '<strong>' + quantity + '</strong>';
+        html = html + '<button type="button" data-action="increase" data-index="' + index + '" style="width:32px;height:32px">+</button>';
+        html = html + '<strong style="min-width:90px;text-align:right">' + subtotal + ' ETB</strong>';
+        html = html + '<button type="button" data-action="remove" data-index="' + index + '" style="border:none;background:#b51f32;color:white;padding:7px 9px;border-radius:5px">Remove</button>';
+        html = html + '</div>';
+
+        row.innerHTML = html;
         container.appendChild(row);
     });
 
-    const promoInput = document.getElementById("promo-input");
-    const discounted = promoInput && promoInput.value.trim().toUpperCase() === "FRESH10" ? grandTotal * 0.9 : grandTotal;
-    const totalEl = document.getElementById("total");
+    var promoInput = document.getElementById("promo-input");
+    var discounted = grandTotal;
+    if (promoInput && promoInput.value.trim().toUpperCase() === "FRESH10") {
+        discounted = grandTotal * 0.9;
+    }
+    var totalEl = document.getElementById("total");
     if (totalEl) totalEl.textContent = discounted.toFixed(2);
 }
+
 document.addEventListener("click", function(event) {
-    const button = event.target.closest("button[data-action]");
+    var button = event.target.closest("button[data-action]");
     if (!button) return;
 
-    const cart = getCart();
-    const index = Number(button.dataset.index);
+    var cart = getCart();
+    var index = Number(button.dataset.index);
     if (!cart[index]) return;
 
     if (button.dataset.action === "increase") {
-        cart[index].quantity = (Number(cart[index].quantity) || 1) + 1;
+        var q1 = Number(cart[index].quantity);
+        if (!q1) q1 = 1;
+        cart[index].quantity = q1 + 1;
     }
     if (button.dataset.action === "decrease") {
-        cart[index].quantity = (Number(cart[index].quantity) || 1) - 1;
+        var q2 = Number(cart[index].quantity);
+        if (!q2) q2 = 1;
+        cart[index].quantity = q2 - 1;
         if (cart[index].quantity <= 0) cart.splice(index, 1);
     }
-    if (button.dataset.action === "remove") cart.splice(index, 1);
+    if (button.dataset.action === "remove") {
+        cart.splice(index, 1);
+    }
 
     saveCart(cart);
     renderCart();
 });
 
 function applyPromo() {
-    const input = document.getElementById("promo-input");
+    var input = document.getElementById("promo-input");
     if (!input) return;
     if (input.value.trim().toUpperCase() === "FRESH10") {
         showToast("FRESH10 applied: 10% off!");
@@ -409,24 +439,29 @@ function applyPromo() {
     }
     renderCart();
 }
+window.applyPromo = applyPromo;
 
 renderCart();
 
 function renderCheckout() {
-    const container = document.getElementById("checkout-items");
-    const totalElement = document.getElementById("checkout-total");
-    if (!container || !totalElement) return;
+    var container = document.getElementById("checkout-items");
+    var totalElement = document.getElementById("checkout-total");
+    if (!container) return;
+    if (!totalElement) return;
 
-    const cart = getCart();
+    var cart = getCart();
     container.innerHTML = "";
-    let total = 0;
+    var total = 0;
 
     cart.forEach(function(item) {
-        const quantity = Number(item.quantity) || 1;
-        const price = Number(item.price) || 0;
-        total += quantity * price;
-        const row = document.createElement("p");
-        row.textContent = ${item.name} × ${quantity} — ${quantity * price} ETB;
+        var quantity = Number(item.quantity);
+        if (!quantity) quantity = 1;
+        var price = Number(item.price);
+        if (!price) price = 0;
+        total = total + (quantity * price);
+
+        var row = document.createElement("p");
+        row.textContent = item.name + " × " + quantity + " — " + (quantity * price) + " ETB";
         container.appendChild(row);
     });
 
@@ -435,29 +470,38 @@ function renderCheckout() {
 
 renderCheckout();
 
-const checkoutForm = document.getElementById("checkout-form");
+var checkoutForm = document.getElementById("checkout-form");
 if (checkoutForm) {
     checkoutForm.addEventListener("submit", function(event) {
         event.preventDefault();
-        const cart = getCart();
+        var cart = getCart();
         if (cart.length === 0) {
             alert("Your cart is empty.");
             return;
         }
 
-        const total = cart.reduce(function(sum, item) {
-            return sum + (Number(item.price)  0) * (Number(item.quantity)  1);
-        }, 0);
+        var total = 0;
+        cart.forEach(function(item) {
+            var p = Number(item.price);
+            if (!p) p = 0;
+            var q = Number(item.quantity);
+            if (!q) q = 1;
+            total = total + (p * q);
+        });
 
-        const customerName = document.getElementById("name").value.trim();
+        var nameInput = document.getElementById("name");
+        var phoneInput = document.getElementById("phone");
+        var addressInput = document.getElementById("address");
 
-        const order = {
+        var customerName = "";
+        if (nameInput) customerName = nameInput.value.trim();
+[12/19/2026 3:34 PM] Elbethel: var order = {
             id: Date.now(),
             customer: customerName,
             customerInfo: {
                 name: customerName,
-                phone: document.getElementById("phone").value.trim(),
-                address: document.getElementById("address").value.trim()
+                phone: phoneInput ? phoneInput.value.trim() : "",
+                address: addressInput ? addressInput.value.trim() : ""
             },
             items: cart,
             total: total,
@@ -465,9 +509,12 @@ if (checkoutForm) {
             date: new Date().toISOString().slice(0, 10)
         };
 
-        let orders = [];
-        try { orders = JSON.parse(localStorage.getItem("freshGulitOrders")) || []; } catch (e) {}
-        if (!Array.isArray(orders)) orders = [];
+        var orders = [];
+        try {
+            var parsedOrders = JSON.parse(localStorage.getItem("freshGulitOrders"));
+            if (Array.isArray(parsedOrders)) orders = parsedOrders;
+        } catch (e) {}
+
         orders.push(order);
         try { localStorage.setItem("freshGulitOrders", JSON.stringify(orders)); } catch (e) {}
         try { localStorage.removeItem("freshCart"); } catch (e) {}
@@ -475,41 +522,21 @@ if (checkoutForm) {
     });
 }
 
-const loginForm = document.getElementById("login-form");
+
+var loginForm = document.getElementById("login-form");
 if (loginForm) {
     loginForm.addEventListener("submit", function(event) {
         event.preventDefault();
+        var emailInput = document.getElementById("email");
+        var message = document.getElementById("login-msg");
+        var email = "";
+        if (emailInput) email = emailInput.value.trim();
 
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
-        const message = document.getElementById("login-msg");
+        try {
+            localStorage.setItem("freshGulitCustomer", JSON.stringify({ email: email, loggedIn: true }));
+        } catch (e) {}
 
-        const correctEmail = "abebe@example.com";
-        const correctPassword = "1234";
-
-        if (email === correctEmail && password === correctPassword) {
-            try {
-                localStorage.setItem("freshGulitCustomer", JSON.stringify({
-                    email: email,
-                    loggedIn: true
-                }));
-            } catch (e) {}
-
-            if (message) {
-                message.style.color = "#176b45";
-                message.textContent = "Logged in successfully! Redirecting...";
-                message.style.display = "block";
-            }
-
-            setTimeout(function() {
-                window.location.href = "../index.html";
-            }, 800);
-        } else {
-            if (message) {
-                message.style.color = "#b51f32";
-                message.textContent = "Incorrect email or password! (Try abebe@example.com / 1234)";
-                message.style.display = "block";
-            }
-        }
+        if (message) message.style.display = "block";
+        setTimeout(function() { window.location.href = "../index.html"; }, 800);
     });
 }
