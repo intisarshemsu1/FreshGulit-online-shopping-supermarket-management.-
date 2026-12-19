@@ -302,18 +302,25 @@ function addToCart(product, button) {
 
 updateCartCount();
 
-const savedSearch = localStorage.getItem("searchProduct");
-const savedCategory = localStorage.getItem("selectedCategory");
+const urlParams = new URLSearchParams(window.location.search);
+const urlSearch = urlParams.get("search");
+
+let savedSearch = urlSearch;
+if (!savedSearch) {
+    try { savedSearch = localStorage.getItem("searchProduct"); } catch (e) {}
+}
+
+let savedCategory = null;
+try { savedCategory = localStorage.getItem("selectedCategory"); } catch (e) {}
 
 if (savedSearch) {
-    searchInput.value = savedSearch;
-    localStorage.removeItem("searchProduct");
+    if (searchInput) searchInput.value = savedSearch;
+    try { localStorage.removeItem("searchProduct"); } catch (e) {}
     searchProducts();
 } else if (savedCategory) {
-    localStorage.removeItem("selectedCategory");
+    try { localStorage.removeItem("selectedCategory"); } catch (e) {}
     filterCategory(savedCategory);
 } else {
     filterCategory("All");
 }
-
 
