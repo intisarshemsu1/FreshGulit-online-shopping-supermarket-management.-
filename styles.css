@@ -816,4 +816,36 @@ footer {
         font-size: 20px;
     }
 }
+.countdown-message {
+    text-align: center;
+}
+
+.countdown-icon {
+    font-size: 35px;
+}
+
+.countdown-message h2 {
+    color: #ffd54f;
+    margin: 12px 0;
+    font-size: 28px;
+}
+
+.countdown-message p {
+    line-height: 1.6;
+}
+
+.countdown-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #ffd54f;
+    color: #176b45;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.countdown-btn:hover {
+    background: white;
+}
 
