@@ -44,6 +44,7 @@ function unlockDashboard() {
     if (event) event.preventDefault();
     const username = document.getElementById("driverUser").value.trim().toLowerCase();
     const password = document.getElementById("driverPass").value;
+    const account = deliveryAccounts[username];
     const loginError = document.getElementById("loginError");
     const account = deliveryAccounts[username];
 
