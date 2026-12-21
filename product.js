@@ -119,7 +119,7 @@ var defaultProducts = [
     {name:"Granola Bar",price:85,category:"Snacks",image:"img/granola bar.jpeg"},
 
     
-    {name:"Face Wash",price:250,category:"Skincare",image:"img/Face Wash.png"},
+    {name:"Face Wash",price:250,category:"Skincare",image:"img/Face Wash.jpeg"},
     {name:"Moisturizer",price:300,category:"Skincare",image:"img/Moisturizer.png"},
     {name:"Sunscreen",price:450,category:"Skincare",image:"img/Sunscreen.png"},
     {name:"Body Lotion",price:280,category:"Skincare",image:"img/Body Lotion.png"},
