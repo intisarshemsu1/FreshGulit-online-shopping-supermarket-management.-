@@ -74,7 +74,15 @@ function unlockDashboard() {
         orders.filter(order => order.status === "Delivered").length;
     const deliveryMessage = pendingCount === 0
         ? "You have no deliveries remaining today."
-        : `You have ${pendingCount} pending ${pendingCount === 1 ? "delivery" : "deliveries"} today.`;}
+        : `You have ${pendingCount} pending ${pendingCount === 1 ? "delivery" : "deliveries"} today.`;
+    document.getElementById("welcomeText").textContent =
+        `${currentAccount.message} ${deliveryMessage}`;
+    document.getElementById("profileName").textContent = currentAccount.name;
+    document.getElementById("profileAvatar").textContent = currentAccount.avatar;
+
+    renderOrders();
+    renderHistory();
+}}
 
     const statValues = document.querySelectorAll(".stat-card p");
     account.stats.forEach((value, index) => {
