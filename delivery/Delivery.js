@@ -28,6 +28,10 @@ function loadOrders() {
     const saved = localStorage.getItem("freshgulitDeliveryOrders");
     orders = saved ? JSON.parse(saved) : defaultOrders;
 }
+function saveOrders() {
+    localStorage.setItem("freshgulitDeliveryOrders", JSON.stringify(orders));
+}
+
 
 
 function unlockDashboard() {
