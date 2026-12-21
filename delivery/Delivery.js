@@ -24,6 +24,11 @@ const defaultOrders = [
 ];
 let currentAccount = null;
 let orders = [];
+function loadOrders() {
+    const saved = localStorage.getItem("freshgulitDeliveryOrders");
+    orders = saved ? JSON.parse(saved) : defaultOrders;
+}
+
 
 function unlockDashboard() {
     const username = document.getElementById("driverUser").value.trim().toLowerCase();
