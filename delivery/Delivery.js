@@ -22,6 +22,8 @@ const defaultOrders = [
         date: "Dec 20, 2026", products: ["Fresh milk × 2", "Bread × 1"]
     }
 ];
+let currentAccount = null;
+let orders = [];
 
 function unlockDashboard() {
     const username = document.getElementById("driverUser").value.trim().toLowerCase();
