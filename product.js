@@ -149,7 +149,7 @@ var defaultProducts = [
     {name:"Garbage Bags",price:70,category:"Household",image:"img/garbage-bags.jpeg"},
     {name:"Air Freshener",price:160,category:"Household",image:"img/air-freshener.jpeg"},
 
-    {name:"Cozy Sweater",price:850,category:"Holiday",image:"img/cozy-sweater.svg"},
+    {name:"Cozy Sweater",price:850,category:"Holiday",image:"img/cozy-sweater.jpeg"},
     {name:"Winter Scarf",price:450,category:"Holiday",image:"img/holiday-scarf.svg"},
     {name:"Gift Box",price:600,category:"Holiday",image:"img/gift-box.svg"},
     {name:"Holiday Pajamas",price:750,category:"Holiday",image:"img/holiday-pajamas.svg"},
