@@ -52,6 +52,9 @@ function unlockDashboard() {
         loginError.textContent = "Invalid delivery person or password.";
         return;
     }
+      
+    currentAccount = account;
+    sessionStorage.setItem("freshgulitDeliveryUser", username);
 
     document.getElementById("driver-login-gate").style.display = "none";
     document.getElementById("driverName").textContent = account.name;
