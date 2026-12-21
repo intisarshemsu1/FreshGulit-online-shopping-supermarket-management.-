@@ -82,7 +82,46 @@ function unlockDashboard() {
 
     renderOrders();
     renderHistory();
-}}
+}
+function renderOrders() {
+    const filter = document.getElementById("orderFilter")?.value || "all";
+    const activeOrders = orders.filter(order => order.status !== "Delivered");
+    const filtered = filter === "all"
+        ? activeOrders
+        : activeOrders.filter(order => order.status === filter);
+
+    document.getElementById("ordersList").innerHTML = filtered.length
+        ? filtered.map(order => `
+            <article class="order-card">
+                <div class="order-header">
+                    <h3>Order #${escapeHtml(order.id)}</h3>
+                    <span class="status ${order.status === "Assigned" ? "pending" : "delivering"}">
+                        ${escapeHtml(order.status)}
+                    </span>
+                </div>
+                <div class="order-info">
+                    <p><strong>Customer:</strong> ${escapeHtml(order.customer)}</p>
+                    <p><strong>Phone:</strong> <a href="tel:${escapeHtml(order.phone)}">${escapeHtml(order.phone)}</a></p>
+                    <p><strong>Address:</strong> ${escapeHtml(order.address)}</p>
+                    <p><strong>Total:</strong> ${escapeHtml(order.total)} ETB</p>
+                </div>
+                <div class="order-details">
+                    <div>
+                        <h4>Products</h4>
+                        ${order.products.map(product => `<p>${escapeHtml(product)}</p>`).join("")}
+                    </div>
+                    <div class="order-actions">
+                        <button type="button" class="details-btn" data-action="details" data-id="${escapeHtml(order.id)}">View Details</button>
+                        ${order.status === "Assigned"
+                            ? `<button type="button" class="details-btn start-btn" data-action="start" data-id="${escapeHtml(order.id)}">Start Delivery</button>`
+                            : `<button type="button" class="details-btn delivered-btn" data-action="delivered" data-id="${escapeHtml(order.id)}">Mark Delivered</button>`}
+                    </div>
+                </div>
+            </article>
+        `).join("")
+        : `<div class="empty-state">No deliveries match this filter.</div>`;
+}
+   
 
     const statValues = document.querySelectorAll(".stat-card p");
     account.stats.forEach((value, index) => {
