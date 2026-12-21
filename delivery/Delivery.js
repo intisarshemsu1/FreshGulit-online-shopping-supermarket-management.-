@@ -194,14 +194,14 @@ function openView(viewName) {
     window.history.replaceState(null, "", `#${viewName}`);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    loadOrders();
+const savedUsername = sessionStorage.getItem("freshgulitDeliveryUser");
+    if (savedUsername && deliveryAccounts[savedUsername]) {
+        currentAccount = deliveryAccounts[savedUsername];
+        document.getElementById("driver-login-gate").style.display = "none";
+        renderDashboard();
+    }
 
-    document.getElementById("driverLoginForm").addEventListener("submit", unlockDashboard);
-    document.getElementById("logoutBtn").addEventListener("click", event => {
-        event.preventDefault();
-        logout();
-    });
+    
    
 
     const statValues = document.querySelectorAll(".stat-card p");
