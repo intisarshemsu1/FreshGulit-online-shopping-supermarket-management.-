@@ -60,6 +60,18 @@ function unlockDashboard() {
     document.getElementById("driverPass").value = "";
     renderDashboard();
 }
+   function renderDashboard() {
+    if (!currentAccount) return;
+
+    document.getElementById("driverName").textContent = currentAccount.name;
+    document.getElementById("driverAvatar").textContent = currentAccount.avatar;
+    document.getElementById("welcomeName").textContent = `Welcome Back, ${currentAccount.name}!`;
+
+    const pendingCount = orders.filter(order => order.status !== "Delivered").length;
+    document.getElementById("assignedCount").textContent = orders.length;
+    document.getElementById("pendingCount").textContent = pendingCount;
+    document.getElementById("deliveredCount").textContent =
+        orders.filter(order => order.status === "Delivered").length;}
 
     const statValues = document.querySelectorAll(".stat-card p");
     account.stats.forEach((value, index) => {
