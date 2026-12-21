@@ -5,6 +5,23 @@ const deliveryAccounts = {
     samuel: { password: "Samuel@789", name: "Samuel", avatar: "S" }
 
 };
+const defaultOrders = [
+    {
+        id: "1001", customer: "Abebe Kebede", phone: "0912345678",
+        address: "Bole, Addis Ababa", total: 510, status: "Out for Delivery",
+        date: "Dec 21, 2026", products: ["Coca-Cola × 2", "Shampoo × 1", "Juice × 1"]
+    },
+    {
+        id: "1002", customer: "Hana Bekele", phone: "0923456789",
+        address: "Saris, Addis Ababa", total: 350, status: "Assigned",
+        date: "Dec 21, 2026", products: ["Shampoo × 1", "Body Lotion × 1"]
+    },
+    {
+        id: "0998", customer: "Meron Ali", phone: "0934567890",
+        address: "Piassa, Addis Ababa", total: 275, status: "Delivered",
+        date: "Dec 20, 2026", products: ["Fresh milk × 2", "Bread × 1"]
+    }
+];
 
 function unlockDashboard() {
     const username = document.getElementById("driverUser").value.trim().toLowerCase();
