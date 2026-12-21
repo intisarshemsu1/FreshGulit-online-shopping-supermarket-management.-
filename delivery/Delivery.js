@@ -31,6 +31,11 @@ function loadOrders() {
 function saveOrders() {
     localStorage.setItem("freshgulitDeliveryOrders", JSON.stringify(orders));
 }
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[character]));
+}
 
 
 
