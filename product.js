@@ -128,7 +128,7 @@ var defaultProducts = [
     {name:"Face Serum",price:500,category:"Skincare",image:"img/Face Serum.jpeg"},
     {name:"Toner",price:350,category:"Skincare",image:"img/Toner.jpeg"},
     {name:"Hand Cream",price:180,category:"Skincare",image:"img/Hand Cream.jpeg"},
-    {name:"Aloe Vera Gel",price:220,category:"Skincare",image:"img/Aloe Vera Gel.png"},
+    {name:"Aloe Vera Gel",price:220,category:"Skincare",image:"img/Aloe Vera Gel.jpeg"},
     {name:"Vitamin C Cream",price:380,category:"Skincare",image:"img/Vitamin C Cream.png"},
     {name:"Night Cream",price:420,category:"Skincare",image:"img/Night Cream.png"},
     {name:"Hand Sanitizer",price:150,category:"Skincare",image:"img/Hand Sanitizer.png"},
