@@ -154,7 +154,7 @@ var defaultProducts = [
     {name:"Gift Box",price:600,category:"Holiday",image:"img/gift-box.jpeg"},
     {name:"Holiday Pajamas",price:750,category:"Holiday",image:"img/holiday-pajamas.jpeg"},
     {name:"Christmas Hat",price:300,category:"Holiday",image:"img/christmas-hat.jpeg"},
-    {name:"Holiday Slippers",price:550,category:"Holiday",image:"img/holiday-slippers.svg"}
+    {name:"Holiday Slippers",price:550,category:"Holiday",image:"img/holiday-slippers.jpeg"}
 ];
 
 
