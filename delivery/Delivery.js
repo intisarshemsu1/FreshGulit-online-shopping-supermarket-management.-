@@ -71,7 +71,10 @@ function unlockDashboard() {
     document.getElementById("assignedCount").textContent = orders.length;
     document.getElementById("pendingCount").textContent = pendingCount;
     document.getElementById("deliveredCount").textContent =
-        orders.filter(order => order.status === "Delivered").length;}
+        orders.filter(order => order.status === "Delivered").length;
+    const deliveryMessage = pendingCount === 0
+        ? "You have no deliveries remaining today."
+        : `You have ${pendingCount} pending ${pendingCount === 1 ? "delivery" : "deliveries"} today.`;}
 
     const statValues = document.querySelectorAll(".stat-card p");
     account.stats.forEach((value, index) => {
