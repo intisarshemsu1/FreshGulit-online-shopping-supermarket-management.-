@@ -1,26 +1,9 @@
 
 const deliveryAccounts = {
-    david: {
-        password: "1234",
-        name: "David",
-        avatar: "D",
-        stats: ["08", "03", "05"],
-        message: "You have 3 pending deliveries today."
-    },
-    hana: {
-        password: "1234",
-        name: "Hana",
-        avatar: "H",
-        stats: ["06", "02", "04"],
-        message: "You have 2 deliveries remaining today."
-    },
-    samuel: {
-        password: "1234",
-        name: "Samuel",
-        avatar: "S",
-        stats: ["10", "04", "06"],
-        message: "You have 4 assigned orders to complete."
-    }
+   david: { password: "David@123", name: "David", avatar: "D" },
+    hana: { password: "Hana@456", name: "Hana", avatar: "H" },
+    samuel: { password: "Samuel@789", name: "Samuel", avatar: "S" }
+
 };
 
 function unlockDashboard() {
