@@ -56,11 +56,10 @@ function unlockDashboard() {
     currentAccount = account;
     sessionStorage.setItem("freshgulitDeliveryUser", username);
 
-    document.getElementById("driver-login-gate").style.display = "none";
-    document.getElementById("driverName").textContent = account.name;
-    document.getElementById("driverAvatar").textContent = account.avatar;
-    document.getElementById("welcomeName").textContent = `Welcome Back, ${account.name}!`;
-    document.getElementById("welcomeText").textContent = account.message;
+       document.getElementById("driver-login-gate").style.display = "none";
+    document.getElementById("driverPass").value = "";
+    renderDashboard();
+}
 
     const statValues = document.querySelectorAll(".stat-card p");
     account.stats.forEach((value, index) => {
