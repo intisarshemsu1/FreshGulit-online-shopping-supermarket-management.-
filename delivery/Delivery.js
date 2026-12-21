@@ -165,7 +165,12 @@ function renderHistory() {
     saveOrders();
     renderDashboard();
 }
-
+function logout() {
+    sessionStorage.removeItem("freshgulitDeliveryUser");
+    currentAccount = null;
+    document.getElementById("driver-login-gate").style.display = "flex";
+    document.getElementById("loginError").textContent = "";
+}
    
 
     const statValues = document.querySelectorAll(".stat-card p");
