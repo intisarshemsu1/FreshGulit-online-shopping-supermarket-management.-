@@ -131,7 +131,7 @@ var defaultProducts = [
     {name:"Aloe Vera Gel",price:220,category:"Skincare",image:"img/Aloe Vera Gel.jpeg"},
     {name:"Vitamin C Cream",price:380,category:"Skincare",image:"img/Vitamin C Cream.jpeg"},
     {name:"Night Cream",price:420,category:"Skincare",image:"img/Night Cream.jpeg"},
-    {name:"Hand Sanitizer",price:150,category:"Skincare",image:"img/Hand Sanitizer.png"},
+    {name:"Hand Sanitizer",price:150,category:"Skincare",image:"img/Hand Sanitizer.jpeg"},
     {name:"Makeup Remover",price:260,category:"Skincare",image:"img/Makeup Remover.png"},
     {name:"Baby Lotion",price:240,category:"Skincare",image:"img/Baby Lotion.png"},
     {name:"Foot Cream",price:200,category:"Skincare",image:"img/Foot Cream.png"},
