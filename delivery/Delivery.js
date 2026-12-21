@@ -138,6 +138,20 @@ function renderHistory() {
         </table>`
         : `<div class="empty-state">No completed deliveries yet.</div>`;
 }
+   function openOrderDetails(orderId) {
+    const order = orders.find(item => item.id === orderId);
+    if (!order) return;
+
+    document.getElementById("modalTitle").textContent = `Order #${order.id}`;
+    document.getElementById("modalContent").innerHTML = `
+        <p><strong>Customer:</strong> ${escapeHtml(order.customer)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(order.phone)}</p>
+        <p><strong>Address:</strong> ${escapeHtml(order.address)}</p>
+        <p><strong>Payment total:</strong> ${escapeHtml(order.total)} ETB</p>
+        <h3>Products</h3>
+        ${order.products.map(product => `<p>${escapeHtml(product)}</p>`).join("")}`;
+    document.getElementById("orderModal").hidden = false;
+}
    
 
     const statValues = document.querySelectorAll(".stat-card p");
