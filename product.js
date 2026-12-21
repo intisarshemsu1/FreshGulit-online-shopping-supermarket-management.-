@@ -151,7 +151,7 @@ var defaultProducts = [
 
     {name:"Cozy Sweater",price:850,category:"Holiday",image:"img/cozy-sweater.jpeg"},
     {name:"Winter Scarf",price:450,category:"Holiday",image:"img/holiday-scarf.jpeg"},
-    {name:"Gift Box",price:600,category:"Holiday",image:"img/gift-box.svg"},
+    {name:"Gift Box",price:600,category:"Holiday",image:"img/gift-box.jpeg"},
     {name:"Holiday Pajamas",price:750,category:"Holiday",image:"img/holiday-pajamas.svg"},
     {name:"Christmas Hat",price:300,category:"Holiday",image:"img/christmas-hat.svg"},
     {name:"Holiday Slippers",price:550,category:"Holiday",image:"img/holiday-slippers.svg"}
