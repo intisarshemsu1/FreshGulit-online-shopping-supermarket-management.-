@@ -49,7 +49,7 @@ function unlockDashboard() {
    
 
     if (!account || account.password !== password) {
-        loginError.textContent = "Invalid delivery person or password!";
+        loginError.textContent = "Invalid delivery person or password.";
         return;
     }
 
