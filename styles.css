@@ -747,3 +747,73 @@ footer {
 .cart table td {
     font-size: 14px;
 }
+
+.christmas-video {
+    position: relative;
+    width: 90%;
+    min-height: 450px;
+    margin: 35px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #075b39;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.christmas-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 35, 20, 0.88),
+        rgba(0, 35, 20, 0.45)
+    );
+}
+
+.video-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding: 55px;
+}
+
+.christmas-decorations {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    z-index: 3;
+    font-size: 30px;
+}
+
+.video-content h2 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 768px) {
+    .christmas-video {
+        min-height: 450px;
+    }
+
+    .video-content {
+        padding: 25px;
+    }
+
+    .video-content h2 {
+        font-size: 29px;
+    }
+
+    .christmas-decorations {
+        font-size: 20px;
+    }
+}
+
