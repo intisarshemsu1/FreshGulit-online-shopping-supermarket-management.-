@@ -122,7 +122,7 @@ var defaultProducts = [
     {name:"Face Wash",price:250,category:"Skincare",image:"img/Face Wash.jpeg"},
     {name:"Moisturizer",price:300,category:"Skincare",image:"img/Moisturizer.jpeg"},
     {name:"Sunscreen",price:450,category:"Skincare",image:"img/Sunscreen.jpeg"},
-    {name:"Body Lotion",price:280,category:"Skincare",image:"img/Body Lotion.png"},
+    {name:"Body Lotion",price:280,category:"Skincare",image:"img/Body Lotion.jpeg"},
     {name:"Facial Cleanser",price:320,category:"Skincare",image:"img/Facial Cleanser.png"},
     {name:"Lip Balm",price:120,category:"Skincare",image:"img/Lip Balm.png"},
     {name:"Face Serum",price:500,category:"Skincare",image:"img/Face Serum.png"},
