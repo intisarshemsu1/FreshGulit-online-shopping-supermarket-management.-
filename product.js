@@ -487,3 +487,18 @@ window.addEventListener("pageshow", function() {
 });
 
 console.log("FreshGulit Product Shop Loaded Successfully!");
+console.log("Checking FreshGulit images...");
+
+products.forEach(function(product) {
+    var testImage = new Image();
+
+    testImage.onload = function() {
+        console.log("SUCCESS:", product.name, product.image);
+    };
+
+    testImage.onerror = function() {
+        console.log("FAILED:", product.name, product.image);
+    };
+
+    testImage.src = product.image;
+});
