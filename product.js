@@ -26,7 +26,7 @@ var defaultProducts = [
     {name:"USB Flash Drive 32GB",price:500,category:"Electronics",image:"img/usb-drive.jpeg"},
     {name:"Wireless Mouse",price:800,category:"Electronics",image:"img/mouse.jpeg"},
     {name:"Keyboard",price:1200,category:"Electronics",image:"img/keyboard.jpeg"},
-    {name:"Phone Charger",price:350,category:"Electronics",image:"img/charger.jpg"},
+    {name:"Phone Charger",price:350,category:"Electronics",image:"img/charger.jpeg"},
     {name:"Extension Cord",price:400,category:"Electronics",image:"img/extension-cord.jpeg"},
     {name:"Printer",price:8500,category:"Electronics",image:"img/printer.jpeg"},
     {name:"Digital Camera",price:32000,category:"Electronics",image:"img/camera.jpeg"},
