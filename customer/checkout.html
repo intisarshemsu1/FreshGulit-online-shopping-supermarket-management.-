@@ -2,8 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - FreshGulit</title>
     <link rel="stylesheet" href="../styles.css">
+    <style>
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; }
+        .header-main {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 22px 0; border-bottom: 2px solid #e0ece4; margin-bottom: 10px;
+        }
+        .brand { font-size: 24px; font-weight: bold; color: #176b45; text-decoration: none; }
+        .cart-box {
+            background: white; border: 1px solid #dceade; border-radius: 12px;
+            padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        .cart-box h3 { color: #176b45; margin-bottom: 12px; }
+        .cart-box label {
+            display: block; margin: 12px 0 6px; font-weight: bold;
+            color: #176b45; font-size: 14px;
+        }
+        .cart-box input {
+            width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1;
+            border-radius: 6px; font-size: 15px; outline: none;
+        }
+        .confirm-btn {
+            width: 100%; background: #176b45; color: white; border: none;
+            padding: 13px; border-radius: 6px; font-size: 16px; font-weight: bold;
+            cursor: pointer; margin-top: 15px;
+        }
+        .confirm-btn:hover { background: #0f4f33; }
+        .error-msg { color: #b51f32; font-weight: bold; margin-top: 10px; }
+    </style>
 </head>
 <body>
     <header class="container">
@@ -16,30 +45,137 @@
     <main class="container">
         <h2 style="margin: 30px 0; color: #176b45;">Place Your Order</h2>
 
-        <div class="cart">
+        <div class="cart-box">
             <h3>Order Summary</h3>
-            <div id="checkout-items" style="margin: 15px 0; color: #555;"></div>
+            <div id="checkout-items" style="margin: 15px 0; color: #444; line-height: 1.8;"></div>
             <hr style="border: 1px solid #ddd; margin: 15px 0;">
             <h3>Total: <span id="checkout-total">0</span> ETB</h3>
         </div>
 
-        <div class="cart">
+        <div class="cart-box">
             <h3>Delivery Information</h3>
             <form id="checkout-form">
                 <label for="name">Full Name:</label>
-                <input type="text" id="name" required placeholder="Abebe Kebede">
-                
+                <input type="text" id="name" required placeholder="Hiwot Eshetu">
+
                 <label for="phone">Phone Number:</label>
                 <input type="tel" id="phone" required placeholder="0911223344">
-                
+
                 <label for="address">Address:</label>
                 <input type="text" id="address" required placeholder="Bole, Addis Ababa">
-                
-                <button type="submit" style="background-color: #176b45; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; border-radius: 5px; margin-top: 15px; cursor: pointer;">Confirm Order</button>
+
+                <p id="checkout-error" class="error-msg" style="display:none;"></p>
+
+                <button type="submit" class="confirm-btn">Confirm Order</button>
             </form>
         </div>
     </main>
 
-    <script src="../script.js"></script>
+    <script>
+    (function () {
+        function getCart() {
+            try {
+                var c = JSON.parse(localStorage.getItem("freshCart"));
+                if (Array.isArray(c)) return c;
+            } catch (e) {}
+            return [];
+        }
+
+        function renderCheckout() {
+            var container = document.getElementById("checkout-items");
+            var totalEl = document.getElementById("checkout-total");
+            if (!container || !totalEl) return;
+
+            var cart = getCart();
+            container.innerHTML = "";
+            var total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color:#b51f32;font-weight:bold;">Your cart is empty. Please add products from the Shop page first.</p>';
+                totalEl.textContent = "0";
+                return;
+            }
+
+cart.forEach(function (item) {
+                var quantity = Number(item.quantity) || 1;
+                var price = Number(item.price) || 0;
+                var sub = quantity * price;
+                total += sub;
+
+                var row = document.createElement("p");
+                row.textContent = item.name + " × " + quantity + " — " + sub + " ETB";
+                container.appendChild(row);
+            });
+
+            totalEl.textContent = total.toFixed(2);
+        }
+
+        renderCheckout();
+
+        var form = document.getElementById("checkout-form");
+        if (form) {
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                var errorEl = document.getElementById("checkout-error");
+                var cart = getCart();
+
+                if (cart.length === 0) {
+                    if (errorEl) {
+                        errorEl.style.display = "block";
+                        errorEl.textContent = "❌ Your cart is empty. Add products before confirming an order.";
+                    }
+                    alert("Your cart is empty. Please add products from Shop first.");
+                    return;
+                }
+
+                var nameVal = document.getElementById("name").value.trim();
+                var phoneVal = document.getElementById("phone").value.trim();
+                var addressVal = document.getElementById("address").value.trim();
+
+                if (!nameVal  !phoneVal  !addressVal) {
+                    if (errorEl) {
+                        errorEl.style.display = "block";
+                        errorEl.textContent = "Please fill in your name, phone, and address.";
+                    }
+                    return;
+                }
+
+                var total = 0;
+                cart.forEach(function (item) {
+                    var p = Number(item.price) || 0;
+                    var q = Number(item.quantity) || 1;
+                    total += p * q;
+                });
+
+                var order = {
+                    id: Date.now(),
+                    customer: nameVal,
+                    customerInfo: {
+                        name: nameVal,
+                        phone: phoneVal,
+                        address: addressVal
+                    },
+                    items: cart,
+                    total: total,
+                    status: "Pending",
+                    date: new Date().toISOString().slice(0, 10)
+                };
+
+                var orders = [];
+                try {
+                    var parsed = JSON.parse(localStorage.getItem("freshGulitOrders"));
+                    if (Array.isArray(parsed)) orders = parsed;
+                } catch (e) {}
+                orders.push(order);
+
+                try { localStorage.setItem("freshGulitOrders", JSON.stringify(orders)); } catch (e) {}
+                try { localStorage.removeItem("freshCart"); } catch (e) {}
+
+                window.location.href = "success.html";
+            });
+        }
+    })();
+    </script>
 </body>
 </html>
