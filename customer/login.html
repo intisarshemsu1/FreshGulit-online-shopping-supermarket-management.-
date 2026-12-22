@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,14 +21,14 @@
             Sign in to shop fresh groceries and holiday deals.
         </p>
 
-        <form id="login-form">
+        <form id="customer-login-form">
 
             <label for="email">Email Address</label>
             <input
                 type="email"
                 id="email"
-                placeholder="abebe@example.com"
-                value="abebe@example.com"
+                placeholder="hiwot.eshetu@gmail.com"
+                value="hiwot.eshetu@gmail.com"
                 required
             >
 
@@ -35,7 +36,7 @@
             <input
                 type="password"
                 id="password"
-                placeholder="1234"
+                placeholder="Enter password"
                 value="1234"
                 required
             >
@@ -44,7 +45,14 @@
                 Sign In
             </button>
 
-            <p id="login-msg" style="display:none; margin-top:15px; font-weight:bold; text-align:center;"></p>
+            <p id="login-message"></p>
+
+            <p style="font-size:12px; color:#777; margin-top:12px; line-height:1.6; text-align:center;">
+                <strong>Customer Accounts:</strong><br>
+                hiwot.eshetu@gmail.com — <strong>1234</strong><br>
+                rediet.meksud@gmail.com — <strong>5678</strong><br>
+                mekdelawit.feleke@gmail.com — <strong>4321</strong>
+            </p>
 
         </form>
 
@@ -56,59 +64,81 @@
 
     <script>
     (function () {
-        const form = document.getElementById("login-form");
-        const msg = document.getElementById("login-msg");
+        var customerAccounts = {
+            "hiwot.eshetu@gmail.com": {
+                password: "1234",
+                name: "Hiwot Eshetu",
+                email: "hiwot.eshetu@gmail.com",
+                phone: "0911223344",
+                address: "Bole, Addis Ababa"
+            },
+            "rediet.meksud@gmail.com": {
+                password: "5678",
+                name: "Rediet Meksud",
+                email: "rediet.meksud@gmail.com",
+                phone: "0922334455",
+                address: "Saris, Addis Ababa"
+            },
+            "mekdelawit.feleke@gmail.com": {
+                password: "4321",
+                name: "Mekdelawit Feleke",
+                email: "mekdelawit.feleke@gmail.com",
+                phone: "0933445566",
+                address: "Megenagna, Addis Ababa"
+            }
+        };
+
+        var form = document.getElementById("customer-login-form");
+        var message = document.getElementById("login-message");
+
+        if (window.location.search.indexOf("logout=1") !== -1) {
+            try {
+                localStorage.removeItem("freshGulitCustomer");
+                sessionStorage.removeItem("freshGulitCustomerLoggedIn");
+            } catch (e) {}
+        }
 
         if (!form) return;
 
         form.addEventListener("submit", function (event) {
             event.preventDefault();
 
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value.trim();
+            var email = document.getElementById("email").value.trim().toLowerCase();
+            var password = document.getElementById("password").value.trim();
+            var account = customerAccounts[email];
 
-            // Accept any email + password with 4+ characters
-            if (email && password.length >= 4) {
-                try {
-                    localStorage.setItem("freshGulitCustomer", JSON.stringify({
-                        name: "Abebe Kebede",
-                        email: email,
-                        phone: "0911223344",
-                        address: "Bole, Addis Ababa",
-                        loggedIn: true
-                    }));
-                } catch (e) {}
-
-                if (msg) {
-                    msg.style.display = "block";
-                    msg.style.color = "#176b45";
-                    msg.textContent = "Logged in successfully! Opening your account...";
+            if (!account || account.password !== password) {
+                if (message) {
+                    message.style.color = "#b51f32";
+                    message.textContent = "Incorrect email or password!";
                 }
-
-                setTimeout(function () {
-                    window.location.href = "profile.html";
-                }, 600);
-            } else {
-                if (msg) {
-                    msg.style.display = "block";
-                    msg.style.color = "#b51f32";
-                    msg.textContent = "Please enter a valid email and password (at least 4 characters).";
-                }
+                return;
             }
+
+            var customerData = {
+                name: account.name,
+                email: account.email,
+                phone: account.phone,
+                address: account.address,
+                loggedIn: true
+            };
+
+            try {
+                localStorage.setItem("freshGulitCustomer", JSON.stringify(customerData));
+                sessionStorage.setItem("freshGulitCustomerLoggedIn", "true");
+            } catch (e) {}
+
+if (message) {
+                message.style.color = "#176b45";
+                message.textContent = "Login successful! Welcome " + account.name + "...";
+            }
+
+            setTimeout(function () {
+                window.location.href = "profile.html";
+            }, 500);
         });
     })();
     </script>
 
 </body>
-    <script>
-if (window.location.search.indexOf("logout=1") !== -1) {
-    try {
-        localStorage.removeItem("freshGulitCustomer");
-        sessionStorage.clear();
-    } catch (e) {}
-    if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", "login.html");
-    }
-}
-</script>
 </html>
