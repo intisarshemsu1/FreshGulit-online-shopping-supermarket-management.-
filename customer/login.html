@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,8 +26,8 @@
             <input
                 type="email"
                 id="email"
-                placeholder="hiwot.eshetu@gmail.com"
-                value="hiwot.eshetu@gmail.com"
+                placeholder="Enter email address"
+                autocomplete="off"
                 required
             >
 
@@ -37,7 +36,7 @@
                 type="password"
                 id="password"
                 placeholder="Enter password"
-                value="1234"
+                autocomplete="new-password"
                 required
             >
 
@@ -46,13 +45,6 @@
             </button>
 
             <p id="login-message"></p>
-
-            <p style="font-size:12px; color:#777; margin-top:12px; line-height:1.6; text-align:center;">
-                <strong>Customer Accounts:</strong><br>
-                hiwot.eshetu@gmail.com — <strong>1234</strong><br>
-                rediet.meksud@gmail.com — <strong>5678</strong><br>
-                mekdelawit.feleke@gmail.com — <strong>4321</strong>
-            </p>
 
         </form>
 
@@ -64,25 +56,22 @@
 
     <script>
     (function () {
-        var customerAccounts = {
+        var knownAccounts = {
             "hiwot.eshetu@gmail.com": {
                 password: "1234",
                 name: "Hiwot Eshetu",
-                email: "hiwot.eshetu@gmail.com",
                 phone: "0911223344",
                 address: "Bole, Addis Ababa"
             },
             "rediet.meksud@gmail.com": {
                 password: "5678",
                 name: "Rediet Meksud",
-                email: "rediet.meksud@gmail.com",
                 phone: "0922334455",
                 address: "Saris, Addis Ababa"
             },
             "mekdelawit.feleke@gmail.com": {
                 password: "4321",
                 name: "Mekdelawit Feleke",
-                email: "mekdelawit.feleke@gmail.com",
                 phone: "0933445566",
                 address: "Megenagna, Addis Ababa"
             }
@@ -105,32 +94,68 @@
 
             var email = document.getElementById("email").value.trim().toLowerCase();
             var password = document.getElementById("password").value.trim();
-            var account = customerAccounts[email];
 
-            if (!account || account.password !== password) {
+            // Basic email check
+            if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
                 if (message) {
                     message.style.color = "#b51f32";
-                    message.textContent = "Incorrect email or password!";
+                    message.textContent = "Please enter a valid email address.";
                 }
                 return;
             }
 
-            var customerData = {
-                name: account.name,
-                email: account.email,
-                phone: account.phone,
-                address: account.address,
-                loggedIn: true
-            };
+            if (password.length < 4) {
+                if (message) {
+                    message.style.color = "#b51f32";
+                    message.textContent = "Password must be at least 4 characters.";
+                }
+                return;
+            }
+
+            var account = knownAccounts[email];
+            var customerData;
+
+            if (account) {
+              
+                if (account.password !== password) {
+                    if (message) {
+                        message.style.color = "#b51f32";
+                        message.textContent = "Incorrect password for this email!";
+                    }
+                    return;
+                }
+
+
+customerData = {
+                    name: account.name,
+                    email: email,
+                    phone: account.phone,
+                    address: account.address,
+                    loggedIn: true
+                };
+            } else {
+               
+                var nameFromEmail = email.split("@")[0]
+                    .replace(/[._-]+/g, " ")
+                    .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+
+                customerData = {
+                    name: nameFromEmail || "Customer",
+                    email: email,
+                    phone: "0911223344",
+                    address: "Addis Ababa",
+                    loggedIn: true
+                };
+            }
 
             try {
                 localStorage.setItem("freshGulitCustomer", JSON.stringify(customerData));
                 sessionStorage.setItem("freshGulitCustomerLoggedIn", "true");
             } catch (e) {}
 
-if (message) {
+            if (message) {
                 message.style.color = "#176b45";
-                message.textContent = "Login successful! Welcome " + account.name + "...";
+                message.textContent = "Login successful! Welcome " + customerData.name + "...";
             }
 
             setTimeout(function () {
