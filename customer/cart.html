@@ -2,20 +2,54 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Cart - FreshGulit</title>
     <link rel="stylesheet" href="../styles.css">
+    <style>
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; }
+        .header-main {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 22px 0; border-bottom: 2px solid #e0ece4; margin-bottom: 10px;
+        }
+        .brand { font-size: 24px; font-weight: bold; color: #176b45; text-decoration: none; }
+        .cart-box {
+            background: white; border: 1px solid #dceade; border-radius: 12px;
+            padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+        }
+        .cart-box h3 { color: #176b45; margin-bottom: 12px; }
+        .checkout-btn {
+            display: block; width: 100%; text-align: center; margin-top: 15px;
+            background-color: #176b45; color: white; padding: 13px 20px;
+            border: none; border-radius: 6px; font-size: 16px; font-weight: bold;
+            text-decoration: none; cursor: pointer;
+        }
+        .checkout-btn:hover { background-color: #0f4f33; }
+        .qty-btn {
+            width: 32px; height: 32px; border: 1px solid #ccc; background: #f8f8f8;
+            border-radius: 5px; cursor: pointer; font-weight: bold;
+        }
+        .remove-btn {
+            border: none; background: #b51f32; color: white;
+            padding: 7px 10px; border-radius: 5px; cursor: pointer;
+        }
+        #toast {
+            position: fixed; bottom: 20px; right: 20px; background: #176b45;
+            color: white; padding: 15px 25px; border-radius: 5px; display: none;
+            z-index: 9999; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
 </head>
 <body>
     <header class="container">
         <div class="header-main">
             <a class="brand" href="../index.html">🌿 FreshGulit</a>
-            <a href="../index.html" style="text-decoration: none; color: inherit; font-weight: bold;">← Back to Store</a>
+            <a href="../product.html" style="text-decoration: none; color: inherit; font-weight: bold;">← Continue Shopping</a>
         </div>
     </header>
 
     <main class="container">
         <h2 style="margin: 30px 0; color: #176b45;">Your Shopping Cart</h2>
-        <div class="cart">
+        <div class="cart-box">
             <div id="cart-items" style="margin-bottom: 20px;"></div>
             <hr style="border: 1px solid #ddd; margin: 15px 0;">
 
@@ -24,28 +58,132 @@
                        style="padding: 10px; flex: 1; border: 1px solid #ccc; border-radius: 5px;">
                 <button type="button" onclick="applyPromo()"
                         style="background: #333; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
-                   
+                    Apply
                 </button>
             </div>
 
             <h3>Total: <span id="total">0</span> ETB</h3>
 
-            <a href="checkout.html"
-               style="display: block; text-align: center; margin-top: 15px; background-color: #176b45;
-                      color: white; padding: 12px 20px; border-radius: 5px; font-size: 16px;
-                      text-decoration: none; font-weight: bold;">
-            
-            </a>
+            <a href="checkout.html" class="checkout-btn">Proceed to Checkout →</a>
         </div>
     </main>
 
-    <div id="toast" style="position: fixed; bottom: 20px; right: 20px; background: #176b45; color: white;
-         padding: 15px 25px; border-radius: 5px; display: none; z-index: 9999;
-         box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
-       
-    </div>
+    <div id="toast">Notification</div>
 
-    <script src="../script.js"></script>
+    <script>
+    (function () {
+        function getCart() {
+            try {
+                var c = JSON.parse(localStorage.getItem("freshCart"));
+                if (Array.isArray(c)) return c;
+            } catch (e) {}
+            return [];
+        }
+
+        function saveCart(cart) {
+            try { localStorage.setItem("freshCart", JSON.stringify(cart)); } catch (e) {}
+            var countEl = document.getElementById("count");
+            var totalCount = 0;
+            cart.forEach(function (item) {
+                var q = Number(item.quantity);
+                if (!q) q = 1;
+                totalCount += q;
+            });
+            if (countEl) countEl.textContent = totalCount;
+        }
+function showToast(msg) {
+            var t = document.getElementById("toast");
+            if (!t) return;
+            t.textContent = msg;
+            t.style.display = "block";
+            setTimeout(function () { t.style.display = "none"; }, 1800);
+        }
+
+        function renderCart() {
+            var container = document.getElementById("cart-items");
+            if (!container) return;
+
+            var cart = getCart();
+            container.innerHTML = "";
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="padding:20px;text-align:center;color:#777;">Your cart is empty. Go to Shop and click "Add to Cart".</p>';
+                document.getElementById("total").textContent = "0";
+                return;
+            }
+
+            var grandTotal = 0;
+            cart.forEach(function (item, index) {
+                var quantity = Number(item.quantity);
+                if (!quantity) quantity = 1;
+                var price = Number(item.price);
+                if (!price) price = 0;
+                var subtotal = quantity * price;
+                grandTotal += subtotal;
+
+                var row = document.createElement("div");
+                row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #eee;flex-wrap:wrap;";
+
+                var html = "";
+                html += '<div><strong>' + item.name + '</strong><br><small>' + price + ' ETB each</small></div>';
+                html += '<div style="display:flex;align-items:center;gap:8px">';
+                html += '<button type="button" class="qty-btn" data-action="decrease" data-index="' + index + '">−</button>';
+                html += '<strong>' + quantity + '</strong>';
+                html += '<button type="button" class="qty-btn" data-action="increase" data-index="' + index + '">+</button>';
+                html += '<strong style="min-width:85px;text-align:right">' + subtotal + ' ETB</strong>';
+                html += '<button type="button" class="remove-btn" data-action="remove" data-index="' + index + '">Remove</button>';
+                html += '</div>';
+
+                row.innerHTML = html;
+                container.appendChild(row);
+            });
+
+            var promoInput = document.getElementById("promo-input");
+            var finalTotal = grandTotal;
+            if (promoInput && promoInput.value.trim().toUpperCase() === "FRESH10") {
+                finalTotal = grandTotal * 0.9;
+            }
+            document.getElementById("total").textContent = finalTotal.toFixed(2);
+        }
+
+        document.addEventListener("click", function (event) {
+            var btn = event.target.closest("button[data-action]");
+            if (!btn) return;
+
+            var cart = getCart();
+            var index = Number(btn.dataset.index);
+            if (!cart[index]) return;
+
+            if (btn.dataset.action === "increase") {
+                var q = Number(cart[index].quantity) || 1;
+                cart[index].quantity = q + 1;
+            }
+            if (btn.dataset.action === "decrease") {
+                var q2 = Number(cart[index].quantity) || 1;
+                cart[index].quantity = q2 - 1;
+                if (cart[index].quantity <= 0) cart.splice(index, 1);
+            }
+            if (btn.dataset.action === "remove") {
+                cart.splice(index, 1);
+            }
+
+            saveCart(cart);
+            renderCart();
+        });
+
+        window.applyPromo = function () {
+            var input = document.getElementById("promo-input");
+            if (!input) return;
+            if (input.value.trim().toUpperCase() === "FRESH10") {
+                showToast("FRESH10 applied: 10% off!");
+            } else {
+                showToast("Invalid promo code. Try FRESH10");
+            }
+            renderCart();
+        };
+
+        renderCart();
+    })();
+    </script>
 </body>
 </html>
- 
