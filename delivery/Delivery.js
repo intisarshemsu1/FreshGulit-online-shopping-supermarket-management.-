@@ -1,9 +1,9 @@
 
 const deliveryAccounts = {
-   david: { password: "David@123", name: "David", avatar: "D" },
-    hana: { password: "Hana@456", name: "Hana", avatar: "H" },
-    samuel: { password: "Samuel@789", name: "Samuel", avatar: "S" }
- message: "Here is your delivery activity for today."
+   david: { password: "David@123", name: "David", avatar: "D", message: "Here is your delivery activity for today."},
+    hana: { password: "Hana@456", name: "Hana", avatar: "H", message: "Here is your delivery activity for today." },
+    samuel: { password: "Samuel@789", name: "Samuel", avatar: "S,",message: "Here is your delivery activity for today." }
+ 
 };
 const defaultOrders = [
     {
@@ -193,6 +193,35 @@ function openView(viewName) {
 
     window.history.replaceState(null, "", `#${viewName}`);
 }
+   
+document.addEventListener("DOMContentLoaded", () => {
+    loadOrders();
+
+    document.getElementById("driverLoginForm").addEventListener("submit", unlockDashboard);
+    document.getElementById("logoutBtn").addEventListener("click", event => {
+        event.preventDefault();
+        logout();
+    });
+    document.getElementById("orderFilter").addEventListener("change", renderOrders);
+    document.querySelectorAll(".sidebar [data-view]").forEach(link => {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+            openView(link.dataset.view);
+        });
+    });
+    document.getElementById("closeModal").addEventListener("click", () => {
+        document.getElementById("orderModal").hidden = true;
+    });
+    document.getElementById("orderModal").addEventListener("click", event => {
+        if (event.target.id === "orderModal") event.target.hidden = true;
+    });
+    document.getElementById("ordersList").addEventListener("click", event => {
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        if (button.dataset.action === "details") openOrderDetails(button.dataset.id);
+        if (button.dataset.action === "start") updateOrderStatus(button.dataset.id, "Out for Delivery");
+        if (button.dataset.action === "delivered") updateOrderStatus(button.dataset.id, "Delivered");
+    });
 
 const savedUsername = sessionStorage.getItem("freshgulitDeliveryUser");
     if (savedUsername && deliveryAccounts[savedUsername]) {
@@ -200,14 +229,13 @@ const savedUsername = sessionStorage.getItem("freshgulitDeliveryUser");
         document.getElementById("driver-login-gate").style.display = "none";
         renderDashboard();
     }
+      const initialView = window.location.hash.slice(1);
+    if (["dashboard", "orders", "history", "profile"].includes(initialView)) {
+        openView(initialView);
+    }
+});
 
     
    
-
-    const statValues = document.querySelectorAll(".stat-card p");
-    account.stats.forEach((value, index) => {
-        if (statValues[index]) statValues[index].textContent = value;
-    });
-}
 
 
