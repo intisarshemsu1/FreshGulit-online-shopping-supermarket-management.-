@@ -1,76 +1,355 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FreshGulit | Welcome</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <title>FreshGulit | Christmas Home</title>
+
+    <link rel="stylesheet" href="home.css">
+    <script src="home.js" defer></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <div class="holiday-top">
-        🎄 Welcome to FreshGulit! Your Everyday Supermarket 🎁
+
+    <div class="top-bar">
+        🎄 Merry Christmas! Enjoy the festive season with FreshGulit!
+        <span>Free Delivery on Orders Over 500 ETB 🎁</span>
     </div>
 
-    <header>
-        <div class="logo">Fresh<span>Gulit</span> 🎄</div>
+    <header class="navbar">
 
-        <nav class="nav-links">
-            <a href="home.html">Home</a>
-            <a href="index.html">Christmas</a>
-            <a href="product.html">Shop</a>
-            <a href="admin/admin-login.html">Admin</a>
-            <a href="delivery/delivery.html">Delivery</a>
-            <a href="customer/login.html">Sign in</a>
-            <a href="customer/cart.html">🛒 Cart</a>
+        <a href="home.html" class="logo">
+            Fresh<span>Gulit</span> 🛒
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="home.html" class="active">Home</a>
+            <a href="product.html">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
         </nav>
+
+        <div class="nav-actions">
+            <a href="product.html" class="cart-link">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </a>
+
+            <a href="admin-login.html" class="admin-link">Admin</a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+
     </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Welcome to FreshGulit!</h1>
-            <p>
-                Your trusted online supermarket.
-                Shop fresh groceries, food, drinks and
-                everyday essentials from the comfort of your home.
+
+    
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="small-label">✨ THE CHRISTMAS COLLECTION ✨</span>
+
+                <h1>
+                    Warm Up Your
+                    <span>Winter!</span>
+                </h1>
+
+                <p>
+                    Make your Christmas extra special with fresh groceries,
+                    delicious treats, and everything your family needs.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="product.html" class="shop-btn">
+                        Shop Now →
+                    </a>
+
+                    <a href="#categories" class="explore-btn">
+                        Explore Categories
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    🎁 Fresh Products | ❤️ Happy Family | 🎄 Christmas Magic
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="winter-family.png"
+                     alt="Family celebrating Christmas in matching pajamas">
+            </div>
+
+        </section>
+
+
+        
+        <section class="benefits">
+
+            <div class="benefit-card">
+                <span>🚚</span>
+                <div>
+                    <h3>Free Delivery</h3>
+                    <p>On orders over 500 ETB</p>
+                </div>
+            </div>
+
+            <div class="benefit-card">
+                <span>🥬</span>
+                <div>
+                    <h3>Fresh Products</h3>
+                    <p>Freshness you can trust</p>
+                </div>
+            </div>
+
+            <div class="benefit-card">
+                <span>💳</span>
+                <div>
+                    <h3>Easy Shopping</h3>
+                    <p>Simple and convenient</p>
+                </div>
+            </div>
+
+            <div class="benefit-card">
+                <span>🎄</span>
+                <div>
+                    <h3>Holiday Offers</h3>
+                    <p>Special Christmas deals</p>
+                </div>
+            </div>
+
+        </section>
+
+
+    
+        <section class="categories section" id="categories">
+
+            <div class="section-heading">
+                <span>WHAT ARE YOU LOOKING FOR?</span>
+                <h2>Shop by <span>Category</span></h2>
+                <p>Everything you need, all in one place.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="product.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500"
+                         alt="Fresh vegetables">
+                    <h3>Fresh Vegetables</h3>
+                    <p>Healthy and fresh</p>
+                </a>
+
+                <a href="product.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=500"
+                         alt="Fresh fruits">
+                    <h3>Fresh Fruits</h3>
+                    <p>Sweet and delicious</p>
+                </a>
+
+                <a href="product.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484f2?w=500"
+                         alt="Bakery products">
+                    <h3>Bakery</h3>
+                    <p>Freshly baked treats</p>
+                </a>
+
+                <a href="product.html" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500"
+                         alt="Grocery products">
+                    <h3>Groceries</h3>
+                    <p>Your everyday essentials</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="winter-promo">
+
+            <div class="promo-text">
+                <span>❄️ SPECIAL CHRISTMAS OFFER ❄️</span>
+
+                <h2>Make Your Holidays<br>Extra Delicious!</h2>
+
+                <p>
+                    From breakfast to Christmas dinner,
+                    FreshGulit has everything you need.
+                </p>
+
+                <a href="product.html" class="shop-btn">Shop Christmas Deals →</a>
+            </div>
+
+            <div class="promo-image">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                     alt="Delicious food for Christmas shopping">
+            </div>
+
+        </section>
+
+        <section class="featured section" id="featured">
+
+            <div class="section-heading">
+                <span>FRESH PICKS FOR YOU</span>
+                <h2>Our Featured <span>Products</span></h2>
+                <p>Discover some of our favorite supermarket products.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="productSearch"
+                       placeholder="🔍 Search for your favorite products...">
+            </div>
+
+            <div class="product-grid" id="productGrid">
+
+                <div class="product-card" data-name="fresh strawberries">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=500"
+                             alt="Fresh strawberries">
+                        <span class="product-tag">Fresh</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">Fresh Fruits</p>
+                        <h3>Fresh Strawberries</h3>
+                        <p class="price">250 ETB</p>
+                        <button class="add-btn" data-product="Fresh Strawberries">
+                            + Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="croissant bakery">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500"
+                             alt="Fresh croissants">
+                        <span class="product-tag pink-tag">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">Bakery</p>
+                        <h3>Fresh Croissants</h3>
+                        <p class="price">120 ETB</p>
+                        <button class="add-btn" data-product="Fresh Croissants">
+                            + Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="hot chocolate drink">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542990253-0b8be2ed7b5d?w=500"
+                             alt="Hot chocolate">
+                        <span class="product-tag blue-tag">Winter Pick</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">Drinks</p>
+                        <h3>Hot Chocolate</h3>
+                        <p class="price">180 ETB</p>
+                        <button class="add-btn" data-product="Hot Chocolate">
+                            + Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="fresh vegetables">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500"
+                             alt="Fresh vegetables">
+                        <span class="product-tag">Healthy</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">Vegetables</p>
+                        <h3>Fresh Vegetables</h3>
+                        <p class="price">150 ETB</p>
+                        <button class="add-btn" data-product="Fresh Vegetables">
+                            + Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="no-results" id="noResults">
+                Sorry! No matching products found.
             </p>
-            <a href="product.html" class="hero-btn">Start Shopping →</a>
+
+            <div class="view-all">
+                <a href="product.html">View All Products →</a>
+            </div>
+
+        </section>
+
+
+        
+        <section class="about-section" id="about">
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800"
+                     alt="Fresh supermarket groceries">
+            </div>
+
+            <div class="about-text">
+                <span>WELCOME TO FRESHGULIT</span>
+
+                <h2>Your One-Stop <span>Supermarket!</span></h2>
+
+                <p>
+                    FreshGulit makes shopping easier and more enjoyable.
+                    Find your favorite groceries, fresh fruits, vegetables,
+                    bakery products, and everyday essentials in one place.
+                </p>
+
+                <a href="product.html" class="shop-btn">Start Shopping →</a>
+            </div>
+
+        </section>
+
+
+        
+        <section class="newsletter" id="contact">
+
+            <h2>Stay Fresh With FreshGulit! 💌</h2>
+
+            <p>Get updates about our latest products and special offers.</p>
+
+            <form id="newsletterForm">
+                <input type="email" id="emailInput"
+                       placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+
+            <p id="newsletterMessage"></p>
+
+        </section>
+
+    </main>
+
+
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            Fresh<span>Gulit</span> 🛒
+            <p>Your One-Stop Supermarket.</p>
         </div>
 
-        <div class="hero-decoration">🛒 🥑 🍎</div>
-    </section>
-
-    <section class="categories">
-        <h2 class="section-title">Why Shop With FreshGulit?</h2>
-
-        <div class="category-grid">
-            <div class="category-card">
-                <h3>🥬 Fresh Products</h3>
-                <p>Fresh groceries for your everyday needs.</p>
-            </div>
-
-            <div class="category-card">
-                <h3>🚚 Fast Delivery</h3>
-                <p>Convenient delivery to your home.</p>
-            </div>
-
-            <div class="category-card">
-                <h3>💚 Great Prices</h3>
-                <p>Affordable prices and special offers.</p>
-            </div>
-
-            <div class="category-card">
-                <h3>🛒 Easy Shopping</h3>
-                <p>Shop your favorite products online.</p>
-            </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
         </div>
-    </section>
 
-    <footer>
-        <h2>FreshGulit 🛒</h2>
-        <p>Your everyday supermarket, made easier.</p>
-        <p>© 2026 FreshGulit. All Rights Reserved.</p>
+        <p class="copyright">
+            © 2026 FreshGulit. All Rights Reserved. 🎄
+        </p>
+
     </footer>
 
 </body>
