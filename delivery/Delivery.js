@@ -63,6 +63,9 @@ function loadOrders() {
     } catch (error) {
         orders = defaultOrders.map(order => ({ ...order }));
      }}
+function saveOrders() {
+    localStorage.setItem("freshgulitDeliveryOrders", JSON.stringify(orders));
+}
    function renderDashboard() {
     if (!currentAccount) return;
 
