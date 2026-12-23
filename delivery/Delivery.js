@@ -71,6 +71,8 @@ function saveOrders() {
 
     document.getElementById("driverName").textContent = currentAccount.name;
     document.getElementById("driverAvatar").textContent = currentAccount.avatar;
+       document.getElementById("profileName").textContent = currentAccount.name;
+    document.getElementById("profileAvatar").textContent = currentAccount.avatar;
     document.getElementById("welcomeName").textContent = `Welcome Back, ${currentAccount.name}!`;
 
      const delivered = orders.filter(order => order.status === "Delivered").length;
