@@ -62,7 +62,7 @@ function loadOrders() {
         orders = Array.isArray(parsed) ? parsed : defaultOrders.map(order => ({ ...order }));
     } catch (error) {
         orders = defaultOrders.map(order => ({ ...order }));
-    }
+     }}
    function renderDashboard() {
     if (!currentAccount) return;
 
