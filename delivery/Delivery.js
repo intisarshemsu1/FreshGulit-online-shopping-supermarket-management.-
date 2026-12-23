@@ -63,6 +63,15 @@ function loadOrders() {
     } catch (error) {
         orders = defaultOrders.map(order => ({ ...order }));
      }}
+defaultOrders
+        .filter(order => order.status === "Delivered")
+        .forEach(order => {
+            if (!orders.some(savedOrder => savedOrder.id === order.id)) {
+                orders.push({ ...order });
+            }
+        });
+}
+
 function saveOrders() {
     localStorage.setItem("freshgulitDeliveryOrders", JSON.stringify(orders));
 }
