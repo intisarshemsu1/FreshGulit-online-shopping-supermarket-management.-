@@ -87,7 +87,8 @@ function saveOrders() {
     renderHistory();
 }
 function renderOrders() {
-    const filter = document.getElementById("orderFilter")?.value || "all";
+    const filterElement = document.getElementById("orderFilter");
+    const filter = filterElement ? filterElement.value : "all";
     const activeOrders = orders.filter(order => order.status !== "Delivered");
     const filtered = filter === "all"
         ? activeOrders
