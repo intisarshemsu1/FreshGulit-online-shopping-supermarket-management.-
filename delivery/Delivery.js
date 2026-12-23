@@ -129,15 +129,20 @@ function renderHistory() {
     const delivered = orders.filter(order => order.status === "Delivered");
     document.getElementById("historyTable").innerHTML = delivered.length
         ? `<table>
-            <thead><tr><th>Order ID</th><th>Customer</th><th>Location</th><th>Date</th><th>Status</th></tr></thead>
-            <tbody>${delivered.map(order => `
-                <tr>
-                    <td>#${escapeHtml(order.id)}</td>
-                    <td>${escapeHtml(order.customer)}</td>
-                    <td>${escapeHtml(order.address)}</td>
-                    <td>${escapeHtml(order.date)}</td>
-                    <td class="delivered">Delivered</td>
-                </tr>`).join("")}</tbody>
+            <thead>
+                <tr><th>Order ID</th><th>Customer</th><th>Location</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                ${deliveredOrders.map(order => `
+                    <tr>
+                        <td>#${escapeHtml(order.id)}</td>
+                        <td>${escapeHtml(order.customer)}</td>
+                        <td>${escapeHtml(order.address)}</td>
+                        <td>${escapeHtml(order.date)}</td>
+                        <td class="delivered">Delivered</td>
+                    </tr>
+                `).join("")}
+            </tbody>
         </table>`
         : `<div class="empty-state">No completed deliveries yet.</div>`;
 }
