@@ -255,7 +255,7 @@ function loadProducts() {
                 });
 
                 if (existingIndex !== -1) {
-                    // Admin version replaces the default version.
+                
                     allProducts[existingIndex] = product;
                 } else {
                     allProducts.push(product);
@@ -495,6 +495,7 @@ updateCartCount();
 
 var urlParams = new URLSearchParams(window.location.search);
 var savedSearch = urlParams.get("search");
+var urlCategory = urlParams.get("category");
 
 if (!savedSearch) {
     try {
@@ -515,6 +516,8 @@ if (savedSearch) {
     try {
         localStorage.removeItem("searchProduct");
     } catch (error) {}
+    } else if (urlCategory) {
+    filterCategory(urlCategory);
 
 } else if (savedCategory) {
     try {
