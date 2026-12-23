@@ -162,15 +162,22 @@ function renderHistory() {
     document.getElementById("orderModal").hidden = false;
 }
    function updateOrderStatus(orderId, status) {
-    if (status === "Delivered" && !window.confirm(`Mark order #${orderId} as delivered?`)) return;
+   if (status === "Delivered" &&
+        !window.confirm(`Mark order #${orderId} as delivered?`)) {
+        return;
+    }
 
     const order = orders.find(item => item.id === orderId);
     if (!order) return;
 
     order.status = status;
-    if (status === "Delivered") order.date = new Date().toLocaleDateString("en-US", {
-        month: "short", day: "2-digit", year: "numeric"
-    });
+    if (status === "Delivered") {
+        order.date = new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "2-digit",
+            year: "numeric"
+        });
+    }
     saveOrders();
     renderDashboard();
 }
