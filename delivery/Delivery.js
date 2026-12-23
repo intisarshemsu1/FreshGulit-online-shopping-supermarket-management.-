@@ -78,14 +78,10 @@ function saveOrders() {
     document.getElementById("assignedCount").textContent = orders.length;
     document.getElementById("pendingCount").textContent = pendingCount;
     document.getElementById("deliveredCount").textContent =
-        orders.filter(order => order.status === "Delivered").length;
-    const deliveryMessage = pendingCount === 0
-        ? "You have no deliveries remaining today."
-        : `You have ${pendingCount} pending ${pendingCount === 1 ? "delivery" : "deliveries"} today.`;
-    document.getElementById("welcomeText").textContent =
-        `${currentAccount.message} ${deliveryMessage}`;
-    document.getElementById("profileName").textContent = currentAccount.name;
-    document.getElementById("profileAvatar").textContent = currentAccount.avatar;
+   document.getElementById("welcomeText").textContent =
+        pending === 0
+            ? "You have no deliveries remaining today."
+            : `You have ${pending} pending ${pending === 1 ? "delivery" : "deliveries"} today.`;
 
     renderOrders();
     renderHistory();
