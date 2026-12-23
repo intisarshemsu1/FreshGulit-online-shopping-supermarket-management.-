@@ -7,9 +7,15 @@ const deliveryAccounts = {
 };
 const defaultOrders = [
     {
-        id: "1001", customer: "Abebe Kebede", phone: "0912345678",
-        address: "Bole, Addis Ababa", total: 510, status: "Out for Delivery",
-        date: "Dec 21, 2026", products: ["Coca-Cola × 2", "Shampoo × 1", "Juice × 1"]
+                id: "1001",
+        customer: "Abebe Kebede",
+        phone: "0912345678",
+        address: "Bole, Addis Ababa",
+        total: 510,
+        status: "Out for Delivery",
+        date: "Dec 21, 2026",
+        products: ["Coca-Cola × 2", "Shampoo × 1", "Juice × 1"]
+       
     },
     {
         id: "1002", customer: "Hana Bekele", phone: "0923456789",
