@@ -56,13 +56,13 @@ function escapeHtml(value) {
 function loadOrders() {
 
       
-    currentAccount = account;
-    sessionStorage.setItem("freshgulitDeliveryUser", username);
-
-       document.getElementById("driver-login-gate").style.display = "none";
-    document.getElementById("driverPass").value = "";
-    renderDashboard();
-}
+     try {
+        const saved = localStorage.getItem("freshgulitDeliveryOrders");
+        const parsed = saved ? JSON.parse(saved) : null;
+        orders = Array.isArray(parsed) ? parsed : defaultOrders.map(order => ({ ...order }));
+    } catch (error) {
+        orders = defaultOrders.map(order => ({ ...order }));
+    }
    function renderDashboard() {
     if (!currentAccount) return;
 
