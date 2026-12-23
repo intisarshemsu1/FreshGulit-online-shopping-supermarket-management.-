@@ -377,26 +377,12 @@ function runHomeSearch() {
     if (input) raw = input.value.trim();
     var q = raw.toLowerCase();
 
+    
+
     if (q === "") {
-        renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products", "");
-        // Automatically display the selected category on product.html
-(function () {
-    var params = new URLSearchParams(window.location.search);
-    var selectedCategory = params.get("category");
-
-    if (!selectedCategory) return;
-
-    var filteredProducts = ALL_PRODUCTS.filter(function(product) {
-        return product.category.toLowerCase() === selectedCategory.toLowerCase();
-    });
-
-    renderHomeProducts(
-        filteredProducts,
-        selectedCategory + " Products",
-        "No products found in this category."
-    );
-})();
-        return;
+    renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products", "");
+    return;
+}
     }
 
     var matches = ALL_PRODUCTS.filter(function(product) {
@@ -436,9 +422,30 @@ if (homeSearchInput) {
     });
 }
 
-renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products", "");
-function getCart() {
-    return getCartArray();
+var params = new URLSearchParams(window.location.search);
+var selectedCategory = params.get("category");
+
+if (selectedCategory) {
+
+    var filteredProducts = ALL_PRODUCTS.filter(function(product) {
+        return product.category.toLowerCase() === selectedCategory.toLowerCase();
+    });
+
+    renderHomeProducts(
+        filteredProducts,
+        selectedCategory + " Products",
+        "No products found in this category."
+    );
+
+} else {
+
+    renderHomeProducts(
+        ALL_PRODUCTS.slice(0, 8),
+        "Featured Products",
+        ""
+    );
+
+}
 }
 
 function saveCart(cart) {
