@@ -53,19 +53,8 @@ function escapeHtml(value) {
 
 
 
-function unlockDashboard() {
-   function unlockDashboard(event) {
-    if (event) event.preventDefault();
-    const username = document.getElementById("driverUser").value.trim().toLowerCase();
-    const password = document.getElementById("driverPass").value;
-    const account = deliveryAccounts[username];
-    const loginError = document.getElementById("loginError");
-   
+function loadOrders() {
 
-    if (!account || account.password !== password) {
-        loginError.textContent = "Invalid delivery person or password.";
-        return;
-    }
       
     currentAccount = account;
     sessionStorage.setItem("freshgulitDeliveryUser", username);
