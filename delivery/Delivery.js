@@ -144,7 +144,8 @@ function renderHistory() {
                 `).join("")}
             </tbody>
         </table>`
-        : `<div class="empty-state">No completed deliveries yet.</div>`;
+         : '<div class="empty-state">No completed deliveries yet.</div>';
+}
 }
    function openOrderDetails(orderId) {
     const order = orders.find(item => item.id === orderId);
