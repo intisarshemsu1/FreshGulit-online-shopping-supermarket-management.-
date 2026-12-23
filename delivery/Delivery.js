@@ -40,13 +40,7 @@ const defaultOrders = [
 ];
 let currentAccount = null;
 let orders = [];
-function loadOrders() {
-    const saved = localStorage.getItem("freshgulitDeliveryOrders");
-    orders = saved ? JSON.parse(saved) : defaultOrders;
-}
-function saveOrders() {
-    localStorage.setItem("freshgulitDeliveryOrders", JSON.stringify(orders));
-}
+
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({
          "&": "&amp;",
