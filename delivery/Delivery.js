@@ -86,6 +86,34 @@ function saveOrders() {
     renderOrders();
     renderHistory();
 }
+function openView(viewName, updateHash) {
+    const views = {
+        dashboard: { id: "dashboardView", title: "Delivery Dashboard" },
+        orders: { id: "ordersView", title: "My Deliveries" },
+        history: { id: "historyView", title: "Delivery History" },
+        profile: { id: "profileView", title: "My Profile" }
+    };
+    const selectedView = views[viewName] ? viewName : "dashboard";
+
+    document.querySelectorAll(".app-view").forEach(view => {
+        view.classList.toggle("active-view", view.id === views[selectedView].id);
+    });
+    document.getElementById("pageTitle").textContent = views[selectedView].title;
+    document.querySelectorAll(".sidebar [data-view]").forEach(link => {
+        const isActive = link.dataset.view === selectedView;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+
+    if (updateHash && window.location.hash !== `#${selectedView}`) {
+        window.location.hash = selectedView;
+    }
+}
+
 function renderOrders() {
     const filterElement = document.getElementById("orderFilter");
     const filter = filterElement ? filterElement.value : "all";
