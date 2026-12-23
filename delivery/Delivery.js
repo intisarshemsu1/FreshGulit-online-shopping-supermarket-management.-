@@ -1,7 +1,7 @@
 
 const deliveryAccounts = {
    david: { password: "David@123", name: "David", avatar: "D"},
-    hana: { password: "Hana@456", name: "Hana", avatar: "H", message: "Here is your delivery activity for today." },
+    hana: { password: "Hana@456", name: "Hana", avatar: "H"},
     samuel: { password: "Samuel@789", name: "Samuel", avatar: "S,",message: "Here is your delivery activity for today." }
  
 };
