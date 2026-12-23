@@ -181,6 +181,25 @@ function renderHistory() {
     saveOrders();
     renderDashboard();
 }
+function unlockDashboard() {
+    const username = document.getElementById("driverUser").value.trim().toLowerCase();
+    const password = document.getElementById("driverPass").value;
+    const account = deliveryAccounts[username];
+    const loginError = document.getElementById("loginError");
+
+    if (!account || account.password !== password) {
+        loginError.textContent = "Invalid delivery person or password.";
+        return;
+    }
+
+    currentAccount = account;
+    sessionStorage.setItem("freshgulitDeliveryUser", username);
+    document.getElementById("driver-login-gate").style.display = "none";
+    document.getElementById("driverPass").value = "";
+    loginError.textContent = "";
+    renderDashboard();
+}
+
 function logout() {
     sessionStorage.removeItem("freshgulitDeliveryUser");
     currentAccount = null;
