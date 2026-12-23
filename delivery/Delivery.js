@@ -237,28 +237,6 @@ function logout() {
     document.getElementById("loginError").textContent = "";
 }
    
-function openView(viewName) {
-    const views = {
-        dashboard: ["dashboardView", "Delivery Dashboard"],
-        orders: ["ordersView", "My Deliveries"],
-        history: ["historyView", "Delivery History"],
-        profile: ["profileView", "My Profile"]
-    };
-    const selected = views[viewName] || views.dashboard;
-
-    document.querySelectorAll(".app-view").forEach(view => {
-        view.classList.remove("active-view");
-    });
-    document.getElementById(selected[0]).classList.add("active-view");
-    document.getElementById("pageTitle").textContent = selected[1];
-
-    document.querySelectorAll(".sidebar [data-view]").forEach(link => {
-        link.classList.toggle("active", link.dataset.view === viewName);
-    });
-
-    window.history.replaceState(null, "", `#${viewName}`);
-}
-   
 document.addEventListener("DOMContentLoaded", () => {
     loadOrders();
 
