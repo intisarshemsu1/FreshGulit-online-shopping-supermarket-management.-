@@ -73,7 +73,8 @@ function saveOrders() {
     document.getElementById("driverAvatar").textContent = currentAccount.avatar;
     document.getElementById("welcomeName").textContent = `Welcome Back, ${currentAccount.name}!`;
 
-    const pendingCount = orders.filter(order => order.status !== "Delivered").length;
+     const delivered = orders.filter(order => order.status === "Delivered").length;
+    const pending = orders.filter(order => order.status !== "Del
     document.getElementById("assignedCount").textContent = orders.length;
     document.getElementById("pendingCount").textContent = pendingCount;
     document.getElementById("deliveredCount").textContent =
