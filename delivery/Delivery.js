@@ -18,9 +18,14 @@ const defaultOrders = [
        
     },
     {
-        id: "1002", customer: "Hana Bekele", phone: "0923456789",
-        address: "Saris, Addis Ababa", total: 350, status: "Assigned",
-        date: "Dec 21, 2026", products: ["Shampoo × 1", "Body Lotion × 1"]
+         id: "1002",
+        customer: "Hana Bekele",
+        phone: "0923456789",
+        address: "Saris, Addis Ababa",
+        total: 350,
+        status: "Assigned",
+        date: "Dec 21, 2026",
+        products: ["Shampoo × 1", "Body Lotion × 1"]
     },
     {
         id: "0998", customer: "Meron Ali", phone: "0934567890",
