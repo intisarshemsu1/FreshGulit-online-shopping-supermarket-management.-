@@ -28,9 +28,14 @@ const defaultOrders = [
         products: ["Shampoo × 1", "Body Lotion × 1"]
     },
     {
-        id: "0998", customer: "Meron Ali", phone: "0934567890",
-        address: "Piassa, Addis Ababa", total: 275, status: "Delivered",
-        date: "Dec 20, 2026", products: ["Fresh milk × 2", "Bread × 1"]
+        id: "0998",
+        customer: "Meron Ali",
+        phone: "0934567890",
+        address: "Piassa, Addis Ababa",
+        total: 275,
+        status: "Delivered",
+        date: "Dec 20, 2026",
+        products: ["Fresh milk × 2", "Bread × 1"]
     }
 ];
 let currentAccount = null;
