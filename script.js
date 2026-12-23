@@ -18,8 +18,7 @@ var ALL_PRODUCTS = [
     {name:"Cucumber", price:50, category:"Produce", image:"img/cucumber.jpeg"},
     {name:"Broccoli", price:180, category:"Produce", image:"img/broccoli.jpeg"},
     {name:"Green Pepper", price:90, category:"Produce", image:"img/green-pepper.jpeg"},
-    {name:"Garlic", price:100, category:"produce",image:"img/garlic.jpeg"},
-
+    {name:"Garlic", price:100, category:"Produce", image:"img/garlic.jpeg"},
 
     {name:"Smartphone", price:15000, category:"Electronics", image:"img/smartphone.jpeg"},
     {name:"Laptop", price:45000, category:"Electronics", image:"img/laptop.jpeg"},
@@ -236,6 +235,9 @@ function getCartArray() {
     } catch (e) {}
     return [];
 }
+function getCart() {
+    return getCartArray();
+}
 [12/19/2026 3:34 PM] Elbethel: function updateCartCount() {
     var cartItems = getCartArray();
     var total = 0;
@@ -374,33 +376,48 @@ function renderHomeProducts(list, titleText, emptyText) {
 function runHomeSearch() {
     var input = document.getElementById("search-input");
     var raw = "";
-    if (input) raw = input.value.trim();
+
+    if (input) {
+        raw = input.value.trim();
+    }
+
     var q = raw.toLowerCase();
 
-    
-
     if (q === "") {
-    renderHomeProducts(ALL_PRODUCTS.slice(0, 8), "Featured Products", "");
-    return;
-}
+        renderHomeProducts(
+            ALL_PRODUCTS.slice(0, 8),
+            "Featured Products",
+            ""
+        );
+        return;
     }
 
     var matches = ALL_PRODUCTS.filter(function(product) {
         var nameMatch = product.name.toLowerCase().indexOf(q) !== -1;
         var catMatch = product.category.toLowerCase().indexOf(q) !== -1;
-        if (nameMatch) return true;
-        if (catMatch) return true;
-        return false;
+
+        return nameMatch || catMatch;
     });
 
     if (matches.length === 0) {
-        renderHomeProducts([], 'Search Results for "' + raw + '"', '❌ There is no product named "' + raw + '".');
+        renderHomeProducts(
+            [],
+            'Search Results for "' + raw + '"',
+            'No products found for "' + raw + '".'
+        );
     } else {
-        renderHomeProducts(matches, 'Search Results for "' + raw + '"', "");
+        renderHomeProducts(
+            matches,
+            'Search Results for "' + raw + '"',
+            ""
+        );
     }
 
     var section = document.getElementById("products");
-    if (section) section.scrollIntoView({ behavior: "smooth" });
+
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
 }
 
 var homeSearchBtn = document.getElementById("search-btn");
@@ -426,7 +443,6 @@ var params = new URLSearchParams(window.location.search);
 var selectedCategory = params.get("category");
 
 if (selectedCategory) {
-
     var filteredProducts = ALL_PRODUCTS.filter(function(product) {
         return product.category.toLowerCase() === selectedCategory.toLowerCase();
     });
@@ -436,16 +452,12 @@ if (selectedCategory) {
         selectedCategory + " Products",
         "No products found in this category."
     );
-
 } else {
-
     renderHomeProducts(
         ALL_PRODUCTS.slice(0, 8),
         "Featured Products",
         ""
     );
-
-}
 }
 
 function saveCart(cart) {
