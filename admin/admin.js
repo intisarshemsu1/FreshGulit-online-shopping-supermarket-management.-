@@ -113,7 +113,6 @@ const defaultProducts = [
     {name:"Garbage Bags", price:70, category:"Household", image:"img/garbage-bags.jpeg"},
     {name:"Air Freshener", price:160, category:"Household", image:"img/air-freshener.jpeg"},
 
-    // Holiday Deals
     {name:"Cozy Sweater", price:850, category:"Holiday", stock:20, image:"img/cozy sweater.jpg"},
     {name:"Winter Scarf", price:450, category:"Holiday", stock:20, image:"img/winter scarf.jpg"},
     {name:"Gift Box", price:600, category:"Holiday", stock:20, image:"img/gift-box.svg"},
@@ -144,7 +143,7 @@ if (products.length === 0) {
             name: item.name,
             category: item.category,
             price: item.price,
-            stock: 20, // default initial stock
+            stock: 20, 
             image: item.image
         };
     });
