@@ -12,6 +12,17 @@ var defaultProducts = [
     {name:"Onion",price:90,category:"Produce",image:"img/onion.jpeg"},
     {name:"Cabbage",price:75,category:"Produce",image:"img/cabbage.jpeg"},
     {name:"Strawberry",price:150,category:"Produce",image:"img/strawberry.jpeg"},
+    {name:"Pineapple", price:180, category:"Produce", image:"img/pineapple.jpeg"},
+    {name:"Mango", price:150, category:"Produce", image:"img/mango.jpeg"},
+    {name:"Watermelon", price:250, category:"Produce", image:"img/watermelon.jpeg"},
+    {name:"Grapes", price:220, category:"Produce", image:"img/grapes.jpeg"},
+    {name:"Lemon", price:30, category:"Produce", image:"img/lemon.jpeg"},
+    {name:"Papaya", price:130, category:"Produce", image:"img/papaya.jpeg"},
+    {name:"Cucumber", price:50, category:"Produce", image:"img/cucumber.jpeg"},
+    {name:"Broccoli", price:180, category:"Produce", image:"img/broccoli.jpeg"},
+    {name:"Green Pepper", price:90, category:"Produce", image:"img/green-pepper.jpeg"},
+    {name:"Garlic", price:100, category:"Produce", image:"img/garlic.jpeg"},
+
 
 
     {name:"Smartphone",price:15000,category:"Electronics",image:"img/smartphone.jpeg"},
@@ -58,6 +69,13 @@ var defaultProducts = [
     {name:"Milk",price:220,category:"Dairy",image:"img/milk.jpeg"},
     {name:"Ice Cream",price:200,category:"Dairy",image:"img/ice-cream.jpeg"},
     {name:"Condensed Milk",price:170,category:"Dairy",image:"img/condensed-milk.jpeg"},
+    {name:"Mozzarella Cheese", price:350, category:"Dairy", image:"img/mozzarella.jpeg"},
+    {name:"Greek Yogurt", price:180, category:"Dairy", image:"img/greek-yogurt.jpeg"},
+    {name:"Chocolate Milk", price:130, category:"Dairy", image:"img/chocolate-milk.jpeg"},
+    {name:"Vanilla Ice Cream", price:250, category:"Dairy", image:"img/vanilla-ice-cream.jpeg"},
+    {name:"Whipping Cream", price:280, category:"Dairy", image:"img/whipping-cream.jpeg"},
+    {name:"Cheddar Cheese", price:320, category:"Dairy", image:"img/cheddar-cheese.jpeg"},
+
 
     
     {name:"Chicken Breast",price:450,category:"Meat",image:"img/chicken breast.jpeg"},
@@ -70,6 +88,12 @@ var defaultProducts = [
     {name:"Beef Sausage",price:300,category:"Meat",image:"img/beef sausage.jpeg"},
     {name:"Lamb Meat",price:650,category:"Meat",image:"img/lamb meat.jpeg"},
     {name:"Chicken Drumsticks",price:420,category:"Meat",image:"img/chicken drumsticks.jpeg"},
+    {name:"Turkey", price:1200, category:"Meat", image:"img/turkey.jpeg"},
+    {name:"Salmon", price:850, category:"Meat", image:"img/salmon.jpeg"},
+    {name:"Shrimp", price:750, category:"Meat", image:"img/shrimp.jpeg"},
+    {name:"Beef Steak", price:700, category:"Meat", image:"img/beef-steak.jpeg"},
+    {name:"Chicken Sausage", price:320, category:"Meat", image:"img/chicken-sausage.jpeg"},
+    {name:"Smoked Fish", price:500, category:"Meat", image:"img/smoked-fish.jpeg"},
 
    
     {name:"White Bread",price:30,category:"Bakery",image:"img/white-bread.jpeg"},
@@ -82,6 +106,15 @@ var defaultProducts = [
     {name:"Baguette",price:90,category:"Bakery",image:"img/baguette.jpeg"},
     {name:"Banana Bread",price:120,category:"Bakery",image:"img/banana-bread.jpeg"},
     {name:"Muffin",price:85,category:"Bakery",image:"img/muffin.jpeg"},
+    {name:"Chocolate Croissant", price:120, category:"Bakery", image:"img/chocolate-croissant.jpeg"},
+    {name:"Garlic Bread", price:110, category:"Bakery", image:"img/garlic-bread.jpeg"},
+    {name:"Cheese Pizza", price:350, category:"Bakery", image:"img/cheese-pizza.jpeg"},
+    {name:"Cinnamon Roll", price:130, category:"Bakery", image:"img/cinnamon-roll.jpeg"},
+    {name:"Brownies", price:150, category:"Bakery", image:"img/brownies.jpeg"},
+    {name:"Apple Pie", price:200, category:"Bakery", image:"img/apple-pie.jpeg"},
+    {name:"Pancakes", price:180, category:"Bakery", image:"img/pancakes.jpeg"},
+    {name:"French Toast", price:160, category:"Bakery", image:"img/french-toast.jpeg"},
+
 
     {name:"Rice",price:180,category:"Pantry",image:"img/rice.jpeg"},
     {name:"Pasta",price:120,category:"Pantry",image:"img/pasta.jpeg"},
@@ -93,6 +126,15 @@ var defaultProducts = [
     {name:"Chickpeas",price:130,category:"Pantry",image:"img/chickpeas.jpeg"},
     {name:"Spaghetti",price:125,category:"Pantry",image:"img/spaghetti.jpeg"},
     {name:"Salt",price:35,category:"Pantry",image:"img/salt.jpeg"},
+    {name:"Peanut Butter", price:280, category:"Pantry", image:"img/peanut-butter.jpeg"},
+    {name:"Honey", price:350, category:"Pantry", image:"img/honey.jpeg"},
+    {name:"Tomato Sauce", price:120, category:"Pantry", image:"img/tomato-sauce.jpeg"},
+    {name:"Mayonnaise", price:180, category:"Pantry", image:"img/mayonnaise.jpeg"},
+    {name:"Ketchup", price:150, category:"Pantry", image:"img/ketchup.jpeg"},
+    {name:"Corn Flakes", price:220, category:"Pantry", image:"img/corn-flakes.jpeg"},
+    {name:"Oatmeal", price:170, category:"Pantry", image:"img/oatmeal.jpeg"},
+    {name:"Black Beans", price:140, category:"Pantry", image:"img/black-beans.jpeg"},
+
 
    
     {name:"Bottled Water",price:25,category:"Drinks",image:"img/bottled water.jpeg"},
@@ -105,6 +147,14 @@ var defaultProducts = [
     {name:"Coffee",price:180,category:"Drinks",image:"img/coffee.jpeg"},
     {name:"Tea",price:100,category:"Drinks",image:"img/tea.jpeg"},
     {name:"Chocolate Drink",price:130,category:"Drinks",image:"img/chocolate drink.jpeg"},
+    {name:"Energy Drink", price:100, category:"Drinks", image:"img/energy-drink.jpeg"},
+    {name:"Iced Coffee", price:180, category:"Drinks", image:"img/iced-coffee.jpeg"},
+    {name:"Lemonade", price:90, category:"Drinks", image:"img/lemonade.jpeg"},
+    {name:"Strawberry Smoothie", price:200, category:"Drinks", image:"img/strawberry-smoothie.jpeg"},
+    {name:"Green Tea", price:120, category:"Drinks", image:"img/green-tea.jpeg"},
+    {name:"Milkshake", price:180, category:"Drinks", image:"img/milkshake.jpeg"},
+    {name:"Pineapple Juice", price:130, category:"Drinks", image:"img/pineapple-juice.jpeg"},
+
 
 
     {name:"Chips",price:50,category:"Snacks",image:"img/chips.jpeg"},
@@ -117,6 +167,13 @@ var defaultProducts = [
     {name:"Cashew Nuts",price:180,category:"Snacks",image:"img/cashew nuts.jpeg"},
     {name:"Cookies",price:100,category:"Snacks",image:"img/cookies.jpeg"},
     {name:"Granola Bar",price:85,category:"Snacks",image:"img/granola bar.jpeg"},
+    {name:"Potato Chips", price:65, category:"Snacks", image:"img/potato-chips.jpeg"},
+    {name:"Chocolate Cookies", price:130, category:"Snacks", image:"img/chocolate-cookies.jpeg"},
+    {name:"Popcorn Caramel", price:100, category:"Snacks", image:"img/caramel-popcorn.jpeg"},
+    {name:"Almonds", price:220, category:"Snacks", image:"img/almonds.jpeg"},
+    {name:"Chocolate Wafers", price:90, category:"Snacks", image:"img/chocolate-wafers.jpeg"},
+    {name:"Gummy Bears", price:80, category:"Snacks", image:"img/gummy-bears.jpeg"},
+    {name:"Potato Crackers", price:75, category:"Snacks", image:"img/potato-crackers.jpeg"},
 
     
     {name:"Face Wash",price:250,category:"Skincare",image:"img/Face Wash.jpeg"},
