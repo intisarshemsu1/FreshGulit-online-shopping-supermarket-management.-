@@ -194,6 +194,29 @@ var defaultProducts = [
     {name:"Foot Cream",price:200,category:"Skincare",image:"img/Foot Cream.ipeg"},
     {name:"Exfoliating Scrub",price:330,category:"Skincare",image:"img/Exfoliating Scrub.jpeg"},
 
+
+
+    {name:"Foundation", price:550, category:"Makeup", image:"img/Foundation.png"},
+    {name:"Concealer", price:350, category:"Makeup", image:"img/Concealer.png"},
+    {name:"Face Powder", price:400, category:"Makeup", image:"img/Face Powder.png"},
+    {name:"Blush", price:300, category:"Makeup", image:"img/Blush.png"},
+    {name:"Highlighter", price:380, category:"Makeup", image:"img/Highlighter.png"},
+    {name:"Contour Palette", price:450, category:"Makeup", image:"img/Contour Palette.png"},
+    {name:"Eyeshadow Palette", price:600, category:"Makeup", image:"img/Eyeshadow Palette.png"},
+    {name:"Mascara", price:280, category:"Makeup", image:"img/Mascara.png"},
+    {name:"Liquid Eyeliner", price:220, category:"Makeup", image:"img/Liquid Eyeliner.png"},
+    {name:"Eyebrow Pencil", price:150, category:"Makeup", image:"img/Eyebrow Pencil.png"},
+    {name:"Lipstick", price:250, category:"Makeup", image:"img/Lipstick.png"},
+    {name:"Lip Gloss", price:200, category:"Makeup", image:"img/Lip Gloss.png"},
+    {name:"Lip Liner", price:180, category:"Makeup", image:"img/Lip Liner.png"},
+    {name:"Makeup Primer", price:420, category:"Makeup", image:"img/Makeup Primer.png"},
+    {name:"Setting Spray", price:400, category:"Makeup", image:"img/Setting Spray.png"},
+    {name:"Makeup Brush Set", price:650, category:"Makeup", image:"img/Makeup Brush Set.png"},
+    {name:"Beauty Blender", price:180, category:"Makeup", image:"img/Beauty Blender.png"},
+    {name:"False Eyelashes", price:220, category:"Makeup", image:"img/False Eyelashes.png"},
+    {name:"Makeup Remover Wipes", price:160, category:"Makeup", image:"img/Makeup Remover Wipes.png"},
+    {name:"Makeup Palette", price:750, category:"Makeup", image:"img/Makeup Palette.png"},
+
     
     {name:"Laundry Detergent",price:180,category:"Household",image:"img/laundry-detergent.jpeg"},
     {name:"Dishwashing Liquid",price:100,category:"Household",image:"img/dishwashing-liquid.jpeg"},
