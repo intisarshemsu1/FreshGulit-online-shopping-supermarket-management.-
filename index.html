@@ -273,6 +273,38 @@ if (now >= xmas) {
 </script>
  
 
+<script>
+(function () {
+    var btn = document.getElementById("search-btn");
+    var input = document.getElementById("search-input");
+
+    function doSearch() {
+        var value = "";
+        if (input) {
+            value = input.value.trim();
+        }
+        if (value === "") {
+            window.location.href = "product.html";
+        } else {
+            window.location.href = "product.html?search=" + encodeURIComponent(value);
+        }
+    }
+
+    if (btn) {
+        btn.onclick = doSearch;
+    }
+
+    if (input) {
+        input.onkeydown = function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                doSearch();
+            }
+        };
+    }
+})();
+</script>
+
 
 </body>
 </html>
