@@ -275,9 +275,13 @@ function updateCountdown() {
     if (!daysEl) return;
 
     var now = new Date();
-    var year = now.getFullYear();
-    var christmas = new Date(year, 11, 25, 0, 0, 0);
-    if (now > christmas) christmas = new Date(year + 1, 11, 25, 0, 0, 0);
+var year = now.getFullYear();
+
+var christmas = new Date(year, 0, 7, 0, 0, 0);
+
+if (now >= christmas) {
+    christmas = new Date(year + 1, 0, 7, 0, 0, 0);
+}
 
     var diff = christmas - now;
     if (diff < 0) diff = 0;
