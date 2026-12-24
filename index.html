@@ -271,41 +271,33 @@ if (now >= xmas) {
     setInterval(tick, 1000);
 })();
 </script>
- 
-
 <script>
 (function () {
     var btn = document.getElementById("search-btn");
     var input = document.getElementById("search-input");
 
-    function doSearch() {
-        var value = "";
-        if (input) {
-            value = input.value.trim();
-        }
-        if (value === "") {
+    function goSearch() {
+        var q = input ? input.value.trim() : "";
+        if (q === "") {
             window.location.href = "product.html";
         } else {
-            window.location.href = "product.html?search=" + encodeURIComponent(value);
+            window.location.href = "product.html?search=" + encodeURIComponent(q);
         }
     }
 
     if (btn) {
-        btn.onclick = doSearch;
+        btn.onclick = goSearch;
     }
-
     if (input) {
         input.onkeydown = function (e) {
             if (e.key === "Enter") {
                 e.preventDefault();
-                doSearch();
+                goSearch();
             }
         };
     }
 })();
-</script>
-
-
+</script> 
 </body>
 </html>
 
