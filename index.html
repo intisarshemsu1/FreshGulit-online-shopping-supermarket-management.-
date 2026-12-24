@@ -20,7 +20,7 @@
 <body>
 
 <div class="holiday-top" id="top">
-    🎄 Merry Christmas! Celebrate the holiday season with FreshGulit 🎁
+   🎄 Celebrate Ethiopian Christmas – Genna with FreshGulit! 🎁
 </div>
 
 <header>
@@ -55,9 +55,9 @@
 <section class="christmas-countdown">
     <div class="countdown-message">
         <span class="countdown-icon">🎅 🎄 🎁</span>
-        <h2>Christmas Is Almost Here!</h2>
-        <p>Get everything ready for your Christmas celebration with FreshGulit.</p>
-        <a href="product.html" class="countdown-btn">Shop Christmas Now →</a>
+        <h2>Ethiopian Christmas Is Almost Here! 🎄</h2>
+<p>Get everything ready for Genna with FreshGulit. መልካም ገና!</p>
+<a href="product.html?category=Holiday" class="countdown-btn">Shop Genna Collection →</a>
     </div>
 
     <div class="countdown-timer">
@@ -230,11 +230,11 @@
         if (!d || !h || !m || !s) return;
 
         const now = new Date();
-        let xmas = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
+        let xmas = new Date(now.getFullYear(), 0, 7, 0, 0, 0);
 
-        if (now > xmas) {
-            xmas = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
-        }
+if (now >= xmas) {
+    xmas = new Date(now.getFullYear() + 1, 0, 7, 0, 0, 0);
+}
 
         const diff = Math.max(0, xmas - now);
 
