@@ -226,6 +226,21 @@ var ALL_PRODUCTS = [
     {name:"Holiday Pajamas", price:750, category:"Holiday", image:"img/holiday-pajamas.svg"},
     {name:"Christmas Hat", price:300, category:"Holiday", image:"img/christmas-hat.svg"},
     {name:"Holiday Slippers", price:550, category:"Holiday", image:"img/holiday-slippers.svg"}
+    {name:"Christmas Tree", price:1800, category:"Holiday", image:"img/christmas-tree.svg"},
+    {name:"Christmas Lights", price:650, category:"Holiday", image:"img/christmas-lights.svg"},
+    {name:"Christmas Ornaments", price:400, category:"Holiday", image:"img/christmas-ornaments.svg"},
+    {name:"Holiday Candle Set", price:350, category:"Holiday", image:"img/holiday-candles.svg"},
+    {name:"Gift Basket", price:950, category:"Holiday", image:"img/gift-basket.svg"},
+    {name:"Gift Wrapping Paper", price:200, category:"Holiday", image:"img/gift-wrapping.svg"},
+    {name:"Christmas Greeting Card", price:100, category:"Holiday", image:"img/greeting-card.svg"},
+    {name:"Holiday Tablecloth", price:700, category:"Holiday", image:"img/holiday-tablecloth.svg"},
+    {name:"Decorative Wreath", price:550, category:"Holiday", image:"img/christmas-wreath.svg"},
+    {name:"Festive Mug", price:300, category:"Holiday", image:"img/festive-mug.svg"},
+    {name:"Holiday Blanket", price:1100, category:"Holiday", image:"img/holiday-blanket.svg"},
+    {name:"Christmas Stockings", price:250, category:"Holiday", image:"img/christmas-stockings.svg"},
+    {name:"White Celebration Dress", price:1600, category:"Holiday", image:"img/white-dress.svg"},
+    {name:"Traditional Ethiopian Netela", price:1200, category:"Holiday", image:"img/netela.svg"},
+    {name:"Genna Gift Package", price:1300, category:"Holiday", image:"img/genna-gift.svg"}
 ];
 
 function getCartArray() {
