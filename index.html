@@ -228,6 +228,46 @@
         <a href="delivery/delivery.html">Delivery</a>
     </div>
 </footer>
+    <script>
+(function () {
+    function tick() {
+        const d = document.getElementById("days");
+        const h = document.getElementById("hours");
+        const m = document.getElementById("minutes");
+        const s = document.getElementById("seconds");
+
+        if (!d || !h || !m || !s) return;
+
+        const now = new Date();
+        let xmas = new Date(now.getFullYear(), 0, 7, 0, 0, 0);
+
+if (now >= xmas) {
+    xmas = new Date(now.getFullYear() + 1, 0, 7, 0, 0, 0);
+}
+
+        const diff = Math.max(0, xmas - now);
+
+        d.textContent = String(
+            Math.floor(diff / 86400000)
+        ).padStart(2, "0");
+
+        h.textContent = String(
+            Math.floor((diff / 3600000) % 24)
+        ).padStart(2, "0");
+
+        m.textContent = String(
+            Math.floor((diff / 60000) % 60)
+        ).padStart(2, "0");
+
+        s.textContent = String(
+            Math.floor((diff / 1000) % 60)
+        ).padStart(2, "0");
+    }
+
+    tick();
+    setInterval(tick, 1000);
+})();
+</script>
  
 
 
