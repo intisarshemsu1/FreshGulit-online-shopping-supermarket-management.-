@@ -661,6 +661,11 @@ function refreshAdmin() {
     updateDashboard();
 }
 
-/* START ADMIN DASHBOARD */
+
 
 refreshAdmin();
+console.log("FreshGulit JavaScript is working!");
+
+document.addEventListener("DOMContentLoaded", function () {
+    alert("FreshGulit JavaScript connected successfully!");
+});
