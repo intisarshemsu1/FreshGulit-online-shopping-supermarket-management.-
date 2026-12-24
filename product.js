@@ -235,7 +235,7 @@ var defaultProducts = [
     {name:"Holiday Pajamas",price:750,category:"Holiday",image:"img/holiday-pajamas.jpeg"},
     {name:"Christmas Hat",price:300,category:"Holiday",image:"img/christmas-hat.jpeg"},
     {name:"Holiday Slippers",price:550,category:"Holiday",image:"img/holiday-slippers.jpeg"},
-    {name:"Christmas Tree",price:1800,category:"Holiday",image:"img/christmas-tree.svg"},
+    {name:"Christmas Tree",price:1800,category:"Holiday",image:"img/christmas-tree.jpeg"},
     {name:"Christmas Lights",price:650,category:"Holiday",image:"img/christmas-lights.svg"},
     {name:"Christmas Ornaments",price:400,category:"Holiday",image:"img/christmas-ornaments.svg"},
     {name:"Holiday Candle Set",price:350,category:"Holiday",image:"img/holiday-candles.svg"},
