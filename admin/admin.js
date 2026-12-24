@@ -20,12 +20,117 @@ function saveStorage(key, data) {
 }
 
 const defaultProducts = [
+
+
     { id: 1, name: "Banana", price: 80, category: "Produce", stock: 20, image: "img/banana..jpeg" },
     { id: 2, name: "Avocado", price: 60, category: "Produce", stock: 20, image: "img/Avocado.jpeg" },
     { id: 3, name: "Orange", price: 120, category: "Produce", stock: 20, image: "img/orange.jpeg" },
     { id: 4, name: "Tomato", price: 70, category: "Produce", stock: 20, image: "img/tomato.jpeg" },
-    { id: 5, name: "Milk", price: 90, category: "Dairy", stock: 20, image: "img/milk.jpeg" },
-    { id: 6, name: "Bread", price: 65, category: "Bakery", stock: 20, image: "img/bread.jpeg" }
+    { id: 5, name: "Potato", price: 55, category: "Produce", stock: 20, image: "img/potato.jpeg" },
+    { id: 6, name: "Onion", price: 65, category: "Produce", stock: 20, image: "img/onion.jpeg" },
+    { id: 7, name: "Carrot", price: 60, category: "Produce", stock: 20, image: "img/carrot.jpeg" },
+    { id: 8, name: "Cabbage", price: 70, category: "Produce", stock: 20, image: "img/cabbage.jpeg" },
+    { id: 9, name: "Mango", price: 100, category: "Produce", stock: 20, image: "img/mango.jpeg" },
+    { id: 10, name: "Lemon", price: 40, category: "Produce", stock: 20, image: "img/lemon.jpeg" },
+
+    { id: 11, name: "Milk", price: 90, category: "Dairy", stock: 20, image: "img/milk.jpeg" },
+    { id: 12, name: "Yogurt", price: 120, category: "Dairy", stock: 20, image: "img/yogurt.jpeg" },
+    { id: 13, name: "Cheese", price: 250, category: "Dairy", stock: 20, image: "img/cheese.jpeg" },
+    { id: 14, name: "Butter", price: 180, category: "Dairy", stock: 20, image: "img/butter.jpeg" },
+    { id: 15, name: "Cream", price: 200, category: "Dairy", stock: 20, image: "img/cream.jpeg" },
+    { id: 16, name: "Eggs", price: 220, category: "Dairy", stock: 20, image: "img/eggs.jpeg" },
+
+    { id: 17, name: "Beef", price: 850, category: "Meat", stock: 20, image: "img/beef.jpeg" },
+    { id: 18, name: "Chicken", price: 450, category: "Meat", stock: 20, image: "img/chicken.jpeg" },
+    { id: 19, name: "Fish", price: 500, category: "Meat", stock: 20, image: "img/fish.jpeg" },
+    { id: 20, name: "Minced Beef", price: 900, category: "Meat", stock: 20, image: "img/minced-beef.jpeg" },
+    { id: 21, name: "Lamb", price: 950, category: "Meat", stock: 20, image: "img/lamb.jpeg" },
+
+    { id: 22, name: "Bread", price: 65, category: "Bakery", stock: 20, image: "img/bread.jpeg" },
+    { id: 23, name: "Croissant", price: 100, category: "Bakery", stock: 20, image: "img/croissant.jpeg" },
+    { id: 24, name: "Cake", price: 350, category: "Bakery", stock: 20, image: "img/cake.jpeg" },
+    { id: 25, name: "Donut", price: 80, category: "Bakery", stock: 20, image: "img/donut.jpeg" },
+    { id: 26, name: "Cookies", price: 120, category: "Bakery", stock: 20, image: "img/cookies.jpeg" },
+    { id: 27, name: "Muffin", price: 90, category: "Bakery", stock: 20, image: "img/muffin.jpeg" },
+
+    { id: 28, name: "Rice", price: 180, category: "Pantry", stock: 20, image: "img/rice.jpeg" },
+    { id: 29, name: "Pasta", price: 100, category: "Pantry", stock: 20, image: "img/pasta.jpeg" },
+    { id: 30, name: "Flour", price: 90, category: "Pantry", stock: 20, image: "img/flour.jpeg" },
+    { id: 31, name: "Cooking Oil", price: 250, category: "Pantry", stock: 20, image: "img/cooking-oil.jpeg" },
+    { id: 32, name: "Sugar", price: 110, category: "Pantry", stock: 20, image: "img/sugar.jpeg" },
+    { id: 33, name: "Salt", price: 35, category: "Pantry", stock: 20, image: "img/salt.jpeg" },
+    { id: 34, name: "Coffee", price: 300, category: "Pantry", stock: 20, image: "img/coffee.jpeg" },
+    { id: 35, name: "Shiro Powder", price: 180, category: "Pantry", stock: 20, image: "img/shiro.jpeg" },
+    { id: 36, name: "Berbere", price: 150, category: "Pantry", stock: 20, image: "img/berbere.jpeg" },
+
+    { id: 37, name: "Laptop", price: 35000, category: "Electronics", stock: 20, image: "img/laptop.jpeg" },
+    { id: 38, name: "Smartphone", price: 18000, category: "Electronics", stock: 20, image: "img/smartphone.jpeg" },
+    { id: 39, name: "Headphones", price: 1200, category: "Electronics", stock: 20, image: "img/headphones.jpeg" },
+    { id: 40, name: "Wireless Mouse", price: 650, category: "Electronics", stock: 20, image: "img/mouse.jpeg" },
+    { id: 41, name: "Keyboard", price: 900, category: "Electronics", stock: 20, image: "img/keyboard.jpeg" },
+    { id: 42, name: "Power Bank", price: 1500, category: "Electronics", stock: 20, image: "img/power-bank.jpeg" },
+    { id: 43, name: "USB Flash Drive", price: 500, category: "Electronics", stock: 20, image: "img/usb.jpeg" },
+
+    { id: 44, name: "Bottled Water", price: 25, category: "Drinks", stock: 20, image: "img/water.jpeg" },
+    { id: 45, name: "Orange Juice", price: 100, category: "Drinks", stock: 20, image: "img/orange-juice.jpeg" },
+    { id: 46, name: "Apple Juice", price: 110, category: "Drinks", stock: 20, image: "img/apple-juice.jpeg" },
+    { id: 47, name: "Soft Drink", price: 45, category: "Drinks", stock: 20, image: "img/soft-drink.jpeg" },
+    { id: 48, name: "Mango Juice", price: 120, category: "Drinks", stock: 20, image: "img/mango-juice.jpeg" },
+    { id: 49, name: "Coffee Drink", price: 80, category: "Drinks", stock: 20, image: "img/coffee-drink.jpeg" },
+
+    { id: 50, name: "Potato Chips", price: 60, category: "Snacks", stock: 20, image: "img/chips.jpeg" },
+    { id: 51, name: "Chocolate", price: 120, category: "Snacks", stock: 20, image: "img/chocolate.jpeg" },
+    { id: 52, name: "Popcorn", price: 70, category: "Snacks", stock: 20, image: "img/popcorn.jpeg" },
+    { id: 53, name: "Biscuits", price: 55, category: "Snacks", stock: 20, image: "img/biscuits.jpeg" },
+    { id: 54, name: "Peanuts", price: 90, category: "Snacks", stock: 20, image: "img/peanuts.jpeg" },
+    { id: 55, name: "Candy", price: 40, category: "Snacks", stock: 20, image: "img/candy.jpeg" },
+
+
+    { id: 56, name: "Face Wash", price: 250, category: "Skincare", stock: 20, image: "img/Face Wash.png" },
+    { id: 57, name: "Moisturizer", price: 300, category: "Skincare", stock: 20, image: "img/Moisturizer.png" },
+    { id: 58, name: "Sunscreen", price: 450, category: "Skincare", stock: 20, image: "img/Sunscreen.png" },
+    { id: 59, name: "Body Lotion", price: 280, category: "Skincare", stock: 20, image: "img/Body Lotion.png" },
+    { id: 60, name: "Serum", price: 500, category: "Skincare", stock: 20, image: "img/Serum.png" },
+    { id: 61, name: "Toner", price: 350, category: "Skincare", stock: 20, image: "img/Toner.png" },
+
+    { id: 62, name: "Laundry Detergent", price: 250, category: "Household", stock: 20, image: "img/detergent.jpeg" },
+    { id: 63, name: "Dishwashing Liquid", price: 120, category: "Household", stock: 20, image: "img/dish-soap.jpeg" },
+    { id: 64, name: "Cleaning Spray", price: 180, category: "Household", stock: 20, image: "img/cleaning-spray.jpeg" },
+    { id: 65, name: "Tissue Paper", price: 80, category: "Household", stock: 20, image: "img/tissue.jpeg" },
+    { id: 66, name: "Garbage Bags", price: 70, category: "Household", stock: 20, image: "img/garbage-bags.jpeg" },
+    { id: 67, name: "Air Freshener", price: 160, category: "Household", stock: 20, image: "img/air-freshener.jpeg" },
+
+    
+    { id: 68, name: "Lipstick", price: 350, category: "Makeup", stock: 20, image: "img/lipstick.jpeg" },
+    { id: 69, name: "Foundation", price: 600, category: "Makeup", stock: 20, image: "img/foundation.jpeg" },
+    { id: 70, name: "Mascara", price: 300, category: "Makeup", stock: 20, image: "img/mascara.jpeg" },
+    { id: 71, name: "Eyeshadow Palette", price: 550, category: "Makeup", stock: 20, image: "img/eyeshadow.jpeg" },
+    { id: 72, name: "Blush", price: 250, category: "Makeup", stock: 20, image: "img/blush.jpeg" },
+    { id: 73, name: "Makeup Brush Set", price: 400, category: "Makeup", stock: 20, image: "img/makeup-brushes.jpeg" },
+
+    { id: 74, name: "Cozy Sweater", price: 850, category: "Holiday", stock: 20, image: "img/cozy-sweater.jpeg" },
+    { id: 75, name: "Winter Scarf", price: 450, category: "Holiday", stock: 20, image: "img/holiday-scarf.jpeg" },
+    { id: 76, name: "Gift Box", price: 600, category: "Holiday", stock: 20, image: "img/gift-box.jpeg" },
+    { id: 77, name: "Holiday Pajamas", price: 750, category: "Holiday", stock: 20, image: "img/holiday-pajamas.jpeg" },
+    { id: 78, name: "Christmas Hat", price: 300, category: "Holiday", stock: 20, image: "img/christmas-hat.jpeg" },
+    { id: 79, name: "Holiday Slippers", price: 550, category: "Holiday", stock: 20, image: "img/holiday-slippers.jpeg" },
+    { id: 80, name: "Christmas Tree", price: 1800, category: "Holiday", stock: 20, image: "img/christmas-tree.svg" },
+    { id: 81, name: "Christmas Lights", price: 650, category: "Holiday", stock: 20, image: "img/christmas-lights.svg" },
+    { id: 82, name: "Christmas Ornaments", price: 400, category: "Holiday", stock: 20, image: "img/christmas-ornaments.svg" },
+    { id: 83, name: "Holiday Candle Set", price: 350, category: "Holiday", stock: 20, image: "img/holiday-candles.svg" },
+    { id: 84, name: "Gift Basket", price: 950, category: "Holiday", stock: 20, image: "img/gift-basket.svg" },
+    { id: 85, name: "Gift Wrapping Paper", price: 200, category: "Holiday", stock: 20, image: "img/gift-wrapping.svg" },
+    { id: 86, name: "Christmas Greeting Card", price: 100, category: "Holiday", stock: 20, image: "img/greeting-card.svg" },
+    { id: 87, name: "Holiday Tablecloth", price: 700, category: "Holiday", stock: 20, image: "img/holiday-tablecloth.svg" },
+    { id: 88, name: "Decorative Wreath", price: 550, category: "Holiday", stock: 20, image: "img/christmas-wreath.svg" },
+    { id: 89, name: "Festive Mug", price: 300, category: "Holiday", stock: 20, image: "img/festive-mug.svg" },
+    { id: 90, name: "Holiday Blanket", price: 1100, category: "Holiday", stock: 20, image: "img/holiday-blanket.svg" },
+    { id: 91, name: "Christmas Stockings", price: 250, category: "Holiday", stock: 20, image: "img/christmas-stockings.svg" },
+    { id: 92, name: "White Celebration Dress", price: 1600, category: "Holiday", stock: 20, image: "img/white-dress.svg" },
+    { id: 93, name: "Traditional Ethiopian Netela", price: 1200, category: "Holiday", stock: 20, image: "img/netela.svg" },
+    { id: 94, name: "Genna Gift Package", price: 1300, category: "Holiday", stock: 20, image: "img/genna-gift.svg" }
+
+];
 ];
 
 if (localStorage.getItem("freshGulitProducts") === null) {
