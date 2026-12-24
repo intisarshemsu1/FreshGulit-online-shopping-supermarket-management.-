@@ -249,7 +249,23 @@ var defaultProducts = [
     {name:"Christmas Stockings",price:250,category:"Holiday",image:"img/christmas-stockings.jpeg"},
     {name:"White Celebration Dress",price:1600,category:"Holiday",image:"img/white-dress.jpeg"},
     {name:"Traditional Ethiopian Netela",price:1200,category:"Holiday",image:"img/netela.jpeg"},
-    {name:"Genna Gift Package",price:1300,category:"Holiday",image:"img/genna-gift.jpeg"}
+    {name:"Genna Gift Package",price:1300,category:"Holiday",image:"img/genna-gift.jpeg"},
+
+{name:"Running Shoes",price:2500,category:"Shoes",image:"img/Running Shoes.jpeg"},
+{name:"Sneakers",price:2200,category:"Shoes",image:"img/Sneakers.jpeg"},
+{name:"Formal Leather Shoes",price:3200,category:"Shoes",image:"img/Formal Leather Shoes.jpeg"},
+{name:"Casual Loafers",price:1800,category:"Shoes",image:"img/Casual Loafers.jpeg"},
+{name:"Sandals",price:900,category:"Shoes",image:"img/Sandals.jpeg"},
+{name:"House Slippers",price:450,category:"Shoes",image:"img/House Slippers.jpeg"},
+{name:"High Heels",price:2800,category:"Shoes",image:"img/High Heels.jpeg"},
+{name:"Ankle Boots",price:3500,category:"Shoes",image:"img/Ankle Boots.jpeg"},
+{name:"School Shoes",price:1200,category:"Shoes",image:"img/School Shoes.jpeg"},
+{name:"Football Cleats",price:2600,category:"Shoes",image:"img/Football Cleats.jpeg"},
+{name:"Canvas Shoes",price:1100,category:"Shoes",image:"img/Canvas Shoes.jpeg"},
+{name:"Kids Shoes",price:850,category:"Shoes",image:"img/Kids Shoes.jpeg"},
+{name:"Flip Flops",price:350,category:"Shoes",image:"img/Flip Flops.jpeg"},
+{name:"Ballet Flats",price:1400,category:"Shoes",image:"img/Ballet Flats.jpeg"},
+{name:"Hiking Boots",price:4200,category:"Shoes",image:"img/Hiking Boots.jpeg"}
 ];
 
 var productList = document.getElementById("product-list");
