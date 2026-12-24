@@ -238,6 +238,7 @@ function unlockDashboard() {
     sessionStorage.setItem("freshgulitDeliveryUser", username);
     document.getElementById("driver-login-gate").style.display = "none";
     document.getElementById("driverPass").value = "";
+    document.getElementById("driverUser").value = "";
     loginError.textContent = "";
     renderDashboard();
 }
