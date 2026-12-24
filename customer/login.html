@@ -101,9 +101,7 @@
             <p id="login-message"></p>
 
         </form>
-
         <div class="switch-box">
-            <span id="switch-text">New customer?</span>
             <button type="button" id="switch-btn">Create New Account</button>
         </div>
 
@@ -115,7 +113,6 @@
 
     <script>
     (function () {
-        
         var demoAccounts = {
             "hiwot.eshetu@gmail.com": {
                 password: "1234",
@@ -141,8 +138,6 @@
         };
 
         var isRegisterMode = false;
-
-
 var form = document.getElementById("customer-login-form");
         var message = document.getElementById("login-message");
         var formTitle = document.getElementById("form-title");
@@ -150,9 +145,7 @@ var form = document.getElementById("customer-login-form");
         var registerFields = document.getElementById("register-fields");
         var submitBtn = document.getElementById("submit-btn");
         var switchBtn = document.getElementById("switch-btn");
-        var switchText = document.getElementById("switch-text");
 
-       
         if (window.location.search.indexOf("logout=1") !== -1) {
             try {
                 localStorage.removeItem("freshGulitCustomer");
@@ -197,14 +190,12 @@ var form = document.getElementById("customer-login-form");
                 formSubtitle.textContent = "Register with your email and password to start shopping.";
                 registerFields.classList.remove("hidden");
                 submitBtn.textContent = "Create Account";
-                switchText.textContent = "Already have an account?";
-                switchBtn.textContent = "Sign In";
+                switchBtn.textContent = "Back to Sign In";
             } else {
                 formTitle.textContent = "Customer Sign In";
                 formSubtitle.textContent = "Sign in to shop fresh groceries and holiday deals.";
                 registerFields.classList.add("hidden");
                 submitBtn.textContent = "Sign In";
-                switchText.textContent = "New customer?";
                 switchBtn.textContent = "Create New Account";
             }
         }
@@ -232,7 +223,6 @@ var form = document.getElementById("customer-login-form");
             }
 
             if (isRegisterMode) {
-               
                 if (findCustomer(email)) {
                     message.style.color = "#b51f32";
                     message.textContent = "This email is already registered. Please Sign In.";
@@ -243,17 +233,16 @@ var form = document.getElementById("customer-login-form");
                 var phoneVal = document.getElementById("phone").value.trim();
                 var addressVal = document.getElementById("address").value.trim();
 
-if (!nameVal) {
+                if (!nameVal) {
                     message.style.color = "#b51f32";
                     message.textContent = "Please enter your full name.";
                     return;
                 }
-
-                var newCustomer = {
+var newCustomer = {
                     name: nameVal,
                     email: email,
                     password: password,
-                    phone: phoneVal || "0900000000",
+                    phone: phoneVal || "0911223344",
                     address: addressVal || "Addis Ababa"
                 };
 
@@ -292,7 +281,7 @@ if (!nameVal) {
                 var customerData = {
                     name: account.name,
                     email: account.email,
-                    phone: account.phone || "0900000000",
+                    phone: account.phone || "0911223344",
                     address: account.address || "Addis Ababa",
                     loggedIn: true
                 };
