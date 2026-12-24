@@ -225,7 +225,10 @@ function unlockDashboard() {
     const password = document.getElementById("driverPass").value;
     const account = deliveryAccounts[username];
     const loginError = document.getElementById("loginError");
-
+  if (!username) {
+        loginError.textContent = "Please enter your name.";
+        return;
+    }
     if (!account || account.password !== password) {
         loginError.textContent = "Invalid delivery person or password.";
         return;
