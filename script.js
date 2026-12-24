@@ -9,7 +9,8 @@ var ALL_PRODUCTS = [
     {name:"Apple", price:180, category:"Produce", image:"img/apple.jpeg"},
     {name:"Onion", price:90, category:"Produce", image:"img/onion.jpeg"},
     {name:"Cabbage", price:75, category:"Produce", image:"img/cabbage.jpeg"},
-    {name:"strawberry", price:150, category:"Produce", image:"img/strawberry.jpeg"},{name:"Pineapple", price:180, category:"Produce", image:"img/pineapple.jpeg"},
+    {name:"strawberry", price:150, category:"Produce", image:"img/strawberry.jpeg"},
+    {name:"Pineapple", price:180, category:"Produce", image:"img/pineapple.jpeg"},
     {name:"Mango", price:150, category:"Produce", image:"img/mango.jpeg"},
     {name:"Watermelon", price:250, category:"Produce", image:"img/watermelon.jpeg"},
     {name:"Grapes", price:220, category:"Produce", image:"img/grapes.jpeg"},
@@ -257,7 +258,28 @@ var ALL_PRODUCTS = [
 {name:"Kids Shoes",price:850,category:"Shoes",image:"img/Kids Shoes.jpeg"},
 {name:"Flip Flops",price:350,category:"Shoes",image:"img/Flip Flops.jpeg"},
 {name:"Ballet Flats",price:1400,category:"Shoes",image:"img/Ballet Flats.jpeg"},
-{name:"Hiking Boots",price:4200,category:"Shoes",image:"img/Hiking Boots.jpeg"}
+{name:"Hiking Boots",price:4200,category:"Shoes",image:"img/Hiking Boots.jpeg"},
+
+{name:"A4 Exercise Notebook",price:45,category:"Student Materials",image:"img/Notebook.jpeg"},
+{name:"Spiral Notebook",price:85,category:"Student Materials",image:"img/Spiral Notebook.jpeg"},
+{name:"Ballpoint Pens Pack",price:120,category:"Student Materials",image:"img/Pens.jpeg"},
+{name:"Pencil Set",price:90,category:"Student Materials",image:"img/Pencils.jpeg"},
+{name:"Scientific Calculator",price:850,category:"Student Materials",image:"img/Calculator.jpeg"},
+{name:"College Textbook",price:650,category:"Student Materials",image:"img/College Textbook.jpeg"},
+{name:"University Reference Book",price:950,category:"Student Materials",image:"img/University Book.jpeg"},
+{name:"School Backpack",price:1200,category:"Student Materials",image:"img/Backpack.jpeg"},
+{name:"College Laptop Bag",price:1500,category:"Student Materials",image:"img/Laptop Bag.jpeg"},
+{name:"Geometry Set",price:180,category:"Student Materials",image:"img/Geometry Set.jpeg"},
+{name:"Highlighter Pack",price:160,category:"Student Materials",image:"img/Highlighters.jpeg"},
+{name:"Sticky Notes Pack",price:75,category:"Student Materials",image:"img/Sticky Notes.jpeg"},
+{name:"Ring Binder Folder",price:140,category:"Student Materials",image:"img/Binder.jpeg"},
+{name:"Art & Drawing Kit",price:320,category:"Student Materials",image:"img/Drawing Kit.jpeg"},
+{name:"Student Desk Lamp",price:750,category:"Student Materials",image:"img/Desk Lamp.jpeg"},
+{name:"School Uniform Set",price:950,category:"Student Materials",image:"img/Uniform.jpeg"},
+{name:"Student Water Bottle",price:250,category:"Student Materials",image:"img/Water Bottle.jpeg"},
+{name:"Lunch Box",price:300,category:"Student Materials",image:"img/Lunch Box.jpeg"},
+{name:"Marker & Whiteboard Set",price:480,category:"Student Materials",image:"img/Marker Set.jpeg"},
+{name:"Exam Clipboard",price:110,category:"Student Materials",image:"img/Clipboard.jpeg"}    
 ];
 
 function getCartArray() {
