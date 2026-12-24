@@ -494,42 +494,42 @@ categoryButtons.forEach(function(button) {
         filterCategory(this.dataset.category);
     });
 });
-
-
-
 function searchProducts() {
     if (!searchInput) return;
 
-    var rawSearch = searchInput.value.trim();
-    var query = rawSearch.toLowerCase();
+    var rawValue = searchInput.value.trim();
+    var searchValue = rawValue.toLowerCase();
 
-    if (query === "") {
+    if (searchValue === "") {
         filterCategory("All");
         return;
     }
 
-    var results = products.filter(function(product) {
-        return product.name.toLowerCase().includes(query) ||
-            product.category.toLowerCase().includes(query);
+    var results = products.filter(function (product) {
+        var name = String(product.name || "").toLowerCase();
+        var cat = String(product.category || "").toLowerCase();
+        var price = String(product.price || "").toLowerCase();
+
+        return (
+            name.indexOf(searchValue) !== -1 ||
+            cat.indexOf(searchValue) !== -1 ||
+            price.indexOf(searchValue) !== -1
+        );
     });
 
-    if (categoryTitle) {
-        categoryTitle.textContent = "🔍 Search Results";
-    }
+    if (categoryTitle) categoryTitle.textContent = "🔍 Search Results";
 
-    categoryButtons.forEach(function(button) {
+    categoryButtons.forEach(function (button) {
         button.classList.remove("active");
     });
 
     displayProducts(results);
 
     if (results.length === 0 && noProducts) {
-        noProducts.textContent =
-            '❌ No product found for "' + rawSearch + '".';
+        noProducts.textContent = '❌ There is no product named "' + rawValue + '".';
         noProducts.hidden = false;
     }
 }
-
 if (searchButton) {
     searchButton.addEventListener("click", searchProducts);
 }
