@@ -32,7 +32,7 @@
 </div>
 
     <nav class="nav-links">
-       <a href="Home.html">Home</a>
+   <a href="index.html">Home</a>
         <a href="product.html">product</a>
         <a href="#categories">Categories</a>
         <a href="admin/admin-login.html">Admin</a>
@@ -84,19 +84,32 @@
     <h2>🎁 Explore Christmas Collections</h2>
     <p>Everything you need for a beautiful Christmas celebration.</p>
     <div class="holiday-collection-grid">
-        <a href="product.html" class="holiday-collection">
-            <div>🍰</div><h3>Christmas Bakery</h3><span>Discover delicious treats →</span>
-        </a>
-        <a href="product.html" class="holiday-collection">
-            <div>🥑</div><h3>Fresh Groceries</h3><span>Shop fresh products →</span>
-        </a>
-        <a href="product.html" class="holiday-collection">
-            <div>🎁</div><h3>Holiday Gifts</h3><span>Find special gifts →</span>
-        </a>
-        <a href="product.html" class="holiday-collection">
-            <div>🥤</div><h3>Party Drinks</h3><span>Get ready to celebrate →</span>
-        </a>
-    </div>
+
+    <a href="product.html?category=Bakery" class="holiday-collection">
+        <div>🍰</div>
+        <h3>Genna Bakery</h3>
+        <span>Discover delicious treats →</span>
+    </a>
+
+    <a href="product.html?category=Produce" class="holiday-collection">
+        <div>🥑</div>
+        <h3>Fresh Groceries</h3>
+        <span>Shop fresh products →</span>
+    </a>
+
+    <a href="product.html?category=Holiday" class="holiday-collection">
+        <div>🎁</div>
+        <h3>Genna Gifts</h3>
+        <span>Find special gifts →</span>
+    </a>
+
+    <a href="product.html?category=Drinks" class="holiday-collection">
+        <div>🥤</div>
+        <h3>Party Drinks</h3>
+        <span>Get ready to celebrate →</span>
+    </a>
+
+</div>
 </section>
 <section id="offers" class="offers">
     <div class="offers-left">
@@ -114,9 +127,7 @@
             <div class="mini-good-icon sweater-icon">👕</div>
             <span>🧥 Cozy Sweaters</span>
             <strong>From 850 ETB</strong>
-        </a>
-
-        <a href="product.html" class="mini-good" data-category="Holiday">
+        </a><a href="product.html?category=Holiday" class="mini-good">
             <div class="mini-good-icon scarf-icon">🧣</div>
             <span>🧣 Winter Scarves</span>
             <strong>From 450 ETB</strong>
@@ -138,9 +149,9 @@
             </div>
         </div>
 
-        <a href="product.html" class="holiday-cta" data-category="Holiday">
-            Shop Holiday Deals →
-        </a>
+       <a href="product.html?category=Holiday" class="holiday-cta">
+    Shop Genna Deals →
+</a>
     </div>
 </section>
 
@@ -187,7 +198,7 @@
     <img src="img/makeup.jpeg" alt="Makeup">
     <h3>💄 Makeup</h3>
 </a>
-<a class="category-card" href="product.html" data-category="Electronics">
+<a class="category-card" href="product.html?category=Electronics">
     <img src="img/laptop.jpeg" alt="Electronics">
     <h3>💻 Electronics</h3>
 </a>    
@@ -211,7 +222,7 @@
     <p>Your everyday supermarket, made easier.</p>
     <p>© 2026 FreshGulit. All Rights Reserved.</p>
     <div class="footer-links">
-        <a href="Home.html">Home</a>
+        <a href="index.html">Home</a>
         <a href="product.html">product</a>
         <a href="admin/admin-login.html">Admin Login</a>
         <a href="delivery/delivery.html">Delivery</a>
@@ -219,46 +230,6 @@
 </footer>
  
 
-<script>
-(function () {
-    function tick() {
-        const d = document.getElementById("days");
-        const h = document.getElementById("hours");
-        const m = document.getElementById("minutes");
-        const s = document.getElementById("seconds");
-
-        if (!d || !h || !m || !s) return;
-
-        const now = new Date();
-        let xmas = new Date(now.getFullYear(), 0, 7, 0, 0, 0);
-
-if (now >= xmas) {
-    xmas = new Date(now.getFullYear() + 1, 0, 7, 0, 0, 0);
-}
-
-        const diff = Math.max(0, xmas - now);
-
-        d.textContent = String(
-            Math.floor(diff / 86400000)
-        ).padStart(2, "0");
-
-        h.textContent = String(
-            Math.floor((diff / 3600000) % 24)
-        ).padStart(2, "0");
-
-        m.textContent = String(
-            Math.floor((diff / 60000) % 60)
-        ).padStart(2, "0");
-
-        s.textContent = String(
-            Math.floor((diff / 1000) % 60)
-        ).padStart(2, "0");
-    }
-
-    tick();
-    setInterval(tick, 1000);
-})();
-</script>
 
 </body>
 </html>
