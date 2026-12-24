@@ -1014,3 +1014,94 @@ body {
         background: #E5F3E9;
     }
 }
+
+.discount-section {
+    padding: 60px 7%;
+    background: #fff9f0;
+}
+
+.discount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.discount-card {
+    position: relative;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.discount-card:hover {
+    transform: translateY(-6px);
+}
+
+.discount-card > img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #d62828;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    z-index: 1;
+}
+
+.discount-info {
+    padding: 18px;
+}
+
+.discount-info p {
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.discount-info h3 {
+    color: #176b45;
+    margin-bottom: 12px;
+}
+
+.discount-prices {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+}
+
+.new-price {
+    color: #d62828;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.discount-add-btn {
+    width: 100%;
+    border: none;
+    background: #176b45;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.discount-add-btn:hover {
+    background: #104d31;
+}
+
