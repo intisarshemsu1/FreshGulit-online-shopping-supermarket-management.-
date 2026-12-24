@@ -176,7 +176,8 @@ var defaultProducts = [
     {name:"Potato Crackers", price:75, category:"Snacks", image:"img/potato-crackers.jpeg"},
 
     
-    {name:"Face Wash",price:250,category:"Skincare",image:"img/Face Washer.jpeg"},
+    {name:"Face Washer
+        ",price:250,category:"Skincare",image:"img/Face Washer.jpeg"},
     {name:"Moisturizer",price:300,category:"Skincare",image:"img/Moisturizer.jpeg"},
     {name:"Sunscreen",price:450,category:"Skincare",image:"img/Sunscreen.jpeg"},
     {name:"Body Lotion",price:280,category:"Skincare",image:"img/Body Lotion.jpeg"},
