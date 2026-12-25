@@ -295,7 +295,7 @@ var ALL_PRODUCTS = [
 {name:"Baby Clothes Set",price:550,category:"Baby & kids Materials",image:"img/baby-clothes.jpeg"},
 {name:"Baby Toys Set",price:350,category:"Baby & kids Materials",image:"img/baby-toys.jpeg"},
 {name:"Baby Pacifier Set",price:160,category:"Baby & kids Materials",image:"img/pacifier.jpeg"},
-{name:"Diaper Rash Cream",price:190,category:"Baby & kids Materials",image:"img/baby-cream.jpeg"} 
+{name:"Diaper Rash Cream",price:190,category:"Baby & kids Materials",image:"img/baby-cream.jpeg"}, 
 
 {name:"Nonstick Cookware Set", price:4500, category:"Home & Kitchen", image:"img/cookware.jpeg"},
 {name:"Electric Kettle", price:1800, category:"Home & Kitchen", image:"img/kettle.jpeg"},
@@ -367,7 +367,7 @@ var ALL_PRODUCTS = [
 {name:"Exercise Ball",price:1200,category:"Sports & Fitness",image:"img/exercise-ball.jpeg"},
 {name:"Push-up Bars",price:700,category:"Sports & Fitness",image:"img/pushup-bars.jpeg"},
 {name:"Gym Bag",price:1300,category:"Sports & Fitness",image:"img/gym-bag.jpeg"},
-{name:"Sports Socks Pack",price:320,category:"Sports & Fitness",image:"img/sports-socks.jpeg"},
+{name:"Sports Socks Pack",price:320,category:"Sports & Fitness",image:"img/sports-socks.jpeg"}
 
     
 ];
