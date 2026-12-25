@@ -56,7 +56,7 @@ var ALL_PRODUCTS = [
 
     {name:"Fresh Milk", price:100, category:"Dairy", image:"img/milk.jpeg"},
     {name:"Yogurt", price:90, category:"Dairy", image:"img/yogurt.jpeg"},
-{name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
+    {name:"Cheese", price:250, category:"Dairy", image:"img/cheese.jpeg"},
     {name:"Butter", price:180, category:"Dairy", image:"img/butter.jpeg"},
     {name:"Cream", price:160, category:"Dairy", image:"img/cream.jpeg"},
     {name:"Strawberry Yogurt", price:110, category:"Dairy", image:"img/strawberry-yogurt.jpeg"},
@@ -347,6 +347,29 @@ var ALL_PRODUCTS = [
 {name:"Pastel Water Bottle",price:400,category:"K-Cute",image:"img/pastel-bottle.jpeg"},
 {name:"Cute Plush Teddy Bear",price:650,category:"K-Cute",image:"img/plush-teddy.jpeg"},
 {name:"Korean Aesthetic Mirror",price:250,category:"K-Cute",image:"img/aesthetic-mirror.jpeg"},
+
+{name:"Football",price:950,category:"Sports & Fitness",image:"img/football.jpeg"},
+{name:"Basketball",price:850,category:"Sports & Fitness",image:"img/basketball.jpeg"},
+{name:"Volleyball",price:700,category:"Sports & Fitness",image:"img/volleyball.jpeg"},
+{name:"Tennis Racket",price:2200,category:"Sports & Fitness",image:"img/tennis-racket.jpeg"},
+{name:"Badminton Set",price:1600,category:"Sports & Fitness",image:"img/badminton-set.jpeg"},
+{name:"Dumbbells Set",price:2500,category:"Sports & Fitness",image:"img/dumbbells.jpeg"},
+{name:"Yoga Mat",price:650,category:"Sports & Fitness",image:"img/yoga-mat.jpeg"},
+{name:"Jump Rope",price:180,category:"Sports & Fitness",image:"img/jump-rope.jpeg"},
+{name:"Resistance Bands",price:450,category:"Sports & Fitness",image:"img/resistance-bands.jpeg"},
+{name:"Boxing Gloves",price:1800,category:"Sports & Fitness",image:"img/boxing-gloves.jpeg"},
+{name:"Cycling Helmet",price:1400,category:"Sports & Fitness",image:"img/cycling-helmet.jpeg"},
+{name:"Camping Tent",price:4800,category:"Sports & Fitness",image:"img/camping-tent.jpeg"},
+{name:"Sleeping Bag",price:2600,category:"Sports & Fitness",image:"img/sleeping-bag.jpeg"},
+{name:"Football Pump",price:220,category:"Sports & Fitness",image:"img/football-pump.jpeg"},
+{name:"Shin Guards",price:380,category:"Sports & Fitness",image:"img/shin-guards.jpeg"},
+{name:"Knee Pads",price:520,category:"Sports & Fitness",image:"img/knee-pads.jpeg"},
+{name:"Exercise Ball",price:1200,category:"Sports & Fitness",image:"img/exercise-ball.jpeg"},
+{name:"Push-up Bars",price:700,category:"Sports & Fitness",image:"img/pushup-bars.jpeg"},
+{name:"Gym Bag",price:1300,category:"Sports & Fitness",image:"img/gym-bag.jpeg"},
+{name:"Sports Socks Pack",price:320,category:"Sports & Fitness",image:"img/sports-socks.jpeg"},
+
+    
 ];
 
 function getCartArray() {
