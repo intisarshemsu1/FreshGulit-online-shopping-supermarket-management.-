@@ -279,7 +279,23 @@ var ALL_PRODUCTS = [
 {name:"Student Water Bottle",price:250,category:"Student Materials",image:"img/Water Bottle.jpeg"},
 {name:"Lunch Box",price:300,category:"Student Materials",image:"img/Lunch Box.jpeg"},
 {name:"Marker & Whiteboard Set",price:480,category:"Student Materials",image:"img/Marker Set.jpeg"},
-{name:"Exam Clipboard",price:110,category:"Student Materials",image:"img/Clipboard.jpeg"}    
+{name:"Exam Clipboard",price:110,category:"Student Materials",image:"img/Clipboard.jpeg"},
+
+{name:"Baby Diapers Pack",price:650,category:"Baby & kids Materials",image:"img/diapers.jpeg"},
+{name:"Baby Wipes Pack",price:180,category:"Baby & kids Materials",image:"img/baby-wipes.jpeg"},
+{name:"Baby Powder",price:150,category:"Baby & kids Materials",image:"img/baby-powder.jpeg"},
+{name:"Baby Shampoo",price:220,category:"Baby & kids Materials",image:"img/baby-shampoo.jpeg"},
+{name:"Baby Bath Soap",price:130,category:"Baby & kids Materials",image:"img/baby-soap.jpeg"},
+{name:"Baby Feeding Bottle",price:320,category:"Baby",image:"img/feeding-bottle.jpeg"},
+{name:"Baby Milk Formula",price:850,category:"Baby & kids Materials",image:"img/baby-formula.jpeg"},
+{name:"Baby Cereal Food",price:280,category:"Baby & kids Materials",image:"img/baby-cereal.jpeg"},
+{name:"Baby Stroller",price:4500,category:"Baby & kids Materials",image:"img/stroller.jpeg"},
+{name:"Baby Car Seat",price:3800,category:"Baby & kids Materials",image:"img/car-seat.jpeg"},
+{name:"Baby Soft Blanket",price:400,category:"Baby & kids Materials",image:"img/baby-blanket.jpeg"},
+{name:"Baby Clothes Set",price:550,category:"Baby & kids Materials",image:"img/baby-clothes.jpeg"},
+{name:"Baby Toys Set",price:350,category:"Baby & kids Materials",image:"img/baby-toys.jpeg"},
+{name:"Baby Pacifier Set",price:160,category:"Baby & kids Materials",image:"img/pacifier.jpeg"},
+{name:"Diaper Rash Cream",price:190,category:"Baby & kids Materials",image:"img/baby-cream.jpeg"}        
 ];
 
 function getCartArray() {
