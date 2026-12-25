@@ -344,6 +344,23 @@ var defaultProducts = [
 {name:"Cat Litter", price:500, category:"Pet Supplies", image:"img/cat-litter.jpeg"},
 {name:"Pet Carrier", price:1500, category:"Pet Supplies", image:"img/pet-carrier.jpeg"},
 {name:"Dog Chew Toy", price:280, category:"Pet Supplies", image:"img/dog-toy.jpeg"},
+
+
+{name:"Pink Ribbon Hair Clip",price:180,category:"K-Cute",image:"img/pink-ribbon.jpeg"},
+{name:"Kuromi Keychain",price:250,category:"K-Cute",image:"img/kuromi-keychain.jpeg"},
+{name:"Pastel Phone Case",price:350,category:"K-Cute",image:"img/pastel-phone-case.jpeg"},
+{name:"Cute Plush Bag Charm",price:280,category:"K-Cute",image:"img/plush-charm.jpeg"},
+{name:"Korean Claw Clip",price:150,category:"K-Cute",image:"img/claw-clip.jpeg"},
+{name:"Pastel Scrunchie Set",price:220,category:"K-Cute",image:"img/scrunchies.jpeg"},
+{name:"Cute Mini Wallet",price:450,category:"K-Cute",image:"img/mini-wallet.jpeg"},
+{name:"Cinnamoroll Notebook",price:300,category:"K-Cute",image:"img/cinnamoroll-notebook.jpeg"},
+{name:"Pastel Gel Pen Set",price:180,category:"K-Cute",image:"img/gel-pens.jpeg"},
+{name:"Cute Sticker Pack",price:120,category:"K-Cute",image:"img/stickers.jpeg"},
+{name:"Korean Mini Shoulder Bag",price:850,category:"K-Cute",image:"img/mini-bag.jpeg"},
+{name:"Cute Jewelry Box",price:550,category:"K-Cute",image:"img/jewelry-box.jpeg"},
+{name:"Pastel Water Bottle",price:400,category:"K-Cute",image:"img/pastel-bottle.jpeg"},
+{name:"Cute Plush Teddy Bear",price:650,category:"K-Cute",image:"img/plush-teddy.jpeg"},
+{name:"Korean Aesthetic Mirror",price:250,category:"K-Cute",image:"img/aesthetic-mirror.jpeg"},
 ];
 
 var productList = document.getElementById("product-list");
