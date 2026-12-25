@@ -303,7 +303,47 @@ var defaultProducts = [
 {name:"Baby Clothes Set",price:550,category:"Baby & kids Materials",image:"img/baby-clothes.jpeg"},
 {name:"Baby Toys Set",price:350,category:"Baby & kids Materials",image:"img/baby-toys.jpeg"},
 {name:"Baby Pacifier Set",price:160,category:"Baby & kids Materials",image:"img/pacifier.jpeg"},
-{name:"Diaper Rash Cream",price:190,category:"Baby & kids Materials",image:"img/baby-cream.jpeg"}    
+{name:"Diaper Rash Cream",price:190,category:"Baby & kids Materials",image:"img/baby-cream.jpeg"},   
+
+
+{name:"Nonstick Cookware Set", price:4500, category:"Home & Kitchen", image:"img/cookware.jpeg"},
+{name:"Electric Kettle", price:1800, category:"Home & Kitchen", image:"img/kettle.jpeg"},
+{name:"Dinner Plate Set", price:1200, category:"Home & Kitchen", image:"img/plates.jpeg"},
+{name:"Kitchen Blender", price:2800, category:"Home & Kitchen", image:"img/blender.jpeg"},
+{name:"Water Bottle", price:350, category:"Home & Kitchen", image:"img/water-bottle.jpeg"},
+{name:"Food Storage Containers", price:750, category:"Home & Kitchen", image:"img/containers.jpeg"},
+{name:"Kitchen Knife Set", price:950, category:"Home & Kitchen", image:"img/knife-set.jpeg"},
+{name:"Decorative Vase", price:850, category:"Home & Kitchen", image:"img/vase.jpeg"},
+{name:"Wall Clock", price:650, category:"Home & Kitchen", image:"img/wall-clock.jpeg"},
+{name:"Table Lamp", price:1100, category:"Home & Kitchen", image:"img/table-lamp.jpeg"},
+{name:"Rice Cooker", price:3200, category:"Home & Kitchen", image:"img/rice-cooker.jpeg"},
+{name:"Laundry Basket", price:550, category:"Home & Kitchen", image:"img/laundry-basket.jpeg"},
+
+
+{name:"Teddy Bear", price:650, category:"Toys & Games", image:"img/teddy-bear.jpeg"},
+{name:"Building Blocks", price:850, category:"Toys & Games", image:"img/building-blocks.jpeg"},
+{name:"Remote Control Car", price:1500, category:"Toys & Games", image:"img/rc-car.jpeg"},
+{name:"Doll House", price:1800, category:"Toys & Games", image:"img/doll-house.jpeg"},
+{name:"Puzzle Game", price:400, category:"Toys & Games", image:"img/puzzle.jpeg"},
+{name:"Chess Board", price:500, category:"Toys & Games", image:"img/chess.jpeg"},
+{name:"Basketball", price:750, category:"Toys & Games", image:"img/basketball.jpeg"},
+{name:"Toy Train", price:950, category:"Toys & Games", image:"img/toy-train.jpeg"},
+{name:"Coloring Set", price:350, category:"Toys & Games", image:"img/coloring-set.jpeg"},
+{name:"Baby Musical Toy", price:600, category:"Toys & Games", image:"img/musical-toy.jpeg"},
+
+
+
+  
+{name:"Dog Food", price:850, category:"Pet Supplies", image:"img/dog-food.jpeg"},
+{name:"Cat Food", price:650, category:"Pet Supplies", image:"img/cat-food.jpeg"},
+{name:"Pet Feeding Bowl", price:250, category:"Pet Supplies", image:"img/pet-bowl.jpeg"},
+{name:"Dog Leash", price:350, category:"Pet Supplies", image:"img/dog-leash.jpeg"},
+{name:"Pet Shampoo", price:300, category:"Pet Supplies", image:"img/pet-shampoo.jpeg"},
+{name:"Pet Bed", price:1200, category:"Pet Supplies", image:"img/pet-bed.jpeg"},
+{name:"Pet Brush", price:200, category:"Pet Supplies", image:"img/pet-brush.jpeg"},
+{name:"Cat Litter", price:500, category:"Pet Supplies", image:"img/cat-litter.jpeg"},
+{name:"Pet Carrier", price:1500, category:"Pet Supplies", image:"img/pet-carrier.jpeg"},
+{name:"Dog Chew Toy", price:280, category:"Pet Supplies", image:"img/dog-toy.jpeg"},
 ];
 
 var productList = document.getElementById("product-list");
