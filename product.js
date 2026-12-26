@@ -761,3 +761,35 @@ products.forEach(function(product) {
 
     testImage.src = product.image;
 });
+(function enhanceClothingOnly() {
+  var CLOTHING_CATEGORIES = [
+    "Men's Clothing",
+    "Women's Clothing",
+    "Kids' Clothing"
+  ];
+
+  function isClothingCategory(category) {
+    var value = String(category || "").toLowerCase();
+    return CLOTHING_CATEGORIES.some(function (cat) {
+      return cat.toLowerCase() === value;
+    });
+  }
+
+  function decorateClothingCards() {
+    if (!Array.isArray(products) || !productList) return;
+    var cards = productList.querySelectorAll(".product-card");
+
+    cards.forEach(function (card) {
+      if (card.dataset.clothingDecorated === "true") return;
+
+      var categoryEl = card.querySelector(".product-category");
+      var nameEl = card.querySelector("h3");
+      if (!categoryEl || !nameEl || !isClothingCategory(categoryEl.textContent)) return;
+
+      var match = products.find(function (p) {
+        return (
+          String(p.name).toLowerCase() === nameEl.textContent.trim().toLowerCase() &&
+          isClothingCategory(p.category)
+        );
+      });
+      
