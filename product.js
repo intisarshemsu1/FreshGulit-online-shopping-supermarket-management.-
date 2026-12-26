@@ -315,7 +315,7 @@ var defaultProducts = [
 {name:"Kids' Graphic T-Shirt", price:300, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Blue","Red","Yellow","White"], image:"img/kids-tshirt.jpeg"},
 {name:"Kids' Denim Overalls", price:850, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Light Blue","Dark Blue"], image:"img/kids-overalls.jpeg"},
 {name:"Kids' Fleece Hoodie", price:650, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Pink","Blue","Gray","Black"], image:"img/kids-hoodie.jpeg"},
-{name:"Kids' Party Dress", price:950, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Pink","Purple","White","Red"], image:"img/kids-dress.jpeg"}
+{name:"Kids' Party Dress", price:950, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Pink","Purple","White","Red"], image:"img/kids-dress.jpeg"},
     
 {name:"Baby Diapers Pack",price:650,category:"Baby & kids Materials",image:"img/diapers.jpeg"},
 {name:"Baby Wipes Pack",price:180,category:"Baby & kids Materials",image:"img/baby-wipes.jpeg"},
@@ -600,12 +600,7 @@ function displayProducts(productArray) {
 }
 
 
-
 function filterCategory(category) {
-    if (searchInput) {
-        searchInput.value = "";
-    }
-    function filterCategory(category) {
     if (searchInput) {
         searchInput.value = "";
     }
@@ -618,8 +613,6 @@ function filterCategory(category) {
             clothingBtn.setAttribute("aria-expanded", "false");
         }
     }
-
-    var filteredProducts;
 
     var filteredProducts;
 
