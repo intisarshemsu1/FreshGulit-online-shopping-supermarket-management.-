@@ -814,6 +814,37 @@ products.forEach(function(product) {
       card.dataset.clothingDecorated = "true";
     });
   }
+  
+  
+  var clothingBtn = document.getElementById("clothing-btn");
+  var clothingSubmenu = document.getElementById("clothing-submenu");
 
-        
- 
+  if (clothingBtn && clothingSubmenu) {
+    clothingBtn.addEventListener(
+      "click",
+      function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        var willOpen = clothingSubmenu.hidden;
+        clothingSubmenu.hidden = !willOpen;
+        clothingBtn.setAttribute("aria-expanded", String(willOpen));
+
+        var clothingItems = products.filter(function (p) {
+          return isClothingCategory(p.category);
+        });
+
+        if (searchInput) searchInput.value = "";
+        if (categoryTitle) categoryTitle.textContent = "Clothing Products";
+        displayProducts(clothingItems);
+
+        categoryButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn === clothingBtn);
+        });
+        decorateClothingCards();
+      },
+      true
+    );
+  }
+
+  
