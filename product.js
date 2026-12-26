@@ -56,7 +56,7 @@ var defaultProducts = [
     {name:"External Hard Drive",price:6500,category:"Electronics",image:"img/hard-drive.jpeg"},
     {name:"Surge Protector",price:600,category:"Electronics",image:"img/surge-protector.jpeg"},
     {name:"Air Conditioner",price:35000,category:"Electronics",image:"img/air-conditioner.jpeg"},
-    {name:"Rice Cooker",price:2500,category:"Electronics",image:"img/rice-cooker.jpeg"},
+
 
 
     {name:"Fresh Milk",price:100,category:"Dairy",image:"img/milk.jpeg"},
@@ -191,7 +191,7 @@ var defaultProducts = [
     {name:"Hand Sanitizer",price:150,category:"Skincare",image:"img/Hand Sanitizer.jpeg"},
     {name:"Makeup Remover",price:260,category:"Skincare",image:"img/Makeup Remover.jpeg"},
     {name:"Baby Lotion",price:240,category:"Skincare",image:"img/Baby Lotion.jpeg"},
-    {name:"Foot Cream",price:200,category:"Skincare",image:"img/Foot Cream.ipeg"},
+    {name:"Foot Cream",price:200,category:"Skincare",image:"img/Foot Cream.jpeg"},
     {name:"Exfoliating Scrub",price:330,category:"Skincare",image:"img/Exfoliating Scrub.jpeg"},
 
 
@@ -289,7 +289,7 @@ var defaultProducts = [
 {name:"Marker & Whiteboard Set",price:480,category:"Student Materials",image:"img/Marker Set.jpeg"},
 {name:"Exam Clipboard",price:110,category:"Student Materials",image:"img/Clipboard.jpeg"},
 
-    {name:"Gold Necklace", price:1500, category:"jewelry", image:"img/gold-necklace.jpeg"},
+{name:"Gold Necklace", price:1500, category:"jewelry", image:"img/gold-necklace.jpeg"},
 {name:"Silver Ring", price:450, category:"jewelry", image:"img/silver-ring.jpeg"},
 {name:"Pearl Earrings", price:600, category:"jewelry", image:"img/pearl-earrings.jpeg"},
 {name:"Charm Bracelet", price:350, category:"jewelry", image:"img/charm-bracelet.jpeg"},
@@ -354,7 +354,6 @@ var defaultProducts = [
 {name:"Doll House", price:1800, category:"Toys & Games", image:"img/doll-house.jpeg"},
 {name:"Puzzle Game", price:400, category:"Toys & Games", image:"img/puzzle.jpeg"},
 {name:"Chess Board", price:500, category:"Toys & Games", image:"img/chess.jpeg"},
-{name:"Basketball", price:750, category:"Toys & Games", image:"img/basketball.jpeg"},
 {name:"Toy Train", price:950, category:"Toys & Games", image:"img/toy-train.jpeg"},
 {name:"Coloring Set", price:350, category:"Toys & Games", image:"img/coloring-set.jpeg"},
 {name:"Baby Musical Toy", price:600, category:"Toys & Games", image:"img/musical-toy.jpeg"},
