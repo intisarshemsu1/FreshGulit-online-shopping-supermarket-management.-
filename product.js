@@ -605,6 +605,21 @@ function filterCategory(category) {
     if (searchInput) {
         searchInput.value = "";
     }
+    function filterCategory(category) {
+    if (searchInput) {
+        searchInput.value = "";
+    }
+
+    var clothingBtn = document.getElementById("clothing-btn");
+    var clothingSubmenu = document.getElementById("clothing-submenu");
+    if (clothingSubmenu && category.toLowerCase() !== "clothing") {
+        clothingSubmenu.hidden = true;
+        if (clothingBtn) {
+            clothingBtn.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    var filteredProducts;
 
     var filteredProducts;
 
