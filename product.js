@@ -847,4 +847,14 @@ products.forEach(function(product) {
     );
   }
 
+  if (productList && typeof MutationObserver !== "undefined") {
+    var observer = new MutationObserver(function () {
+      decorateClothingCards();
+    });
+    observer.observe(productList, { childList: true });
+  }
+
+  decorateClothingCards();
+})();
+
   
