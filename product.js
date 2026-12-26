@@ -305,6 +305,7 @@ var defaultProducts = [
 {name:"Men's Slim Fit Jeans", price:1400, category:"Men's Clothing", sizes:["30","32","34","36","38"], colors:["Blue","Black","Dark Gray"], image:"img/mens-jeans.jpeg"},
 {name:"Men's Formal Shirt", price:950, category:"Men's Clothing", sizes:["S","M","L","XL"], colors:["White","Light Blue","Black"], image:"img/mens-shirt.jpeg"},
 {name:"Men's Hoodie", price:1200, category:"Men's Clothing", sizes:["M","L","XL","XXL"], colors:["Black","Gray","Olive","Maroon"], image:"img/mens-hoodie.jpeg"},
+{name:"Men's Leather Belt", price:650, category:"Men's Clothing", sizes:["30","32","34","36","38"], colors:["Black","Brown","Tan"], image:"img/mens-belt.jpeg"},
 
 {name:"Women's Floral Dress", price:1300, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Red","Pink","Yellow","Blue"], image:"img/womens-dress.jpeg"},
 {name:"Women's High-Waist Jeans", price:1350, category:"Women's Clothing", sizes:["26","28","30","32","34"], colors:["Light Blue","Dark Blue","Black"], image:"img/womens-jeans.jpeg"},
