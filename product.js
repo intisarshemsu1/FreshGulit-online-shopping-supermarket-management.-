@@ -289,6 +289,17 @@ var defaultProducts = [
 {name:"Marker & Whiteboard Set",price:480,category:"Student Materials",image:"img/Marker Set.jpeg"},
 {name:"Exam Clipboard",price:110,category:"Student Materials",image:"img/Clipboard.jpeg"},
 
+    {name:"Gold Necklace", price:1500, category:"jewelry", image:"img/gold-necklace.jpeg"},
+{name:"Silver Ring", price:450, category:"jewelry", image:"img/silver-ring.jpeg"},
+{name:"Pearl Earrings", price:600, category:"jewelry", image:"img/pearl-earrings.jpeg"},
+{name:"Charm Bracelet", price:350, category:"jewelry", image:"img/charm-bracelet.jpeg"},
+{name:"Diamond Studs", price:2500, category:"jewelry", image:"img/diamond-studs.jpeg"},
+{name:"Beaded Anklet", price:200, category:"jewelry", image:"img/beaded-anklet.jpeg"},
+{name:"Watch", price:1200, category:"jewelry", image:"img/watch.jpeg"},
+{name:"Pendant Necklace", price:850, category:"jewelry", image:"img/pendant-necklace.jpeg"},
+{name:"Hoop Earrings", price:300, category:"jewelry", image:"img/hoop-earrings.jpeg"},
+{name:"Bangle Set", price:500, category:"jewelry", image:"img/bangle-set.jpeg"},
+
 {name:"Baby Diapers Pack",price:650,category:"Baby & kids Materials",image:"img/diapers.jpeg"},
 {name:"Baby Wipes Pack",price:180,category:"Baby & kids Materials",image:"img/baby-wipes.jpeg"},
 {name:"Baby Powder",price:150,category:"Baby & kids Materials",image:"img/baby-powder.jpeg"},
