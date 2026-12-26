@@ -306,6 +306,11 @@ var defaultProducts = [
 {name:"Men's Formal Shirt", price:950, category:"Men's Clothing", sizes:["S","M","L","XL"], colors:["White","Light Blue","Black"], image:"img/mens-shirt.jpeg"},
 {name:"Men's Hoodie", price:1200, category:"Men's Clothing", sizes:["M","L","XL","XXL"], colors:["Black","Gray","Olive","Maroon"], image:"img/mens-hoodie.jpeg"},
 
+{name:"Women's Floral Dress", price:1300, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Red","Pink","Yellow","Blue"], image:"img/womens-dress.jpeg"},
+{name:"Women's High-Waist Jeans", price:1350, category:"Women's Clothing", sizes:["26","28","30","32","34"], colors:["Light Blue","Dark Blue","Black"], image:"img/womens-jeans.jpeg"},
+{name:"Women's Knit Sweater", price:1100, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Cream","Beige","Pink","Black"], image:"img/womens-sweater.jpeg"},
+{name:"Women's Blouse", price:800, category:"Women's Clothing", sizes:["XS","S","M","L"], colors:["White","Black","Maroon","Mint"], image:"img/womens-blouse.jpeg"},
+
 
 {name:"Baby Diapers Pack",price:650,category:"Baby & kids Materials",image:"img/diapers.jpeg"},
 {name:"Baby Wipes Pack",price:180,category:"Baby & kids Materials",image:"img/baby-wipes.jpeg"},
