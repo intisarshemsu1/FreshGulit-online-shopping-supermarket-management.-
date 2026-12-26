@@ -300,6 +300,13 @@ var defaultProducts = [
 {name:"Hoop Earrings", price:300, category:"jewelry", image:"img/hoop-earrings.jpeg"},
 {name:"Bangle Set", price:500, category:"jewelry", image:"img/bangle-set.jpeg"},
 
+
+{name:"Men's Cotton T-Shirt", price:450, category:"Men's Clothing", sizes:["S","M","L","XL","XXL"], colors:["Black","White","Navy","Gray"], image:"img/mens-tshirt.jpeg"},
+{name:"Men's Slim Fit Jeans", price:1400, category:"Men's Clothing", sizes:["30","32","34","36","38"], colors:["Blue","Black","Dark Gray"], image:"img/mens-jeans.jpeg"},
+{name:"Men's Formal Shirt", price:950, category:"Men's Clothing", sizes:["S","M","L","XL"], colors:["White","Light Blue","Black"], image:"img/mens-shirt.jpeg"},
+{name:"Men's Hoodie", price:1200, category:"Men's Clothing", sizes:["M","L","XL","XXL"], colors:["Black","Gray","Olive","Maroon"], image:"img/mens-hoodie.jpeg"},
+
+
 {name:"Baby Diapers Pack",price:650,category:"Baby & kids Materials",image:"img/diapers.jpeg"},
 {name:"Baby Wipes Pack",price:180,category:"Baby & kids Materials",image:"img/baby-wipes.jpeg"},
 {name:"Baby Powder",price:150,category:"Baby & kids Materials",image:"img/baby-powder.jpeg"},
