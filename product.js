@@ -792,4 +792,28 @@ products.forEach(function(product) {
           isClothingCategory(p.category)
         );
       });
-      
+   
+      if (!match) return;
+
+      var addBtn = card.querySelector(".add-button");
+
+      if (Array.isArray(match.sizes) && match.sizes.length) {
+        var sizesEl = document.createElement("p");
+        sizesEl.className = "product-sizes";
+        sizesEl.textContent = "Sizes: " + match.sizes.join(", ");
+        card.insertBefore(sizesEl, addBtn || null);
+      }
+
+      if (Array.isArray(match.colors) && match.colors.length) {
+        var colorsEl = document.createElement("p");
+        colorsEl.className = "product-colors";
+        colorsEl.textContent = "Colors: " + match.colors.join(", ");
+        card.insertBefore(colorsEl, addBtn || null);
+      }
+
+      card.dataset.clothingDecorated = "true";
+    });
+  }
+
+        
+ 
