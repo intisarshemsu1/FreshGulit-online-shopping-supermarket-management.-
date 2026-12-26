@@ -2,7 +2,7 @@
 const deliveryAccounts = {
    david: { password: "David@123", name: "David", avatar: "D"},
     hana: { password: "Hana@456", name: "Hana", avatar: "H"},
-    samuel: { password: "Samuel@789", name: "Samuel", avatar: "S,"}
+    samuel: { password: "Samuel@789", name: "Samuel", avatar: "S"},
  
 };
 const defaultOrders = [
@@ -62,7 +62,7 @@ function loadOrders() {
         orders = Array.isArray(parsed) ? parsed : defaultOrders.map(order => ({ ...order }));
     } catch (error) {
         orders = defaultOrders.map(order => ({ ...order }));
-     }}
+     }
 defaultOrders
         .filter(order => order.status === "Delivered")
         .forEach(order => {
@@ -80,12 +80,12 @@ function saveOrders() {
 
     document.getElementById("driverName").textContent = currentAccount.name;
     document.getElementById("driverAvatar").textContent = currentAccount.avatar;
-       document.getElementById("profileName").textContent = currentAccount.name;
+      document.getElementById("profileName").textContent = currentAccount.name;
     document.getElementById("profileAvatar").textContent = currentAccount.avatar;
     document.getElementById("welcomeName").textContent = `Welcome Back, ${currentAccount.name}!`;
 
      const delivered = orders.filter(order => order.status === "Delivered").length;
-    const pending = orders.filter(order => order.status !== "Del
+    const pending = orders.filter(order => order.status !== "Delivered").length;
     document.getElementById("assignedCount").textContent = orders.length;
     document.getElementById("pendingCount").textContent = pendingCount;
     document.getElementById("deliveredCount").textContent =
@@ -172,7 +172,7 @@ function renderHistory() {
                 <tr><th>Order ID</th><th>Customer</th><th>Location</th><th>Date</th><th>Status</th></tr>
             </thead>
             <tbody>
-                ${deliveredOrders.map(order => `
+                ${delivered.map(order => `
                     <tr>
                         <td>#${escapeHtml(order.id)}</td>
                         <td>${escapeHtml(order.customer)}</td>
@@ -185,7 +185,7 @@ function renderHistory() {
         </table>`
          : '<div class="empty-state">No completed deliveries yet.</div>';
 }
-}
+
    function openOrderDetails(orderId) {
     const order = orders.find(item => item.id === orderId);
     if (!order) return;
