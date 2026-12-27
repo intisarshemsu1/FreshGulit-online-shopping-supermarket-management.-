@@ -528,6 +528,8 @@ function addToCart(product, button, variants) {
             price: product.price,
             category: product.category,
             image: product.image,
+            size: variants && variants.size,
+            color: variants && variants.color,
             quantity: 1
         });
     }
