@@ -1001,6 +1001,32 @@ document.addEventListener("DOMContentLoaded", () => {
       options.appendChild(button);
     });
   }
+    (function () {
+  const shoeGroup = document.getElementById("shoeSizeGroup");
+  const shoeOptions = document.getElementById("shoeSizeOptions");
+  const selectedShoeSize = document.getElementById("selectedShoeSize");
+  if (!shoeGroup || !shoeOptions || !selectedShoeSize) return;
+
+  shoeOptions.addEventListener("click", (e) => {
+    const btn = e.target.closest(".option-btn");
+    if (!btn) return;
+    shoeOptions.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedShoeSize.textContent = btn.dataset.value;
+  });
+
+
+  window.setModalProductCategory = function (categoryOrName = "") {
+    const text = String(categoryOrName).toLowerCase();
+    const isShoe = text.includes("shoe") || text.includes("sneaker") || text.includes("boot");
+    shoeGroup.style.display = isShoe ? "" : "none";
+  };
+
+  window.getSelectedShoeSize = function () {
+    if (shoeGroup.style.display === "none") return null;
+    return selectedShoeSize.textContent.trim();
+  };
+})();
 document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
 
     group.addEventListener("click", (event) => {
@@ -1023,12 +1049,12 @@ document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
     });
   });
 
-  // Close modal button
+ 
   document.getElementById("close-variant-btn")?.addEventListener("click", () => {
     if (modal) modal.hidden = true;
   });
 
-  // Confirm Add to Cart inside modal (hook into your existing cart helper if you have one)
+  
   document.getElementById("confirm-variant-btn")?.addEventListener("click", () => {
     const productName = document.getElementById("variant-product-name")?.textContent || "Product";
     const item = {
