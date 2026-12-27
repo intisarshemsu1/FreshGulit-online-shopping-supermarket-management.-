@@ -169,6 +169,29 @@
         </p>
 
     </section>
+    <div id="variant-modal" class="variant-modal" hidden>
+  <div class="variant-modal-card">
+    <h3 id="variant-product-name">Select Options</h3>
+    <div class="variant-group" data-group="size">
+      <span>Size: <strong id="selectedSize">M</strong></span>
+      <div class="variant-options">
+        <button type="button" class="option-btn active" data-value="S">S</button>
+        <button type="button" class="option-btn" data-value="M">M</button>
+        <button type="button" class="option-btn" data-value="L">L</button>
+      </div>
+    </div>
+    <div class="variant-group" data-group="color">
+      <span>Color: <strong id="selectedColor">Black</strong></span>
+      <div class="variant-options">
+        <button type="button" class="swatch-btn active" data-value="Black" style="--swatch:#111827" aria-label="Black"></button>
+        <button type="button" class="swatch-btn" data-value="Green" style="--swatch:#14532d" aria-label="Green"></button>
+        <button type="button" class="swatch-btn" data-value="Red" style="--swatch:#b91c1c" aria-label="Red"></button>
+      </div>
+    </div>
+    <button type="button" id="confirm-variant-btn">Add to Cart</button>
+    <button type="button" id="close-variant-btn">Cancel</button>
+  </div>
+</div>
 
     <footer>
         <h2>FreshGulit 🎄</h2>
