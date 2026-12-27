@@ -498,8 +498,10 @@ var defaultProducts = [
 { name: "Sports Duffel Gym Bag", category: "bag", price: 2100, image: "images/duffel-bag.jpg" },
 { name: "Waist Fanny Pack", category: "bag", price: 850, image: "images/fanny-pack.jpg" },
 { name: "Evening Clutch Bag", category: "bag", price: 1600, image: "images/clutch-bag.jpg" },
-
-
+{ name: "Reusable Canvas Shopping Bag", category: "bag", price: 350, image: "images/shopping-bag.jpg" },
+{ name: "Insulated Lunch Cooler Bag", category: "bag", price: 750, image: "images/lunch-bag.jpg" },
+{ name: "Hard-Shell Rolling Suitcase", category: "bag", price: 6500, image: "images/suitcase.jpg" }
+]
 var productList = document.getElementById("product-list");
 var categoryButtons = document.querySelectorAll(".category-btn");
 var searchInput = document.getElementById("search-input");
