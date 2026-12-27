@@ -201,6 +201,72 @@
         <p>Your everyday supermarket, made easier.</p>
         <p>© 2026 FreshGulit. All Rights Reserved.</p>
     </footer>
+  <script>
+(function () {
+    function getWishlist() {
+        try {
+            var w = JSON.parse(localStorage.getItem("freshWishlist"));
+            if (Array.isArray(w)) return w;
+        } catch (e) {}
+        return [];
+    }
+
+    function saveWishlist(list) {
+        try { localStorage.setItem("freshWishlist", JSON.stringify(list)); } catch (e) {}
+    }
+
+    function addToWishlist(name, price) {
+        var list = getWishlist();
+        var exists = list.some(function (item) {
+            return (item.name || "").toLowerCase() === name.toLowerCase();
+        });
+
+        if (exists) {
+            alert(name + " is already in your wishlist ❤️");
+            return;
+        }
+
+        list.push({ name: name, price: Number(price) || 0 });
+        saveWishlist(list);
+        alert(name + " added to wishlist ❤️");
+    }
+    setTimeout(function () {
+        var cartButtons = document.querySelectorAll("button");
+
+        cartButtons.forEach(function (btn) {
+            var text = (btn.textContent || "").toLowerCase();
+
+            if (text.indexOf("add to cart") !== -1 && !btn.dataset.wishlistAdded) {
+                btn.dataset.wishlistAdded = "true";
+                var card = btn.closest("div");
+                var cardText = card ? card.innerText : "";
+                var titleEl = card ? card.querySelector("h2, h3, h4, .product-title, .title") : null;
+                var name = titleEl ? titleEl.textContent.trim() : "";
+                var priceMatch = cardText.match(/(\d+(\.\d+)?)\s*ETB/i);
+                var price = priceMatch ? Number(priceMatch[1]) : 0;
+                if (!name && cardText) {
+                    var lines = cardText.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+                    name = lines[0] || "Product";
+                }
+
+                var wishBtn = document.createElement("button");
+                wishBtn.type = "button";
+                wishBtn.textContent = "❤️ Wishlist";
+                wishBtn.style.cssText =
+                    "margin-top:8px; width:100%; background:#fff0f3; color:#b51f32; " +
+                    "border:1px solid #b51f32; padding:9px 12px; border-radius:6px; " +
+                    "font-weight:bold; cursor:pointer;";
+
+                wishBtn.addEventListener("click", function () {
+                    addToWishlist(name, price);
+                });
+
+                btn.insertAdjacentElement("afterend", wishBtn);
+            }
+        });
+    }, 500);
+})();
+</script>  
 </body>
 </html>
 
