@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,14 +12,14 @@
 
 <div class="admin-layout">
 
-
+   
     <aside class="sidebar">
         <div class="brand">
             <h2>Fresh<span>Gulit</span></h2>
             <p>Admin Panel</p>
         </div>
 
-      <nav class="navigation">
+        <nav class="navigation">
             <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
             <a href="#" class="nav-link" data-page="products">Products</a>
             <a href="#" class="nav-link" data-page="orders">Orders</a>
@@ -29,11 +30,10 @@
             <a href="#" class="nav-link" data-page="settings">Settings</a>
         </nav>
 
-
         <button class="logout-btn" id="logout-btn">Log Out</button>
     </aside>
 
-   
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <header class="topbar">
@@ -44,7 +44,7 @@
             <span class="admin-label">Administrator</span>
         </header>
 
-
+        <!-- DASHBOARD -->
         <section class="page active" id="dashboard">
             <h2>Overview</h2>
             <p class="subtitle">Your supermarket activity at a glance.</p>
@@ -86,89 +86,107 @@
             </div>
         </section>
 
-        
+        <!-- PRODUCTS -->
         <section class="page" id="products">
             <h2>Product Management</h2>
-            <p class="subtitle">Add, view, search, and manage supermarket products.</p>
+            <p class="subtitle">Add, edit, search and manage products.</p>
 
             <div class="panel">
+
                 <div class="section-heading">
                     <h3>Products</h3>
-                    <button class="primary-btn" id="add-product-btn">+ Add Product</button>
+                    <button class="primary-btn" id="add-product-btn">
+                        + Add Product
+                    </button>
                 </div>
 
                 <form id="product-form" class="product-form hidden">
+
                     <h3 id="product-form-title">Add New Product</h3>
 
                     <input type="hidden" id="product-id">
 
                     <div class="form-grid">
+
                         <label>
                             Product Name
-                            <input type="text" id="product-name" required>
+                            <input type="text" id="product-name"
+                                placeholder="Enter product name" required>
                         </label>
 
                         <label>
                             Price (ETB)
-                            <input type="number" id="product-price" min="0" step="0.01" required>
+                            <input type="number" id="product-price"
+                                min="0" step="0.01" required>
                         </label>
 
                         <label>
                             Category
                             <select id="product-category" required>
                                 <option value="">Select category</option>
-                                <option value="Produce">Produce</option>
-                                <option value="Dairy">Dairy</option>
-                                <option value="Bakery">Bakery</option>
-                                <option value="Beverages">Beverages</option>
-                                <option value="Snacks">Snacks</option>
-                                <option value="Household">Household</option>
-                                <option value="Electronics">Electronics</option>
-                                <option value="Shoes">Shoes</option>
-                                <option value="Student Materials">Student Materials</option>
-                                <option value="Baby & Kids Materials">Baby & Kids Materials</option>
-                                <option value="Fruits & Vegetables">Fruits & Vegetables</option>
-                                <option value="Meat & Fish">Meat & Fish</option>
-                                <option value="Grains & Pantry">Grains & Pantry</option>
-                                <option value="Drinks">Drinks</option>
-                                <option value="Skincare">Skincare</option>
-                                <option value="Makeup">Makeup</option>
-                                <option value="Holiday Deals">Holiday Deals</option>
-                                <option value="Sports & Fitness">Sports & Fitness</option>
-                                <option value="Health & Pharmacy">Health & Pharmacy</option>
-                                <option value="Garden & Outdoor">Garden & Outdoor</option>
-                                <option value="Automotive & Car Care">Automotive & Car Care</option>
-                                <option value="jewelry">jewelry</option>
-                                <option value="Clothing">Clothing</option>
-                                <option value="Furniture & Home Decor">Furniture & Home Decor</option>
-                                <option value="Home & Kitchen">Home & Kitchen</option>
-                                <option value="Pets supplies">Pets supplies</option>
-                                <option value="Toys & Games">Toys & Games</option>
-                                <option value="Smart Home">Smart Home</option>
-                                <option value="K-Cute collection">K-Cute Collection</option>
-                                <option value="Other">Other</option>
+                                <option>Produce</option>
+                                <option>Dairy</option>
+                                <option>Bakery</option>
+                                <option>Beverages</option>
+                                <option>Snacks</option>
+                                <option>Household</option>
+                                <option>Electronics</option>
+                                <option>Shoes</option>
+                                <option>Student Materials</option>
+                                <option>Baby & Kids Materials</option>
+                                <option>Fruits & Vegetables</option>
+                                <option>Meat & Fish</option>
+                                <option>Grains & Pantry</option>
+                                <option>Drinks</option>
+                                <option>Skincare</option>
+                                <option>Makeup</option>
+                                <option>Holiday Deals</option>
+                                <option>Sports & Fitness</option>
+                                <option>Health & Pharmacy</option>
+                                <option>Garden & Outdoor</option>
+                                <option>Automotive & Car Care</option>
+                                <option>Jewelry</option>
+                                <option>Clothing</option>
+                                <option>Furniture & Home Decor</option>
+                                <option>Home & Kitchen</option>
+                                <option>Pet Supplies</option>
+                                <option>Toys & Games</option>
+                                <option>Smart Home</option>
+                                <option>K-Cute Collection</option>
+                                <option>Other</option>
                             </select>
                         </label>
 
                         <label>
                             Stock Quantity
-                            <input type="number" id="product-stock" min="0" required>
+                            <input type="number" id="product-stock"
+                                min="0" step="1" required>
                         </label>
 
                         <label class="full-width">
                             Image Path
-                            <input type="text" id="product-image" placeholder="img/banana.jpeg">
+                            <input type="text" id="product-image"
+                                placeholder="img/banana.jpeg">
                         </label>
+
                     </div>
 
                     <div class="form-actions">
-                        <button type="submit" class="primary-btn">Save Product</button>
-                        <button type="button" class="secondary-btn" id="cancel-product-btn">Cancel</button>
+                        <button type="submit" class="primary-btn">
+                            Save Product
+                        </button>
+
+                        <button type="button" class="secondary-btn"
+                            id="cancel-product-btn">
+                            Cancel
+                        </button>
                     </div>
+
                 </form>
 
-                <input type="search" id="product-search" class="search-input"
-                    placeholder="Search products...">
+                <input type="search" id="product-search"
+                    class="search-input"
+                    placeholder="Search products by name or category...">
 
                 <div class="table-container">
                     <table>
@@ -184,9 +202,11 @@
                         <tbody id="product-list"></tbody>
                     </table>
                 </div>
+
             </div>
         </section>
 
+        <!-- ORDERS -->
         <section class="page" id="orders">
             <h2>Order Management</h2>
             <p class="subtitle">View customer orders and update their status.</p>
@@ -220,7 +240,7 @@
                                 <th>Phone</th>
                                 <th>Address</th>
                                 <th>Products</th>
-                                <th>Amount (ETB)</th>
+                                <th>Amount</th>
                                 <th>Date</th>
                                 <th>Status</th>
                             </tr>
@@ -231,7 +251,7 @@
             </div>
         </section>
 
-       
+        <!-- INVENTORY -->
         <section class="page" id="inventory">
             <h2>Inventory Management</h2>
             <p class="subtitle">Monitor product quantities and stock levels.</p>
@@ -253,7 +273,7 @@
             </div>
         </section>
 
-
+        <!-- CUSTOMERS -->
         <section class="page" id="customers">
             <h2>Customer Management</h2>
             <p class="subtitle">View customers who have placed orders.</p>
@@ -262,12 +282,13 @@
                 <div class="table-container">
                     <table>
                         <thead>
-                            <tr>
-                                <th>Customer Name</th>
-                                <th>Phone</th>
-                                <th>Address</th>
-                                <th>Total Orders</th>
-                            </tr>
+                           <tr>
+    <th>Customer Name</th>
+    <th>Phone</th>
+    <th>Address</th>
+    <th>Total Orders</th>
+    <th>Actions</th>
+</tr>
                         </thead>
                         <tbody id="customer-list"></tbody>
                     </table>
@@ -275,12 +296,14 @@
             </div>
         </section>
 
+        <!-- PROMOTIONS -->
         <section class="page" id="promotions">
             <h2>Promotions and Discounts</h2>
             <p class="subtitle">Manage promotional offers for customers.</p>
 
             <div class="panel">
                 <h3>Available Promotion</h3>
+
                 <div class="promotion-card">
                     <h3>FRESH10</h3>
                     <p>10% discount on the first order over ETB 300.</p>
@@ -289,7 +312,7 @@
             </div>
         </section>
 
-
+        <!-- REPORTS -->
         <section class="page" id="reports">
             <h2>Sales Reports</h2>
             <p class="subtitle">Review your supermarket sales performance.</p>
@@ -299,6 +322,7 @@
                     <p>Total Revenue</p>
                     <h3 id="report-sales">ETB 0.00</h3>
                 </div>
+
                 <div class="stat-card">
                     <p>Number of Orders</p>
                     <h3 id="report-orders">0</h3>
@@ -307,10 +331,13 @@
 
             <div class="panel">
                 <h3>Report Information</h3>
-                <p id="report-message">Sales information will appear here when orders are placed.</p>
+                <p id="report-message">
+                    Sales information will appear here when orders are placed.
+                </p>
             </div>
         </section>
 
+        <!-- SETTINGS -->
         <section class="page" id="settings">
             <h2>Settings</h2>
             <p class="subtitle">Basic administrator settings.</p>
@@ -320,7 +347,9 @@
                 <p>System: FreshGulit Online Supermarket Management System</p>
                 <p>Role: Administrator</p>
                 <p>Currency: Ethiopian Birr (ETB)</p>
-                <button class="logout-btn settings-logout" id="settings-logout-btn">
+
+                <button class="logout-btn settings-logout"
+                    id="settings-logout-btn">
                     Log Out
                 </button>
             </div>
