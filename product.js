@@ -489,10 +489,11 @@ var defaultProducts = [
 {name:"Coolant Fluid",price:480,category:"Automotive",image:"img/coolant.jpeg"},
 {name:"Brake Fluid",price:420,category:"Automotive",image:"img/brake-fluid.jpeg"},
 {name:"Car Cover",price:1700,category:"Automotive",image:"img/car-cover.jpeg"},
-{name:"License Plate Frame",price:250,category:"Automotive",image:"img/plate-frame.jpeg"}    
+{name:"License Plate Frame",price:250,category:"Automotive",image:"img/plate-frame.jpeg"},  
+
+   { name: "Classic Leather Tote Bag", category: "bag", price: 2400, image: "images/tote-bag.jpg" },
 
     
-];
 
 var productList = document.getElementById("product-list");
 var categoryButtons = document.querySelectorAll(".category-btn");
