@@ -494,6 +494,8 @@ var defaultProducts = [
    { name: "Classic Leather Tote Bag", category: "bag", price: 2400, image: "images/tote-bag.jpg" },
 { name: "Canvas Everyday Backpack", category: "bag", price: 1850, image: "images/backpack.jpg" },
 { name: "Laptop Messenger Bag", category: "bag", price: 2900, image: "images/messenger-bag.jpg" },
+{ name: "Mini Crossbody Bag", category: "bag", price: 1350, image: "images/crossbody-bag.jpg" },
+{ name: "Sports Duffel Gym Bag", category: "bag", price: 2100, image: "images/duffel-bag.jpg" },
 
     
 
