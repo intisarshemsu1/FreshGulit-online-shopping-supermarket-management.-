@@ -345,6 +345,16 @@ var defaultProducts = [
 {name:"Women's High-Waist Jeans", price:1350, category:"Women's Clothing", sizes:["26","28","30","32","34"], colors:["Light Blue","Dark Blue","Black"], image:"img/womens-jeans.jpeg"},
 {name:"Women's Knit Sweater", price:1100, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Cream","Beige","Pink","Black"], image:"img/womens-sweater.jpeg"},
 {name:"Women's Blouse", price:800, category:"Women's Clothing", sizes:["XS","S","M","L"], colors:["White","Black","Maroon","Mint"], image:"img/womens-blouse.jpeg"},
+{name:"Women's Trench Coat", price:2800, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Beige","Black","Olive"], image:"img/womens-trench-coat.jpeg"},
+{name:"Women's Midi Skirt", price:950, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Navy","Burgundy","Beige"], image:"img/womens-midi-skirt.jpeg"},
+{name:"Women's Cardigan", price:1050, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Cream","Gray","Black","Dusty Rose"], image:"img/womens-cardigan.jpeg"},
+{name:"Women's Linen Shirt", price:850, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["White","Sky Blue","Sand","Olive"], image:"img/womens-linen-shirt.jpeg"},
+{name:"Women's Palazzo Trousers", price:1250, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Cream","Brown","Navy"], image:"img/womens-palazzo.jpeg"},
+{name:"Women's Denim Jacket", price:2100, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Light Blue","Blue","White","Black"], image:"img/womens-denim-jacket.jpeg"},
+{name:"Women's Satin Cami Top", price:650, category:"Women's Clothing", sizes:["XS","S","M","L"], colors:["Champagne","Black","Emerald","Red"], image:"img/womens-satin-top.jpeg"},
+{name:"Women's Tailored Blazer", price:2650, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Beige","Navy"], image:"img/womens-blazer.jpeg"},
+{name:"Women's Active Leggings", price:750, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Charcoal","Plum","Navy"], image:"img/womens-leggings.jpeg"},
+{name:"Women's Crossbody Bag", price:1150, category:"Women's Clothing", sizes:["One Size"], colors:["Tan","Black","Brown","Burgundy"], image:"img/womens-bag.jpeg"},
 
 
 {name:"Kids' Graphic T-Shirt", price:300, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Blue","Red","Yellow","White"], image:"img/kids-tshirt.jpeg"},
