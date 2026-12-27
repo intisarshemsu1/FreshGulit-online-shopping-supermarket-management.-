@@ -1338,7 +1338,7 @@ window.addEventListener("pageshow", function() {
 
         var category = activeButton
             ? activeButton.dataset.category
-             var clothingItems = products.filter(isClothingProduct);
+             : "All";
 
         if (activeButton && activeButton.id === "clothing-btn") {
             showClothingProducts();
