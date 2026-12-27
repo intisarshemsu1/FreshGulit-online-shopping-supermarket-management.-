@@ -232,7 +232,9 @@
         function isInWishlist(name) {
             var list = getWishlist();
             return list.some(function (item) {
-                return (item.name  "").toLowerCase() === (name  "").toLowerCase();
+                return String(item.name || 
+                "").toLowerCase() === String(name ||
+                "").toLowerCase();                             
             });
         }
 
