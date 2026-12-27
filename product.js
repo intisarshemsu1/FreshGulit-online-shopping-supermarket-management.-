@@ -607,7 +607,12 @@ function displayProducts(productArray) {
         button.textContent = "🛒 Add to Cart";
 
         button.addEventListener("click", function() {
-            addToCart(product, button);
+            if ((Array.isArray(product.sizes) && product.sizes.length) ||
+                (Array.isArray(product.colors) && product.colors.length)) {
+                openVariantModal(product, button);
+            } else {
+                addToCart(product, button);
+            }
         });
 
         card.appendChild(imageContainer);
