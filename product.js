@@ -1056,22 +1056,9 @@ document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
 
   
   document.getElementById("confirm-variant-btn")?.addEventListener("click", () => {
-    const productName = document.getElementById("variant-product-name")?.textContent || "Product";
-    const item = {
-      name: productName,
-      size: selectedVariants.size,
-      color: selectedVariants.color
-    };
-
-    if (typeof addToCart === "function") {
-      addToCart(item);
-    } else {
-      const cart = JSON.parse(localStorage.getItem("freshgulitCart") || "[]");
-      cart.push(item);
-      localStorage.setItem("freshgulitCart", JSON.stringify(cart));
-    }
-
-    if (modal) modal.hidden = true;
+    if (!selectedProduct) return;
+    addToCart(selectedProduct, selectedButton, selectedVariants);
+if (modal) modal.hidden = true;
   });
 });
 
