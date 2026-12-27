@@ -307,4 +307,62 @@ footer {
         padding: 10px;
     }
 }
+.variant-modal[hidden] {
+  display: none;
+}
+
+.variant-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.variant-modal-card {
+  width: min(92vw, 400px);
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.variant-group {
+  margin-bottom: 12px;
+}
+
+.variant-options {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.option-btn {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.option-btn.active {
+  border-color: #14532d;
+  background: #14532d;
+  color: #fff;
+}
+
+.swatch-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+.swatch-btn.active {
+  outline: 2px solid #14532d;
+  outline-offset: 2px;
+}
 
