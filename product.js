@@ -935,7 +935,8 @@ document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
 
      group.querySelectorAll("button").forEach((option) => option.classList.remove("active"));
       btn.classList.add("active");
-      selectedVariants[type] = btn.dataset.value;
+      selectedVariants[group.dataset.group] = btn.dataset.value;
+
 
       if (type === "size") {
         const label = document.getElementById("selectedSize");
