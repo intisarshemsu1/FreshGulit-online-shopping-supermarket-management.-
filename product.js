@@ -361,7 +361,17 @@ var defaultProducts = [
 {name:"Kids' Denim Overalls", price:850, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Light Blue","Dark Blue"], image:"img/kids-overalls.jpeg"},
 {name:"Kids' Fleece Hoodie", price:650, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Pink","Blue","Gray","Black"], image:"img/kids-hoodie.jpeg"},
 {name:"Kids' Party Dress", price:950, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Pink","Purple","White","Red"], image:"img/kids-dress.jpeg"},
-
+{name:"Kids' Jogger Set", price:780, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Navy","Gray","Red","Black"], image:"img/kids-jogger-set.jpeg"},
+{name:"Kids' Polo Shirt", price:420, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["White","Navy","Sky Blue","Green"], image:"img/kids-polo.jpeg"},
+{name:"Kids' Puffer Jacket", price:1650, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Blue","Red","Black","Pink"], image:"img/kids-puffer-jacket.jpeg"},
+{name:"Kids' Cargo Shorts", price:520, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Olive","Beige","Gray","Navy"], image:"img/kids-cargo-shorts.jpeg"},
+{name:"Kids' Cardigan Sweater", price:680, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Cream","Pink","Lavender","Navy"], image:"img/kids-cardigan.jpeg"},
+{name:"Kids' Cotton Leggings", price:380, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Black","Charcoal","Pink","Purple"], image:"img/kids-leggings.jpeg"},
+{name:"Kids' Raincoat", price:750, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Yellow","Blue","Pink"], image:"img/kids-raincoat.jpeg"},
+{name:"Kids' School Shirt", price:460, category:"Kids' Clothing", sizes:["6-7Y","8-9Y","10-12Y","12-14Y"], colors:["White","Light Blue"], image:"img/kids-school-shirt.jpeg"},
+{name:"Kids' Denim Skirt", price:620, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Blue","Light Blue","Black"], image:"img/kids-denim-skirt.jpeg"},
+{name:"Kids' Baseball Cap", price:280, category:"Kids' Clothing", sizes:["One Size"], colors:["Red","Blue","Yellow","Black"], image:"img/kids-cap.jpeg"},
+    
 {name:"Modern Fabric Sofa", price:18500, category:"Furniture & Home Decor", image:"img/modern-sofa.jpeg"},
 {name:"Round Coffee Table", price:5400, category:"Furniture & Home Decor", image:"img/coffee-table.jpeg"},
 {name:"TV Stand Console", price:7800, category:"Furniture & Home Decor", image:"img/tv-stand.jpeg"},
