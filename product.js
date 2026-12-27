@@ -540,7 +540,6 @@ var selectedProduct = null;
 var selectedButton = null;
 var selectedVariants = {};
 
-
 function normalizeCategory(category) {
     var value = String(category || "").trim().toLowerCase();
 
@@ -571,8 +570,6 @@ function isShoeProduct(product) {
         name.includes("flats");
 }
 
-
-
 function loadProducts() {
     var allProducts = defaultProducts.slice();
 
@@ -601,7 +598,9 @@ function loadProducts() {
                 }
 
                 var existingIndex = allProducts.findIndex(function(p) {
-                    return p.name.toLowerCase() === product.name.toLowerCase();
+                    return p.name.toLowerCase() === product.name.toLowerCase() &&
+                        normalizeCategory(p.category) ===
+                        normalizeCategory(product.category);
                 });
 
                 if (existingIndex !== -1) {
@@ -627,7 +626,6 @@ function loadProducts() {
 }
 
 var products = loadProducts();
-
 
 function getCart() {
     try {
@@ -707,8 +705,6 @@ function addToCart(product, button, variants) {
     console.log("Product added to cart:", product.name);
 }
 
-
-
 function populateOptions(group, values, type) {
     if (!group) return;
 
@@ -724,7 +720,10 @@ function populateOptions(group, values, type) {
     group.hidden = availableValues.length === 0;
     options.innerHTML = "";
 
-    if (availableValues.length === 0) return;
+    if (availableValues.length === 0) {
+        delete selectedVariants[type];
+        return;
+    }
 
     selectedVariants[type] = availableValues[0];
 
@@ -762,7 +761,8 @@ function populateOptions(group, values, type) {
                 orange: "#ffa500"
             };
 
-            var color = swatchColors[value.toLowerCase()] || value.toLowerCase();
+            var color = swatchColors[value.toLowerCase()] ||
+                value.toLowerCase();
 
             button.style.setProperty("--swatch", color);
             button.setAttribute("aria-label", value);
@@ -789,30 +789,35 @@ function openVariantModal(product, button) {
 
     if (productName) {
         productName.textContent = product.name;
-   
-    var shoeGroup = document.getElementById("shoeSizeGroup");
-
-    if (shoeGroup) {
-        shoeGroup.style.display = isShoeProduct(product) ? "" : "none";
     }
 
-
+    var shoeGroup = document.getElementById("shoeSizeGroup");
     var shoeOptions = document.getElementById("shoeSizeOptions");
+    var isShoe = isShoeProduct(product);
 
-    if (shoeOptions) {
+    if (shoeGroup) {
+        shoeGroup.style.display = isShoe ? "" : "none";
+    }
+
+    if (shoeOptions && isShoe) {
         var shoeButtons = shoeOptions.querySelectorAll(".option-btn");
 
         shoeButtons.forEach(function(btn, index) {
             btn.classList.toggle("active", index === 0);
         });
 
-        var selectedShoeSize = document.getElementById("selectedShoeSize");
+        var selectedShoeSize =
+            document.getElementById("selectedShoeSize");
 
         if (selectedShoeSize && shoeButtons.length > 0) {
-            selectedShoeSize.textContent = shoeButtons[0].dataset.value;
+            selectedShoeSize.textContent =
+                shoeButtons[0].dataset.value ||
+                shoeButtons[0].textContent.trim();
+
+            selectedVariants.size =
+                selectedShoeSize.textContent;
         }
     }
-
 
     modal.querySelectorAll(".variant-group").forEach(function(group) {
         var type = group.dataset.group;
@@ -829,8 +834,6 @@ function openVariantModal(product, button) {
     modal.hidden = false;
 }
 
-
-
 function displayProducts(productArray) {
     if (!productList) {
         console.error("Product list element was not found.");
@@ -840,12 +843,14 @@ function displayProducts(productArray) {
     productList.innerHTML = "";
 
     if (productCount) {
-        productCount.textContent = productArray.length + " products found";
+        productCount.textContent =
+            productArray.length + " products found";
     }
 
     if (noProducts) {
         noProducts.hidden = productArray.length !== 0;
-        noProducts.textContent = "😔 No products found. Try another search.";
+        noProducts.textContent =
+            "😔 No products found. Try another search.";
     }
 
     productArray.forEach(function(product) {
@@ -905,8 +910,6 @@ function displayProducts(productArray) {
     });
 }
 
-
-
 function filterCategory(category) {
     if (searchInput) {
         searchInput.value = "";
@@ -939,7 +942,8 @@ function filterCategory(category) {
         });
 
         if (categoryTitle) {
-            categoryTitle.textContent = String(category).trim() + " Products";
+            categoryTitle.textContent =
+                String(category).trim() + " Products";
         }
     }
 
@@ -952,7 +956,6 @@ function filterCategory(category) {
         );
     });
 }
-
 
 function showClothingProducts() {
     var clothingItems = products.filter(function(product) {
@@ -981,7 +984,6 @@ function showClothingProducts() {
     });
 }
 
-
 document.addEventListener("click", function(event) {
     var button = event.target.closest(".category-btn[data-category]");
 
@@ -1005,7 +1007,6 @@ document.addEventListener("click", function(event) {
 
     filterCategory(button.dataset.category);
 });
-
 
 function searchProducts() {
     if (!searchInput) return;
@@ -1070,7 +1071,6 @@ document.addEventListener("DOMContentLoaded", function() {
         return;
     }
 
-    
     modal.querySelectorAll(".variant-group").forEach(function(group) {
         group.addEventListener("click", function(event) {
             var button = event.target.closest("button");
@@ -1096,7 +1096,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-   
     var shoeOptions = document.getElementById("shoeSizeOptions");
 
     if (shoeOptions) {
@@ -1105,21 +1104,23 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (!button) return;
 
-            shoeOptions.querySelectorAll(".option-btn").forEach(function(option) {
-                option.classList.remove("active");
-            });
+            shoeOptions.querySelectorAll(".option-btn").forEach(
+                function(option) {
+                    option.classList.remove("active");
+                }
+            );
 
             button.classList.add("active");
 
             var label = document.getElementById("selectedShoeSize");
 
             if (label) {
-                label.textContent = button.dataset.value;
+                label.textContent =
+                    button.dataset.value || button.textContent.trim();
             }
         });
     }
 
-    
     var closeButton = document.getElementById("close-variant-btn");
 
     if (closeButton) {
@@ -1136,7 +1137,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    
     var confirmButton = document.getElementById("confirm-variant-btn");
 
     if (confirmButton) {
@@ -1146,20 +1146,24 @@ document.addEventListener("DOMContentLoaded", function() {
             var shoeGroup = document.getElementById("shoeSizeGroup");
 
             if (shoeGroup && shoeGroup.style.display !== "none") {
-                var shoeSize = document.getElementById("selectedShoeSize");
+                var shoeSize =
+                    document.getElementById("selectedShoeSize");
 
                 if (shoeSize && shoeSize.textContent.trim()) {
                     selectedVariants.size = shoeSize.textContent.trim();
                 }
             }
 
-            addToCart(selectedProduct, selectedButton, selectedVariants);
+            addToCart(
+                selectedProduct,
+                selectedButton,
+                selectedVariants
+            );
 
             modal.hidden = true;
         });
     }
 });
-
 
 updateCartCount();
 
@@ -1206,8 +1210,6 @@ if (savedSearch && searchInput) {
     filterCategory("All");
 }
 
-
-
 window.addEventListener("pageshow", function() {
     products = loadProducts();
     updateCartCount();
@@ -1215,7 +1217,8 @@ window.addEventListener("pageshow", function() {
     if (searchInput && searchInput.value.trim() !== "") {
         searchProducts();
     } else {
-        var activeButton = document.querySelector(".category-btn.active");
+        var activeButton =
+            document.querySelector(".category-btn.active");
 
         var category = activeButton
             ? activeButton.dataset.category
@@ -1230,3 +1233,4 @@ window.addEventListener("pageshow", function() {
 });
 
 console.log("FreshGulit Product Shop Loaded Successfully!");
+
