@@ -704,10 +704,11 @@ function filterCategory(category) {
     if (searchInput) {
         searchInput.value = "";
     }
+ var selectedCategory = String(category || "").trim().toLowerCase();
 
     var clothingBtn = document.getElementById("clothing-btn");
     var clothingSubmenu = document.getElementById("clothing-submenu");
-    if (clothingSubmenu && category.toLowerCase() !== "clothing") {
+  if (clothingSubmenu && selectedCategory !== "clothing") {
         clothingSubmenu.hidden = true;
         if (clothingBtn) {
             clothingBtn.setAttribute("aria-expanded", "false");
@@ -716,7 +717,7 @@ function filterCategory(category) {
 
     var filteredProducts;
 
-    if (category.toLowerCase() === "all") {
+    if (selectedCategory === "all") {
         filteredProducts = products;
 
         if (categoryTitle) {
@@ -728,7 +729,7 @@ function filterCategory(category) {
         });
 
         if (categoryTitle) {
-            categoryTitle.textContent = category + " Products";
+               categoryTitle.textContent = String(category).trim() + " Products";
         }
     }
 
@@ -737,16 +738,19 @@ function filterCategory(category) {
     categoryButtons.forEach(function(button) {
         button.classList.toggle(
             "active",
-            button.dataset.category.toLowerCase() === category.toLowerCase()
+            String(button.dataset.category || "").trim().toLowerCase() === selectedCategory
         );
     });
 }
 
-categoryButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-        filterCategory(this.dataset.category);
+var categoryContainer = document.querySelector(".category-buttons");
+if (categoryContainer) {
+    categoryContainer.addEventListener("click", function(event) {
+        var button = event.target.closest(".category-btn[data-category]");
+        if (!button || !categoryContainer.contains(button)) return;
+        filterCategory(button.dataset.category);
     });
-});
+}
 function searchProducts() {
     if (!searchInput) return;
 
