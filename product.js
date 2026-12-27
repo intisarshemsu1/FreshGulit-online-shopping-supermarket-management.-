@@ -1036,14 +1036,9 @@ document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
      group.querySelectorAll("button").forEach((option) => option.classList.remove("active"));
       btn.classList.add("active");
       selectedVariants[group.dataset.group] = btn.dataset.value;
-
-
-      if (type === "size") {
-        const label = document.getElementById("selectedSize");
-        if (label) label.textContent = btn.dataset.value;
-      }
-      if (type === "color") {
-        const label = document.getElementById("selectedColor");
+           const label = document.getElementById(
+        group.dataset.group === "size" ? "selectedSize" : "selectedColor"
+      );
         if (label) label.textContent = btn.dataset.value;
       }
     });
