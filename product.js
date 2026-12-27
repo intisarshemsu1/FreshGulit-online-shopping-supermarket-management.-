@@ -891,12 +891,7 @@ products.forEach(function(product) {
 })();
 document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("variant-modal");
-  const selectedVariants = { size: "M", color: "Black" };
-
-  // Toggle active size / color buttons inside #variant-modal
-  document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
-    const type = group.dataset.group; // "size" or "color"
-    const buttons = group.querySelectorAll("button");
+  
 
     group.addEventListener("click", (event) => {
       const btn = event.target.closest("button");
