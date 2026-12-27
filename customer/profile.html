@@ -16,6 +16,7 @@ body { background: #f4f6fa; font-family: Arial, sans-serif; margin: 0; color: #2
 .topbar nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .topbar nav a { color: white; text-decoration: none; font-weight: bold; font-size: 14px; }
 .logout-link { background: #b51f32; padding: 8px 14px; border-radius: 6px; }
+.signin-link { background: #ffd54f; color: #174b32 !important; padding: 8px 14px; border-radius: 6px; }
 .account-wrap { max-width: 1000px; margin: 30px auto; padding: 0 20px 40px; }
 .account-card {
     background: white; border: 1px solid #dceade; border-radius: 12px;
@@ -33,8 +34,15 @@ table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 th { background: #176b45; color: white; padding: 11px; text-align: left; font-size: 14px; }
 td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-.btn-green { display: inline-block; background: #176b45; color: white; padding: 11px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px; }
-.btn-blue { display: inline-block; background: #315fba; color: white; padding: 11px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px; }
+.btn-green { display: inline-block; background: #176b45; color: white; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px; }
+.btn-blue { display: inline-block; background: #315fba; color: white; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px; }
+.btn-dark { display: inline-block; background: #333; color: white; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px; }
+.guest-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: #e7f3eb; color: #176b45; font-size: 46px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 15px;
+}
 @media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -47,7 +55,8 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
         <a href="../product.html">Shop</a>
         <a href="wishlist.html">❤️ Wishlist</a>
         <a href="cart.html">🛒 Cart</a>
-        <a href="login.html?logout=1" class="logout-link"
+        <a id="signin-link" href="login.html" class="signin-link" style="display:none;">Sign In</a>
+        <a id="logout-link" href="login.html?logout=1" class="logout-link" style="display:none;"
            onclick="try{localStorage.removeItem('freshGulitCustomer');sessionStorage.removeItem('freshGulitCustomerLoggedIn');}catch(e){}">
            Logout
         </a>
@@ -55,65 +64,81 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
 </div>
 
 <div class="account-wrap">
-
-    <div class="account-card">
-        <h3>Customer Information</h3>
-        <p class="info-line"><strong>Name:</strong> <span id="c-name">—</span></p>
-        <p class="info-line"><strong>Email:</strong> <span id="c-email">—</span></p>
-        <p class="info-line"><strong>Phone:</strong> <span id="c-phone">—</span></p>
-        <p class="info-line"><strong>Address:</strong> <span id="c-address">—</span></p>
-        <p class="info-line"><strong>Account Status:</strong> Active Customer</p>
-        <p class="info-line"><strong>Total Orders:</strong> <span id="c-total-orders">0</span></p>
-        <p class="info-line"><strong>Total Spent:</strong> <span id="c-total-spent">0.00 ETB</span></p>
-    </div>
-<div class="account-card">
-        <h3>Update My Information</h3>
-        <form id="update-form">
-            <div class="form-grid">
-                <div>
-                    <label for="u-name">Full Name</label>
-                    <input type="text" id="u-name" required>
-                </div>
-                <div>
-                    <label for="u-email">Email Address</label>
-                    <input type="email" id="u-email" required>
-                </div>
-                <div>
-                    <label for="u-phone">Phone Number</label>
-                    <input type="tel" id="u-phone" required>
-                </div>
-                <div>
-                    <label for="u-address">Address</label>
-                    <input type="text" id="u-address" required>
-                </div>
-            </div>
-            <button type="submit" class="save-btn">Save Changes</button>
-            <p id="save-msg"></p>
-        </form>
-    </div>
-
-    <div class="account-card">
-        <h3>📦 My Order History</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Date</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="orders-body">
-                <tr>
-                    <td colspan="4" style="text-align:center; color:#777;">No orders yet.</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div class="btn-row">
-            <a href="../product.html" class="btn-green">🛍️ Continue Shopping</a>
-            <a href="cart.html" class="btn-blue">🛒 View Cart</a>
+    <div id="guest-section" class="account-card" style="display:none; text-align:center;">
+<div class="guest-avatar">👤</div>
+        <h2 style="color:#176b45; margin-bottom:8px;">Guest Account</h2>
+        <p style="color:#555; font-size:15px; margin-bottom:22px;">
+            You are not signed in. Please sign in to view your customer information, update your details, and see your order history.
+        </p>
+        <div class="btn-row" style="justify-content:center;">
+            <a href="login.html" class="btn-green">🔑 Sign In</a>
+            <a href="login.html" class="btn-blue">📝 Create New Account</a>
+            <a href="../product.html" class="btn-dark">🛍️ Continue Shopping</a>
         </div>
+    </div>
+    <div id="member-section" style="display:none;">
+
+        <div class="account-card">
+            <h3>Customer Information</h3>
+            <p class="info-line"><strong>Name:</strong> <span id="c-name">—</span></p>
+            <p class="info-line"><strong>Email:</strong> <span id="c-email">—</span></p>
+            <p class="info-line"><strong>Phone:</strong> <span id="c-phone">—</span></p>
+            <p class="info-line"><strong>Address:</strong> <span id="c-address">—</span></p>
+            <p class="info-line"><strong>Account Status:</strong> Active Customer</p>
+            <p class="info-line"><strong>Total Orders:</strong> <span id="c-total-orders">0</span></p>
+            <p class="info-line"><strong>Total Spent:</strong> <span id="c-total-spent">0.00 ETB</span></p>
+        </div>
+
+        <div class="account-card">
+            <h3>Update My Information</h3>
+            <form id="update-form">
+                <div class="form-grid">
+                    <div>
+                        <label for="u-name">Full Name</label>
+                        <input type="text" id="u-name" required>
+                    </div>
+                    <div>
+                        <label for="u-email">Email Address</label>
+                        <input type="email" id="u-email" required>
+                    </div>
+                    <div>
+                        <label for="u-phone">Phone Number</label>
+                        <input type="tel" id="u-phone" required>
+                    </div>
+                    <div>
+                        <label for="u-address">Address</label>
+                        <input type="text" id="u-address" required>
+                    </div>
+                </div>
+                <button type="submit" class="save-btn">Save Changes</button>
+                <p id="save-msg"></p>
+            </form>
+        </div>
+
+        <div class="account-card">
+            <h3>📦 My Order History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body">
+                    <tr>
+                        <td colspan="4" style="text-align:center; color:#777;">No orders yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-row">
+                <a href="../product.html" class="btn-green">🛍️ Continue Shopping</a>
+                <a href="cart.html" class="btn-blue">🛒 View Cart</a>
+            </div>
+        </div>
+
     </div>
 
 </div>
@@ -123,7 +148,11 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
     var customer = null;
     var logged = false;
 
-    try { customer = JSON.parse(localStorage.getItem("freshGulitCustomer")); } catch (e) { customer = null; }
+    try {
+        customer = JSON.parse(localStorage.getItem("freshGulitCustomer"));
+    } catch (e) {
+        customer = null;
+    }
 
     try {
         if (sessionStorage.getItem("freshGulitCustomerLoggedIn") === "true") {
@@ -133,22 +162,40 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
 
     if (!logged) {
         if (customer) {
-            if (customer.loggedIn === true) { logged = true; }
+            if (customer.loggedIn === true) {
+                logged = true;
+            }
         }
     }
 
+    if (logged) {
+        if (!customer) {
+            logged = false;
+        }
+    }
+
+    if (logged) {
+        if (!customer.email) {
+            logged = false;
+        }
+    }
+var guestSection = document.getElementById("guest-section");
+    var memberSection = document.getElementById("member-section");
+    var signinLink = document.getElementById("signin-link");
+    var logoutLink = document.getElementById("logout-link");
+
     if (!logged) {
-        window.location.replace("login.html");
+        guestSection.style.display = "block";
+        memberSection.style.display = "none";
+        signinLink.style.display = "inline-block";
+        logoutLink.style.display = "none";
         return;
     }
-    if (!customer) {
-        window.location.replace("login.html");
-        return;
-    }
-    if (!customer.email) {
-        window.location.replace("login.html");
-        return;
-    }
+
+    guestSection.style.display = "none";
+    memberSection.style.display = "block";
+    signinLink.style.display = "none";
+    logoutLink.style.display = "inline-block";
 
     function safeStr(v) {
         if (v === undefined) { return ""; }
@@ -199,7 +246,8 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
         if (order.customerInfo) {
             oInfoPhone = safeStr(order.customerInfo.phone).trim();
         }
-var oEmail = safeStr(order.customerEmail).toLowerCase().trim();
+
+        var oEmail = safeStr(order.customerEmail).toLowerCase().trim();
         if (!oEmail) {
             oEmail = safeStr(order.email).toLowerCase().trim();
         }
@@ -246,8 +294,7 @@ var oEmail = safeStr(order.customerEmail).toLowerCase().trim();
         var myOrders = allOrders.filter(function (o) {
             return orderMatchesCustomer(o, customer);
         });
-
-        var totalSpent = 0;
+var totalSpent = 0;
         myOrders.forEach(function (o) {
             var st = safeStr(o.status).toLowerCase();
             if (st !== "cancelled") {
@@ -356,7 +403,7 @@ var oEmail = safeStr(order.customerEmail).toLowerCase().trim();
             list.forEach(function (item) {
                 if (!item) { return; }
                 var ie = safeStr(item.email).toLowerCase();
-                if (ie === oldCustomer.email.toLowerCase()) {
+if (ie === oldCustomer.email.toLowerCase()) {
                     item.name = customer.name;
                     item.email = customer.email;
                     item.phone = customer.phone;
