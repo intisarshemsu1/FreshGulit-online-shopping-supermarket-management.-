@@ -290,6 +290,46 @@ body {
     background: #124f34;
 }
 
+.order-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.order-modal[hidden] {
+    display: none;
+}
+
+.order-modal-card {
+    width: min(520px, 100%);
+    max-height: 85vh;
+    overflow: auto;
+    padding: 24px;
+    border-radius: 12px;
+    background: white;
+}
+
+.order-modal-card h2 {
+    margin: 0 0 18px;
+}
+
+.modal-close {
+    float: right;
+    margin-left: 12px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #176b45;
+    color: white;
+    cursor: pointer;
+}
+
+
 table {
     width: 100%;
     border-collapse: collapse;
