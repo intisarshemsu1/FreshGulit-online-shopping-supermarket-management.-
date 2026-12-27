@@ -53,6 +53,41 @@
             margin: 8px 0;
             color: #444;
         }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .form-grid label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #263248;
+        }
+        .form-grid input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cfd8dc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .save-btn {
+            margin-top: 16px;
+            background: #176b45;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .save-msg {
+            margin-left: 12px;
+            font-weight: bold;
+            color: #176b45;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
@@ -96,6 +131,9 @@
             font-weight: bold;
             font-size: 14px;
         }
+        @media (max-width: 650px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -104,7 +142,7 @@
         <div style="font-size:22px; font-weight:bold;">FreshGulit 🎄</div>
         <div>
             <a href="../index.html">Home</a>
-            <a href="../product.html">Shop</a>
+<a href="../product.html">Shop</a>
             <a href="cart.html">Cart</a>
             <a href="login.html?logout=1" class="logout-link"
                onclick="try{localStorage.removeItem('freshGulitCustomer');sessionStorage.removeItem('freshGulitCustomerLoggedIn');}catch(e){}">
@@ -115,21 +153,48 @@
 
     <div class="account-wrap">
         <h2 style="color:#176b45; margin-bottom:20px;" id="welcome-heading">👤 My Account</h2>
-
         <div class="account-card" id="customer-info">
             <h3>Customer Information</h3>
             <p><strong>Name:</strong> <span id="c-name">—</span></p>
             <p><strong>Email:</strong> <span id="c-email">—</span></p>
             <p><strong>Phone:</strong> <span id="c-phone">—</span></p>
             <p><strong>Address:</strong> <span id="c-address">—</span></p>
+            <p><strong>Account Status:</strong> <span id="c-status">Active Customer</span></p>
+            <p><strong>Total Orders:</strong> <span id="c-order-count">0</span></p>
+            <p><strong>Total Spent:</strong> <span id="c-total-spent">0.00 ETB</span></p>
+
+            <hr style="border:none; border-top:1px solid #e5e7eb; margin:18px 0;">
+            <h3>Update My Information</h3>
+
+            <div class="form-grid">
+                <div>
+                    <label for="edit-name">Full Name</label>
+                    <input type="text" id="edit-name">
+                </div>
+                <div>
+                    <label for="edit-email">Email Address</label>
+                    <input type="email" id="edit-email" disabled>
+                </div>
+                <div>
+                    <label for="edit-phone">Phone Number</label>
+                    <input type="tel" id="edit-phone">
+                </div>
+                <div>
+                    <label for="edit-address">Address</label>
+                    <input type="text" id="edit-address">
+                </div>
+            </div>
+
+            <button type="button" class="save-btn" id="save-profile-btn">Save Changes</button>
+            <span class="save-msg" id="save-profile-msg"></span>
         </div>
 
+        <!-- Order History -->
         <div class="account-card">
             <h3>📦 My Order History</h3>
             <table>
                 <thead>
-
-<tr>
+                    <tr>
                         <th>Order ID</th>
                         <th>Date</th>
                         <th>Total</th>
@@ -166,32 +231,47 @@
             return;
         }
 
-        document.getElementById("welcome-heading").textContent = "👤 Welcome, " + (customer.name || "Customer");
-        document.getElementById("c-name").textContent = customer.name || "Customer";
-        document.getElementById("c-email").textContent = customer.email || "—";
-        document.getElementById("c-phone").textContent = customer.phone || "—";
-        document.getElementById("c-address").textContent = customer.address || "—";
+        function renderProfile(data) {
+            document.getElementById("welcome-heading").textContent = "👤 Welcome, " + (data.name || "Customer");
+            document.getElementById("c-name").textContent = data.name || "—";
+            document.getElementById("c-email").textContent = data.email || "—";
+            document.getElementById("c-phone").textContent = data.phone || "—";
+            document.getElementById("c-address").textContent = data.address || "—";
 
+document.getElementById("edit-name").value = data.name || "";
+            document.getElementById("edit-email").value = data.email || "";
+            document.getElementById("edit-phone").value = data.phone || "";
+            document.getElementById("edit-address").value = data.address || "";
+        }
+
+        renderProfile(customer);
         var orders = [];
         try {
             var parsed = JSON.parse(localStorage.getItem("freshGulitOrders"));
             if (Array.isArray(parsed)) orders = parsed;
         } catch (e) {}
 
-      
         var myOrders = orders.filter(function (o) {
-            var cname = typeof o.customer === "string" ? o.customer : (o.customer && o.customer.name) || "";
+            var cname = typeof o.customer === "string"
+                ? o.customer
+                : (o.customer && o.customer.name) || "";
             return cname.toLowerCase() === (customer.name || "").toLowerCase();
         });
 
+        var totalSpent = 0;
         var tbody = document.getElementById("orders-body");
+
         if (myOrders.length > 0) {
             var html = "";
             myOrders.slice().reverse().forEach(function (o) {
                 var id = o.id || "—";
-                var date = (o.date  "").slice(0, 10)  "—";
-                var total = Number(o.total  o.amount  0).toFixed(2) + " ETB";
+                var rawDate = o.date || "";
+                var date = rawDate ? String(rawDate).slice(0, 10) : "—";
+                var amount = Number(o.total  o.amount  0);
+                totalSpent += amount;
+                var total = amount.toFixed(2) + " ETB";
                 var status = o.status || "Pending";
+
                 html += "<tr>" +
                             "<td>#" + id + "</td>" +
                             "<td>" + date + "</td>" +
@@ -201,6 +281,43 @@
             });
             tbody.innerHTML = html;
         }
+
+        document.getElementById("c-order-count").textContent = myOrders.length;
+        document.getElementById("c-total-spent").textContent = totalSpent.toFixed(2) + " ETB";
+        document.getElementById("save-profile-btn").addEventListener("click", function () {
+            var newName = document.getElementById("edit-name").value.trim();
+            var newPhone = document.getElementById("edit-phone").value.trim();
+            var newAddress = document.getElementById("edit-address").value.trim();
+            var msg = document.getElementById("save-profile-msg");
+
+            if (!newName) {
+                msg.style.color = "#b51f32";
+                msg.textContent = "Name cannot be empty.";
+                return;
+            }
+
+            customer.name = newName;
+            customer.phone = newPhone;
+            customer.address = newAddress;
+            customer.loggedIn = true;
+
+            localStorage.setItem("freshGulitCustomer", JSON.stringify(customer));
+            try {
+                var list = JSON.parse(localStorage.getItem("freshGulitCustomers")) || [];
+                list.forEach(function (c) {
+                    if (c.email && customer.email && c.email.toLowerCase() === customer.email.toLowerCase()) {
+                        c.name = newName;
+                        c.phone = newPhone;
+                        c.address = newAddress;
+                    }
+                });
+                localStorage.setItem("freshGulitCustomers", JSON.stringify(list));
+            } catch (e) {}
+
+            renderProfile(customer);
+            msg.style.color = "#176b45";
+            msg.textContent = "Profile updated successfully!";
+        });
     })();
     </script>
 
