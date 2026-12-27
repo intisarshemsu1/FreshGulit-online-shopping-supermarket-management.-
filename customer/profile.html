@@ -3,320 +3,266 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Account - FreshGulit</title>
-    <link rel="stylesheet" href="../styles.css">
+    <title>Customer Sign In - FreshGulit</title>
+    <link rel="stylesheet" href="../admin/admin-login.css">
     <style>
-        body {
-            background: #f4f6fa;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            color: #263248;
+        .switch-box {
+            margin-top: 18px;
+            text-align: center;
         }
-        .topbar {
-            background: #176b45;
-            color: white;
-            padding: 18px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .topbar a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            margin-left: 18px;
-        }
-        .logout-link {
-            background: #b51f32;
-            padding: 9px 16px;
-            border-radius: 6px;
-        }
-        .account-wrap {
-            max-width: 1000px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-        .account-card {
-            background: white;
-            border: 1px solid #dceade;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 22px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-        }
-        .account-card h3 {
-            color: #176b45;
-            margin-top: 0;
-            margin-bottom: 14px;
-        }
-        .account-card p {
-            margin: 8px 0;
-            color: #444;
-        }
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-top: 12px;
-        }
-        .form-grid label {
-            display: block;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #263248;
-        }
-        .form-grid input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #cfd8dc;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-        .save-btn {
-            margin-top: 16px;
-            background: #176b45;
-            color: white;
+        .switch-box button {
+            background: none;
             border: none;
-            padding: 11px 18px;
-            border-radius: 6px;
+            color: #176b45;
             font-weight: bold;
             cursor: pointer;
+            font-size: 15px;
+            padding: 0;
+            margin-top: 0;
+            text-decoration: underline;
         }
-        .save-msg {
-            margin-left: 12px;
-            font-weight: bold;
-            color: #176b45;
+        .hidden {
+            display: none !important;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 12px;
-        }
-        th {
-            background: #176b45;
-            color: white;
-            padding: 11px;
-            text-align: left;
-            font-size: 14px;
-        }
-        td {
-            padding: 11px;
-            border-bottom: 1px solid #e5e7eb;
-            font-size: 14px;
-        }
-        .btn-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-        .btn-green {
-            display: inline-block;
-            background: #176b45;
-            color: white;
-            padding: 11px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .btn-blue {
-            display: inline-block;
-            background: #315fba;
-            color: white;
-            padding: 11px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        @media (max-width: 650px) {
-            .form-grid { grid-template-columns: 1fr; }
+        #register-fields label,
+        #register-fields input {
+            display: block;
         }
     </style>
 </head>
 <body>
 
-    <div class="topbar">
-        <div style="font-size:22px; font-weight:bold;">FreshGulit 🎄</div>
-        <div>
-            <a href="../index.html">Home</a>
-<a href="../product.html">Shop</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html?logout=1" class="logout-link"
-               onclick="try{localStorage.removeItem('freshGulitCustomer');sessionStorage.removeItem('freshGulitCustomerLoggedIn');}catch(e){}">
-               Logout
-            </a>
-        </div>
-    </div>
+    <div class="login-container">
 
-    <div class="account-wrap">
-        <h2 style="color:#176b45; margin-bottom:20px;" id="welcome-heading">👤 My Account</h2>
-        <div class="account-card" id="customer-info">
-            <h3>Customer Information</h3>
-            <p><strong>Name:</strong> <span id="c-name">—</span></p>
-            <p><strong>Email:</strong> <span id="c-email">—</span></p>
-            <p><strong>Phone:</strong> <span id="c-phone">—</span></p>
-            <p><strong>Address:</strong> <span id="c-address">—</span></p>
-            <p><strong>Account Status:</strong> <span id="c-status">Active Customer</span></p>
-            <p><strong>Total Orders:</strong> <span id="c-order-count">0</span></p>
-            <p><strong>Total Spent:</strong> <span id="c-total-spent">0.00 ETB</span></p>
+        <h1 class="login-logo">
+            Fresh<span>Gulit</span> 🎄
+        </h1>
 
-            <hr style="border:none; border-top:1px solid #e5e7eb; margin:18px 0;">
-            <h3>Update My Information</h3>
+        <h2 id="form-title">Customer Sign In</h2>
 
-            <div class="form-grid">
-                <div>
-                    <label for="edit-name">Full Name</label>
-                    <input type="text" id="edit-name">
-                </div>
-                <div>
-                    <label for="edit-email">Email Address</label>
-                    <input type="email" id="edit-email" disabled>
-                </div>
-                <div>
-                    <label for="edit-phone">Phone Number</label>
-                    <input type="tel" id="edit-phone">
-                </div>
-                <div>
-                    <label for="edit-address">Address</label>
-                    <input type="text" id="edit-address">
-                </div>
+        <p class="login-subtitle" id="form-subtitle">
+            Sign in to shop fresh groceries and holiday deals.
+        </p>
+
+        <form id="customer-login-form">
+
+            <div id="register-fields" class="hidden">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter full name" autocomplete="off">
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="0911223344" autocomplete="off">
+
+                <label for="address">Address</label>
+                <input type="text" id="address" placeholder="Bole, Addis Ababa" autocomplete="off">
             </div>
 
-            <button type="button" class="save-btn" id="save-profile-btn">Save Changes</button>
-            <span class="save-msg" id="save-profile-msg"></span>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter email address" autocomplete="off" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" autocomplete="new-password" required>
+
+            <button type="submit" id="submit-btn">Sign In</button>
+
+            <p id="login-message"></p>
+
+        </form>
+
+        <div class="switch-box">
+            <button type="button" id="switch-btn">Create New Account</button>
         </div>
 
-        <!-- Order History -->
-        <div class="account-card">
-            <h3>📦 My Order History</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Date</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="orders-body">
-                    <tr>
-                        <td colspan="4" style="text-align:center; color:#777;">No orders yet.</td>
-                    </tr>
-                </tbody>
-            </table>
+        <a href="../index.html">← Back to Store</a>
 
-            <div class="btn-row">
-                <a href="../product.html" class="btn-green">🛍️ Continue Shopping</a>
-                <a href="cart.html" class="btn-blue">🛒 View Cart</a>
-            </div>
-        </div>
     </div>
 
     <script>
     (function () {
-        var logged = false;
-        var customer = null;
+        var demoAccounts = {
+            "hiwot.eshetu@gmail.com": {
+                password: "1234",
+                name: "Hiwot Eshetu",
+                email: "hiwot.eshetu@gmail.com",
+                phone: "0911223344",
+                address: "Bole, Addis Ababa"
+            },
+            "rediet.meksud@gmail.com": {
+                password: "5678",
+                name: "Rediet Meksud",
+                email: "rediet.meksud@gmail.com",
+                phone: "0922334455",
+                address: "Saris, Addis Ababa"
+            },
+            "mekdelawit.feleke@gmail.com": {
+                password: "4321",
+                name: "Mekdelawit Feleke",
+                email: "mekdelawit.feleke@gmail.com",
+                phone: "0933445566",
+                address: "Megenagna, Addis Ababa"
+            }
+        };
 
-        try {
-            customer = JSON.parse(localStorage.getItem("freshGulitCustomer"));
-            logged = sessionStorage.getItem("freshGulitCustomerLoggedIn") === "true" ||
-                     (customer && customer.loggedIn === true);
-        } catch (e) {}
+        var isRegisterMode = false;
 
-        if (!logged || !customer) {
-            window.location.replace("login.html");
-            return;
+        var form = document.getElementById("customer-login-form");
+        var message = document.getElementById("login-message");
+        var formTitle = document.getElementById("form-title");
+        var formSubtitle = document.getElementById("form-subtitle");
+        var registerFields = document.getElementById("register-fields");
+        var submitBtn = document.getElementById("submit-btn");
+        var switchBtn = document.getElementById("switch-btn");
+
+        if (window.location.search.indexOf("logout=1") !== -1) {
+            try {
+                localStorage.removeItem("freshGulitCustomer");
+                sessionStorage.removeItem("freshGulitCustomerLoggedIn");
+            } catch (e) {}
+        }
+function getRegisteredCustomers() {
+            try {
+                var parsed = JSON.parse(localStorage.getItem("freshGulitCustomers"));
+                if (Array.isArray(parsed)) return parsed;
+            } catch (e) {}
+            return [];
         }
 
-        function renderProfile(data) {
-            document.getElementById("welcome-heading").textContent = "👤 Welcome, " + (data.name || "Customer");
-            document.getElementById("c-name").textContent = data.name || "—";
-            document.getElementById("c-email").textContent = data.email || "—";
-            document.getElementById("c-phone").textContent = data.phone || "—";
-            document.getElementById("c-address").textContent = data.address || "—";
-
-document.getElementById("edit-name").value = data.name || "";
-            document.getElementById("edit-email").value = data.email || "";
-            document.getElementById("edit-phone").value = data.phone || "";
-            document.getElementById("edit-address").value = data.address || "";
+        function saveRegisteredCustomers(list) {
+            try {
+                localStorage.setItem("freshGulitCustomers", JSON.stringify(list));
+            } catch (e) {}
         }
 
-        renderProfile(customer);
-        var orders = [];
-        try {
-            var parsed = JSON.parse(localStorage.getItem("freshGulitOrders"));
-            if (Array.isArray(parsed)) orders = parsed;
-        } catch (e) {}
+        function findCustomer(email) {
+            var lower = email.toLowerCase();
+            if (demoAccounts[lower]) return demoAccounts[lower];
 
-        var myOrders = orders.filter(function (o) {
-            var cname = typeof o.customer === "string"
-                ? o.customer
-                : (o.customer && o.customer.name) || "";
-            return cname.toLowerCase() === (customer.name || "").toLowerCase();
+            var list = getRegisteredCustomers();
+            var found = null;
+            list.forEach(function (c) {
+                if (c.email && c.email.toLowerCase() === lower) found = c;
+            });
+            return found;
+        }
+
+        function setMode(register) {
+            isRegisterMode = register;
+            message.textContent = "";
+            form.reset();
+
+            if (register) {
+                formTitle.textContent = "Create Customer Account";
+                formSubtitle.textContent = "Register with your email and password to start shopping.";
+                registerFields.classList.remove("hidden");
+                submitBtn.textContent = "Create Account";
+                switchBtn.textContent = "Back to Sign In";
+            } else {
+                formTitle.textContent = "Customer Sign In";
+                formSubtitle.textContent = "Sign in to shop fresh groceries and holiday deals.";
+                registerFields.classList.add("hidden");
+                submitBtn.textContent = "Sign In";
+                switchBtn.textContent = "Create New Account";
+            }
+        }
+
+        switchBtn.addEventListener("click", function () {
+            setMode(!isRegisterMode);
         });
 
-        var totalSpent = 0;
-        var tbody = document.getElementById("orders-body");
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
 
-        if (myOrders.length > 0) {
-            var html = "";
-            myOrders.slice().reverse().forEach(function (o) {
-                var id = o.id || "—";
-                var rawDate = o.date || "";
-                var date = rawDate ? String(rawDate).slice(0, 10) : "—";
-                var amount = Number(o.total  o.amount  0);
-                totalSpent += amount;
-                var total = amount.toFixed(2) + " ETB";
-                var status = o.status || "Pending";
+            var email = document.getElementById("email").value.trim().toLowerCase();
+            var password = document.getElementById("password").value.trim();
 
-                html += "<tr>" +
-                            "<td>#" + id + "</td>" +
-                            "<td>" + date + "</td>" +
-                            "<td>" + total + "</td>" +
-                            "<td>" + status + "</td>" +
-                        "</tr>";
-            });
-            tbody.innerHTML = html;
-        }
-
-        document.getElementById("c-order-count").textContent = myOrders.length;
-        document.getElementById("c-total-spent").textContent = totalSpent.toFixed(2) + " ETB";
-        document.getElementById("save-profile-btn").addEventListener("click", function () {
-            var newName = document.getElementById("edit-name").value.trim();
-            var newPhone = document.getElementById("edit-phone").value.trim();
-            var newAddress = document.getElementById("edit-address").value.trim();
-            var msg = document.getElementById("save-profile-msg");
-
-            if (!newName) {
-                msg.style.color = "#b51f32";
-                msg.textContent = "Name cannot be empty.";
+            if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+                message.style.color = "#b51f32";
+                message.textContent = "Please enter a valid email address.";
                 return;
             }
 
-            customer.name = newName;
-            customer.phone = newPhone;
-            customer.address = newAddress;
-            customer.loggedIn = true;
+            if (password.length < 4) {
+                message.style.color = "#b51f32";
+                message.textContent = "Password must be at least 4 characters.";
+                return;
+            }
 
-            localStorage.setItem("freshGulitCustomer", JSON.stringify(customer));
-            try {
-                var list = JSON.parse(localStorage.getItem("freshGulitCustomers")) || [];
-                list.forEach(function (c) {
-                    if (c.email && customer.email && c.email.toLowerCase() === customer.email.toLowerCase()) {
-                        c.name = newName;
-                        c.phone = newPhone;
-                        c.address = newAddress;
-                    }
-                });
-                localStorage.setItem("freshGulitCustomers", JSON.stringify(list));
-            } catch (e) {}
+            if (isRegisterMode) {
+                if (findCustomer(email)) {
+                    message.style.color = "#b51f32";
+                    message.textContent = "This email is already registered. Please Sign In.";
+                    return;
+                }
 
-            renderProfile(customer);
-            msg.style.color = "#176b45";
-            msg.textContent = "Profile updated successfully!";
+                var nameVal = document.getElementById("name").value.trim();
+                var phoneVal = document.getElementById("phone").value.trim();
+                var addressVal = document.getElementById("address").value.trim();
+
+                if (!nameVal) {
+                    message.style.color = "#b51f32";
+                    message.textContent = "Please enter your full name.";
+                    return;
+                }
+
+                var newCustomer = {
+                    name: nameVal,
+                    email: email,
+                    password: password,
+                    phone: phoneVal || "0911223344",
+                    address: addressVal || "Addis Ababa"
+                };
+
+                var list = getRegisteredCustomers();
+                list.push(newCustomer);
+                saveRegisteredCustomers(list);
+
+                var loggedData = {
+                    name: newCustomer.name,
+                    email: newCustomer.email,
+                    phone: newCustomer.phone,
+                    address: newCustomer.address,
+                    loggedIn: true
+                };
+try {
+                    localStorage.setItem("freshGulitCustomer", JSON.stringify(loggedData));
+                    sessionStorage.setItem("freshGulitCustomerLoggedIn", "true");
+                } catch (e) {}
+
+                message.style.color = "#176b45";
+                message.textContent = "Account created! Welcome " + newCustomer.name + "...";
+
+                setTimeout(function () {
+                    window.location.href = "profile.html";
+                }, 600);
+            } else {
+                var account = findCustomer(email);
+
+                if (!account || account.password !== password) {
+                    message.style.color = "#b51f32";
+                    message.textContent = "Incorrect email or password!";
+                    return;
+                }
+
+                var customerData = {
+                    name: account.name,
+                    email: account.email,
+                    phone: account.phone || "0911223344",
+                    address: account.address || "Addis Ababa",
+                    loggedIn: true
+                };
+
+                try {
+                    localStorage.setItem("freshGulitCustomer", JSON.stringify(customerData));
+                    sessionStorage.setItem("freshGulitCustomerLoggedIn", "true");
+                } catch (e) {}
+
+                message.style.color = "#176b45";
+                message.textContent = "Login successful! Welcome " + account.name + "...";
+
+                setTimeout(function () {
+                    window.location.href = "profile.html";
+                }, 500);
+            }
         });
     })();
     </script>
