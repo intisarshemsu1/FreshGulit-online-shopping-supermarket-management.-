@@ -1,187 +1,582 @@
 
-"use strict";
-
-document.addEventListener("DOMContentLoaded", function () {
-
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    if (menuToggle && navLinks) {
-
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("show");
-        });
-
-        navLinks.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("show");
-            });
-        });
-    }
-
-
-    
-    const cartCount = document.getElementById("cart-count");
-
-    let cartItems =
-        Number(localStorage.getItem("freshGulitHomeCartCount")) || 0;
-
-    function updateCartCounter() {
-
-        if (cartCount) {
-            cartCount.textContent = cartItems;
-        }
-
-        localStorage.setItem(
-            "freshGulitHomeCartCount",
-            cartItems
-        );
-    }
-
-    updateCartCounter();
-
-
-   
-
-    document.addEventListener("click", function (event) {
-
-        const button = event.target.closest(".add-btn");
-
-        if (!button) return;
-
-        const productName =
-            button.dataset.product || "Product";
-
-        cartItems++;
-
-        updateCartCounter();
-
-        const originalText = button.textContent;
-
-        button.textContent = "✓ Added!";
-        button.disabled = true;
-
-        alert(productName + " added to your cart!");
-
-        setTimeout(function () {
-
-            button.textContent = originalText;
-            button.disabled = false;
-
-        }, 1200);
-
-    });
-
-
-   
-
-    const scrollButtons =
-        document.querySelectorAll(".scroll-btn");
-
-    scrollButtons.forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            const targetId = button.dataset.target;
-            const direction = button.dataset.direction;
-
-            const container =
-                document.getElementById(targetId);
-
-            if (!container) return;
-
-            const distance = 480;
-
-            container.scrollBy({
-                left: direction === "right"
-                    ? distance
-                    : -distance,
-                behavior: "smooth"
-            });
-
-        });
-
-    });
-
-
-   
-
-    const productSearch =
-        document.getElementById("productSearch");
-
-    const noResults =
-        document.getElementById("noResults");
-
-    const featuredProducts =
-        document.getElementById("featuredProducts");
-
-    if (productSearch && featuredProducts) {
-
-        productSearch.addEventListener("input", function () {
-
-            const searchValue =
-                productSearch.value.toLowerCase().trim();
-
-            const cards =
-                featuredProducts.querySelectorAll(".product-card");
-
-            let visibleCount = 0;
-
-            cards.forEach(function (card) {
-
-                const productName =
-                    (card.dataset.name ||
-                    card.querySelector("h3").textContent)
-                    .toLowerCase();
-
-                const matches =
-                    productName.includes(searchValue);
-
-                card.style.display = matches ? "" : "none";
-
-                if (matches) {
-                    visibleCount++;
-                }
-
-            });
-
-            if (noResults) {
-                noResults.style.display =
-                    visibleCount === 0 ? "block" : "none";
-            }
-
-        });
-    }
-
-
-
-    const newsletterForm =
-        document.getElementById("newsletterForm");
-
-    const emailInput =
-        document.getElementById("emailInput");
-
-    const newsletterMessage =
-        document.getElementById("newsletterMessage");
-
-    if (newsletterForm) {
-
-        newsletterForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            if (emailInput.value.trim() !== "") {
-
-                newsletterMessage.textContent =
-                    "🎄 Thank you for joining FreshGulit!";
-
-                emailInput.value = "";
-
-            }
-
-        });
-
-    }
-
-});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshGulit | Christmas Home</title>
+
+    <link rel="stylesheet" href="kipo.css">
+    <script src="kipo.js" defer></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="top-bar">
+    🎄 Merry Christmas! Enjoy the festive season!
+    <span>Free Delivery on Orders Over 500 ETB 🎁</span>
+</div>
+
+<header class="navbar">
+    <a href="Home.html" class="logo">Fresh<span>Gulit</span> 🛒</a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="Home.html">Home</a>
+        <a href="product.html">Shop</a>
+        <a href="product.html">Products</a>
+        <a href="#categories">Categories</a>
+        <a href="#smart-home-products">Smart Home</a>
+        <a href="admin/admin-login.html">Admin</a>
+        <a href="delivery/delivery.html">Delivery</a>
+        <a href="customer/login.html">👤 Sign in</a>
+        <a href="customer/cart.html" class="cart-btn">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="small-label">✨ THE CHRISTMAS COLLECTION ✨</span>
+
+        <h1>Warm Up Your <span>Winter!</span></h1>
+
+        <p>
+            Make your Christmas extra special with fresh groceries,
+            delicious treats, technology and everything your family needs.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="product.html" class="shop-btn">Shop Now →</a>
+            <a href="#categories" class="explore-btn">Explore Categories</a>
+        </div>
+
+        <div class="hero-note">
+            🎁 Fresh Products | ❤️ Happy Family | 🎄 Christmas Magic
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="img/christmas-family.jpeg" alt="Christmas family">
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+    <div class="benefit-card">
+        <span>🚚</span>
+        <div><h3>Free Delivery</h3><p>Orders over 500 ETB</p></div>
+    </div>
+
+    <div class="benefit-card">
+        <span>🥬</span>
+        <div><h3>Fresh Products</h3><p>Freshness you can trust</p></div>
+    </div>
+
+    <div class="benefit-card">
+        <span>💳</span>
+        <div><h3>Easy Shopping</h3><p>Simple and convenient</p></div>
+    </div>
+
+    <div class="benefit-card">
+        <span>🎄</span>
+        <div><h3>Holiday Offers</h3><p>Special Christmas deals</p></div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="section-heading">
+        <span>WHAT ARE YOU LOOKING FOR?</span>
+        <h2>Shop by <span>Category</span></h2>
+        <p>Everything you need, all in one place.</p>
+    </div>
+
+    <div class="category-grid">
+        <a href="#smart-home-products" class="category-card">
+            <img src="img/smart-home.jpeg" alt="Smart home">
+            <h3>Smart Home</h3>
+            <p>Modern technology</p>
+        </a>
+
+        <a href="product.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500" alt="Vegetables">
+            <h3>Fresh Vegetables</h3>
+            <p>Healthy and fresh</p>
+        </a>
+
+        <a href="product.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=500" alt="Fruits">
+            <h3>Fresh Fruits</h3>
+            <p>Sweet and delicious</p>
+        </a>
+
+        <a href="product.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484f2?w=500" alt="Bakery">
+            <h3>Bakery</h3>
+            <p>Freshly baked treats</p>
+        </a>
+
+        <a href="product.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Groceries">
+            <h3>Groceries</h3>
+            <p>Everyday essentials</p>
+        </a>
+    </div>
+</section>
+
+<!-- CHRISTMAS PROMOTION -->
+<section class="winter-promo">
+    <div class="promo-text">
+        <span>❄️ SPECIAL CHRISTMAS OFFER ❄️</span>
+        <h2>Make Your Holidays Extra Delicious!</h2>
+        <p>From breakfast to Christmas dinner, FreshGulit has everything you need.</p>
+        <a href="#discounts" class="shop-btn">Shop Christmas Deals →</a>
+    </div>
+
+    <div class="promo-image">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800" alt="Christmas food">
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="featured">
+    <div class="section-heading">
+        <span>FRESH PICKS FOR YOU</span>
+        <h2>Our Featured <span>Products</span></h2>
+        <p>Discover some of our favorite supermarket products.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="productSearch"
+               placeholder="🔍 Search for your favorite products...">
+    </div>
+
+    <div class="product-row" id="featuredProducts">
+
+        <div class="product-card" data-name="fresh strawberries">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=500" alt="Strawberries">
+                <span class="product-tag">Fresh</span>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Fresh Fruits</p>
+                <h3>Fresh Strawberries</h3>
+                <p class="price">250 ETB</p>
+                <button class="add-btn" data-product="Fresh Strawberries" data-price="250">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-name="croissants bakery">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Croissants">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Bakery</p>
+                <h3>Fresh Croissants</h3>
+                <p class="price">120 ETB</p>
+                <button class="add-btn" data-product="Fresh Croissants" data-price="120">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-name="hot chocolate drink">
+            <div class="product-image">
+                <img src="img/hot-chocolate.jpeg" alt="Hot chocolate">
+                <span class="product-tag">Winter Pick</span>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Drinks</p>
+                <h3>Hot Chocolate</h3>
+                <p class="price">180 ETB</p>
+                <button class="add-btn" data-product="Hot Chocolate" data-price="180">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-name="fresh vegetables">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500" alt="Vegetables">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Vegetables</p>
+                <h3>Fresh Vegetables</h3>
+                <p class="price">150 ETB</p>
+                <button class="add-btn" data-product="Fresh Vegetables" data-price="150">+ Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+    <p class="no-results" id="noResults">Sorry! No matching products found.</p>
+</section>
+
+<!-- SMART HOME -->
+<section class="smart-home-section" id="smart-home-products">
+
+    <div class="section-heading">
+        <span>🏠 MODERN LIVING</span>
+        <h2>Smart Home <span>& Electronics</span></h2>
+        <p>Upgrade your home with modern and intelligent technology.</p>
+    </div>
+
+    <div class="smart-home-banner">
+        <div>
+            <span>✨ SMARTER LIVING STARTS HERE</span>
+            <h2>Upgrade Your Home!</h2>
+            <p>Discover smart technology for a comfortable modern lifestyle.</p>
+        </div>
+        <a href="product.html">Explore More →</a>
+    </div>
+
+    <div class="shelf-controls">
+        <span>Explore our smart products</span>
+        <div>
+            <button type="button" class="scroll-btn" data-target="smartHomeProducts" data-direction="left">❮</button>
+            <button type="button" class="scroll-btn" data-target="smartHomeProducts" data-direction="right">❯</button>
+        </div>
+    </div>
+
+    <div class="smart-home-grid horizontal-shelf" id="smartHomeProducts">
+
+        <!-- SMART BULB -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">20% OFF</span>
+                <img src="img/smart-led-bulb.jpeg" alt="Smart LED bulb">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Smart Lighting</p>
+                <h3>Smart LED Bulb</h3>
+                <div class="discount-prices">
+                    <span class="old-price">310 ETB</span>
+                    <span class="new-price">250 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Smart LED Bulb" data-price="250">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- SMART PLUG -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">10% OFF</span>
+                <img src="img/smart-plug.jpeg" alt="Smart WiFi plug">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Accessories</p>
+                <h3>Smart WiFi Plug</h3>
+                <div class="discount-prices">
+                    <span class="old-price">500 ETB</span>
+                    <span class="new-price">450 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Smart WiFi Plug" data-price="450">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- SECURITY CAMERA -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">15% OFF</span>
+                <img src="img/smart-camera.jpeg" alt="Smart security camera">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Home Security</p>
+                <h3>Smart Security Camera</h3>
+                <div class="discount-prices">
+                    <span class="old-price">2,950 ETB</span>
+                    <span class="new-price">2,500 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Smart Security Camera" data-price="2500">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- SMART SPEAKER -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">12% OFF</span>
+                <img src="img/smart-speaker.jpeg" alt="Smart speaker">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Entertainment</p>
+                <h3>Smart Speaker</h3>
+                <div class="discount-prices">
+                    <span class="old-price">3,980 ETB</span>
+                    <span class="new-price">3,500 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Smart Speaker" data-price="3500">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- ROBOT VACUUM -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">15% OFF</span>
+                <img src="img/robot-vacuum.jpeg" alt="Robot vacuum cleaner">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Smart Cleaning</p>
+                <h3>Robot Vacuum Cleaner</h3>
+                <div class="discount-prices">
+                    <span class="old-price">14,100 ETB</span>
+                    <span class="new-price">12,000 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Robot Vacuum Cleaner" data-price="12000">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- SMART LOCK -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">10% OFF</span>
+                <img src="img/smart-lock.jpeg" alt="Smart door lock">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Home Security</p>
+                <h3>Smart Door Lock</h3>
+                <div class="discount-prices">
+                    <span class="old-price">5,000 ETB</span>
+                    <span class="new-price">4,500 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Smart Door Lock" data-price="4500">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- SMART THERMOSTAT -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">10% OFF</span>
+                <img src="img/smart-thermostat.jpeg" alt="Smart thermostat">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Climate Control</p>
+                <h3>Smart Thermostat</h3>
+                <div class="discount-prices">
+                    <span class="old-price">3,550 ETB</span>
+                    <span class="new-price">3,200 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Smart Thermostat" data-price="3200">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- SMART HUB -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="discount-badge">15% OFF</span>
+                <img src="img/smart-hub.jpeg" alt="Smart home hub">
+            </div>
+            <div class="product-info">
+                <p class="product-category">Smart Accessories</p>
+                <h3>Smart Home Hub</h3>
+                <div class="discount-prices">
+                    <span class="old-price">6,470 ETB</span>
+                    <span class="new-price">5,500 ETB</span>
+                </div>
+                <button class="add-btn" data-product="Smart Home Hub" data-price="5500">+ Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FRUITS -->
+<section class="product-shelf">
+    <div class="shelf-heading">
+        <div><h2>🍎 Fresh Fruits</h2><p>Fresh and delicious fruits for your family.</p></div>
+        <a href="product.html">View All →</a>
+    </div>
+
+    <div class="product-row">
+        <div class="product-card">
+            <div class="product-image"><img src="img/banana..jpeg" alt="Banana"></div>
+            <div class="product-info">
+                <p class="product-category">Fresh Fruits</p>
+                <h3>Fresh Bananas</h3>
+                <p class="price">80 ETB</p>
+                <button class="add-btn" data-product="Banana" data-price="80">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image"><img src="img/Avocado.jpeg" alt="Avocado"></div>
+            <div class="product-info">
+                <p class="product-category">Fresh Fruits</p>
+                <h3>Fresh Avocado</h3>
+                <p class="price">85 ETB</p>
+                <button class="add-btn" data-product="Avocado" data-price="85">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image"><img src="img/orange.jpeg" alt="Oranges"></div>
+            <div class="product-info">
+                <p class="product-category">Fresh Fruits</p>
+                <h3>Fresh Oranges</h3>
+                <p class="price">120 ETB</p>
+                <button class="add-btn" data-product="Orange" data-price="120">+ Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKINCARE -->
+<section class="product-shelf">
+    <div class="shelf-heading">
+        <div><h2>✨ Skincare & Beauty</h2><p>Everyday beauty essentials.</p></div>
+        <a href="product.html">View All →</a>
+    </div>
+
+    <div class="product-row">
+        <div class="product-card">
+            <div class="product-image"><img src="img/Face Wash.png" alt="Face wash"></div>
+            <div class="product-info">
+                <p class="product-category">Skincare</p>
+                <h3>Face Wash</h3>
+                <p class="price">250 ETB</p>
+                <button class="add-btn" data-product="Face Wash" data-price="250">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image"><img src="img/Moisturizer.png" alt="Moisturizer"></div>
+            <div class="product-info">
+                <p class="product-category">Skincare</p>
+                <h3>Moisturizer</h3>
+                <p class="price">300 ETB</p>
+                <button class="add-btn" data-product="Moisturizer" data-price="300">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image"><img src="img/Sunscreen.png" alt="Sunscreen"></div>
+            <div class="product-info">
+                <p class="product-category">Skincare</p>
+                <h3>Sunscreen</h3>
+                <p class="price">450 ETB</p>
+                <button class="add-btn" data-product="Sunscreen" data-price="450">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image"><img src="img/Body Lotion.png" alt="Body lotion"></div>
+            <div class="product-info">
+                <p class="product-category">Skincare</p>
+                <h3>Body Lotion</h3>
+                <p class="price">280 ETB</p>
+                <button class="add-btn" data-product="Body Lotion" data-price="280">+ Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DISCOUNTS -->
+<section class="section discount-section" id="discounts">
+    <div class="section-heading">
+        <span>🎁 CHRISTMAS SPECIAL OFFERS</span>
+        <h2>Products on <span>Discount!</span></h2>
+        <p>Enjoy special prices this Christmas with FreshGulit.</p>
+    </div>
+
+    <div class="discount-grid">
+
+        <div class="discount-card">
+            <span class="discount-badge">20% OFF</span>
+            <img src="img/banana..jpeg" alt="Bananas">
+            <div class="discount-info">
+                <p>Fresh Fruits</p><h3>Fresh Bananas</h3>
+                <div class="discount-prices"><span class="old-price">100 ETB</span><span class="new-price">80 ETB</span></div>
+                <button class="add-btn" data-product="Banana" data-price="80">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="discount-card">
+            <span class="discount-badge">15% OFF</span>
+            <img src="img/Avocado.jpeg" alt="Avocado">
+            <div class="discount-info">
+                <p>Fresh Fruits</p><h3>Fresh Avocado</h3>
+                <div class="discount-prices"><span class="old-price">100 ETB</span><span class="new-price">85 ETB</span></div>
+                <button class="add-btn" data-product="Avocado" data-price="85">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="discount-card">
+            <span class="discount-badge">25% OFF</span>
+            <img src="img/hot-chocolate.jpeg" alt="Hot chocolate">
+            <div class="discount-info">
+                <p>Drinks</p><h3>Hot Chocolate</h3>
+                <div class="discount-prices"><span class="old-price">240 ETB</span><span class="new-price">180 ETB</span></div>
+                <button class="add-btn" data-product="Hot Chocolate" data-price="180">+ Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="discount-card">
+            <span class="discount-badge">10% OFF</span>
+            <img src="img/Sunscreen.png" alt="Sunscreen">
+            <div class="discount-info">
+                <p>Skincare</p><h3>Sunscreen</h3>
+                <div class="discount-prices"><span class="old-price">500 ETB</span><span class="new-price">450 ETB</span></div>
+                <button class="add-btn" data-product="Sunscreen" data-price="450">+ Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800" alt="Fresh groceries">
+    </div>
+
+    <div class="about-text">
+        <span>WELCOME TO FRESHGULIT</span>
+        <h2>Your One-Stop <span>Supermarket!</span></h2>
+        <p>
+            FreshGulit makes shopping easier and more enjoyable.
+            Find groceries, fresh fruits, vegetables, bakery products,
+            electronics and everyday essentials in one place.
+        </p>
+        <a href="product.html" class="shop-btn">Start Shopping →</a>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+    <h2>Stay Fresh With FreshGulit! 💌</h2>
+    <p>Get updates about our latest products and special offers.</p>
+
+    <form id="newsletterForm">
+        <input type="email" id="emailInput" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+    </form>
+
+    <p id="newsletterMessage"></p>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-logo">
+        Fresh<span>Gulit</span> 🛒
+        <p>Your One-Stop Supermarket.</p>
+    </div>
+
+    <div class="footer-links">
+        <a href="Home.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="admin/admin-login.html">Admin Login</a>
+        <a href="delivery/delivery.html">Delivery</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p class="copyright">© 2026 FreshGulit. All Rights Reserved. 🎄</p>
+</footer>
+
+</body>
+</html>
