@@ -1000,13 +1000,7 @@ function filterCategory(category) {
 }
 
 function showClothingProducts() {
-    var clothingItems = products.filter(function(product) {
-        var category = normalizeCategory(product.category);
-
-        return category === "men's clothing" ||
-            category === "women's clothing" ||
-            category === "kids' clothing";
-    });
+    var clothingItems = products.filter(isClothingProduct);
 
     if (searchInput) {
         searchInput.value = "";
