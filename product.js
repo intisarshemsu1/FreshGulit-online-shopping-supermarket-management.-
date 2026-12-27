@@ -512,7 +512,7 @@ function updateCartCount() {
     }
 }
 
-function addToCart(product, button) {
+function addToCart(product, button, variants) {
     var cart = getCart();
 
     var existing = cart.find(function(item) {
