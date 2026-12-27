@@ -933,7 +933,7 @@ document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
       const btn = event.target.closest("button");
       if (!btn) return;
 
-      buttons.forEach((b) => b.classList.remove("active"));
+     group.querySelectorAll("button").forEach((option) => option.classList.remove("active"));
       btn.classList.add("active");
       selectedVariants[type] = btn.dataset.value;
 
