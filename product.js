@@ -501,7 +501,31 @@ var defaultProducts = [
 { name: "Evening Clutch Bag", category: "bag", price: 1600, image: "images/clutch-bag.jpg" },
 { name: "Reusable Canvas Shopping Bag", category: "bag", price: 350, image: "images/shopping-bag.jpg" },
 { name: "Insulated Lunch Cooler Bag", category: "bag", price: 750, image: "images/lunch-bag.jpg" },
-{ name: "Hard-Shell Rolling Suitcase", category: "bag", price: 6500, image: "images/suitcase.jpg" }
+{ name: "Hard-Shell Rolling Suitcase", category: "bag", price: 6500, image: "images/suitcase.jpg" }, 
+  { name: "Leather Satchel Bag", category: "bag", price: 2600, image: "images/satchel-bag.jpg" },
+  { name: "Suede Hobo Shoulder Bag", category: "bag", price: 1950, image: "images/hobo-bag.jpg" },
+  { name: "Drawstring Bucket Bag", category: "bag", price: 1500, image: "images/bucket-bag.jpg" },
+  { name: "Mini Saddle Bag", category: "bag", price: 1450, image: "images/saddle-bag.jpg" },
+  { name: "Quilted Shoulder Bag", category: "bag", price: 2100, image: "images/quilted-bag.jpg" },
+  { name: "Woven Straw Beach Bag", category: "bag", price: 950, image: "images/straw-bag.jpg" },
+  { name: "Baguette Handbag", category: "bag", price: 1300, image: "images/baguette-bag.jpg" },
+  { name: "Wristlet Pouch Bag", category: "bag", price: 700, image: "images/wristlet-bag.jpg" },
+  { name: "Executive Leather Briefcase", category: "bag", price: 3800, image: "images/briefcase.jpg" },
+  { name: "Laptop Sleeve Bag 15\"", category: "bag", price: 1100, image: "images/laptop-sleeve.jpg" },
+  { name: "Convertible Backpack Tote", category: "bag", price: 2500, image: "images/convertible-tote.jpg" },
+  { name: "Weekend Overnight Bag", category: "bag", price: 2800, image: "images/weekender-bag.jpg" },
+  { name: "Hiking Rucksack 40L", category: "bag", price: 3500, image: "images/hiking-rucksack.jpg" },
+  { name: "Garment Suit Travel Bag", category: "bag", price: 2200, image: "images/garment-bag.jpg" },
+  { name: "Waterproof Dry Bag", category: "bag", price: 1200, image: "images/dry-bag.jpg" },
+  { name: "Hanging Toiletry Travel Bag", category: "bag", price: 800, image: "images/toiletry-bag.jpg" },
+  { name: "Sling Chest Bag", category: "bag", price: 1050, image: "images/sling-bag.jpg" },
+  { name: "Baby Diaper Bag", category: "bag", price: 2300, image: "images/diaper-bag.jpg" },
+  { name: "Padded Camera Bag", category: "bag", price: 2700, image: "images/camera-bag.jpg" },
+  { name: "Cosmetic Makeup Bag", category: "bag", price: 650, image: "images/makeup-bag.jpg" },
+  { name: "Foldable Travel Shopping Bag", category: "bag", price: 450, image: "images/foldable-bag.jpg" },
+  { name: "String Drawstring Gym Sack", category: "bag", price: 400, image: "images/drawstring-sack.jpg" },
+  { name: "Thermal Food Delivery Bag", category: "bag", price: 1400, image: "images/delivery-bag.jpg" },
+  { name: "Laundry Drawstring Bag", category: "bag", price: 500, image: "images/laundry-bag.jpg" }
 ];
 var productList = document.getElementById("product-list");
 var categoryButtons = document.querySelectorAll(".category-btn");
