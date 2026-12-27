@@ -891,7 +891,43 @@ products.forEach(function(product) {
 })();
 document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("variant-modal");
-  
+  let selectedProduct = null;
+  let selectedButton = null;
+  let selectedVariants = {};
+
+  function populateOptions(group, values, type) {
+    const options = group.querySelector(".variant-options");
+    const label = document.getElementById(type === "size" ? "selectedSize" : "selectedColor");
+    const availableValues = Array.isArray(values) ? values : [];
+
+    group.hidden = availableValues.length === 0;
+    options.replaceChildren();
+    if (availableValues.length === 0) return;
+
+    selectedVariants[type] = availableValues[0];
+    if (label) label.textContent = availableValues[0];
+
+    availableValues.forEach((value, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = type === "size" ? "option-btn" : "swatch-btn";
+      button.dataset.value = value;
+      button.classList.toggle("active", index === 0);
+
+      if (type === "size") {
+        button.textContent = value;
+      } else {
+        const swatchColors = { cream: "#fffdd0", mint: "#98ff98" };
+        const color = swatchColors[value.toLowerCase()] || value.toLowerCase().replace(/\s+/g, "");
+        button.style.setProperty("--swatch", color);
+        button.setAttribute("aria-label", value);
+        button.title = value;
+      }
+
+      options.appendChild(button);
+    });
+  }
+document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
 
     group.addEventListener("click", (event) => {
       const btn = event.target.closest("button");
