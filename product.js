@@ -972,6 +972,11 @@ function filterCategory(category) {
 
         if (categoryTitle) {
             categoryTitle.textContent = "🎄 All Products";
+        } } else if (selectedCategory === "clothing") {
+        filteredProducts = products.filter(isClothingProduct);
+
+        if (categoryTitle) {
+            categoryTitle.textContent = "Clothing Products";
         }
     } else {
         filteredProducts = products.filter(function(product) {
