@@ -599,6 +599,13 @@ function isShoeProduct(product) {
         name.includes("cleats") ||
         name.includes("flats");
 }
+function isClothingProduct(product) {
+    var category = normalizeCategory(product.category);
+
+    return category === "men's clothing" ||
+        category === "women's clothing" ||
+        category === "kids' clothing";
+}
 
 function loadProducts() {
     var allProducts = defaultProducts.slice();
