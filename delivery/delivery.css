@@ -252,6 +252,31 @@ body {
     color: #64748b;
 }
 
+.orders-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.orders-toolbar label {
+    font-weight: 700;
+}
+
+.orders-toolbar select {
+    padding: 9px 12px;
+    border: 1px solid #cbd8cf;
+    border-radius: 7px;
+    background: white;
+    color: #263248;
+}
+
+.order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .details-btn {
     background: #176b45;
     color: white;
