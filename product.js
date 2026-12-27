@@ -496,8 +496,9 @@ var defaultProducts = [
 { name: "Laptop Messenger Bag", category: "bag", price: 2900, image: "images/messenger-bag.jpg" },
 { name: "Mini Crossbody Bag", category: "bag", price: 1350, image: "images/crossbody-bag.jpg" },
 { name: "Sports Duffel Gym Bag", category: "bag", price: 2100, image: "images/duffel-bag.jpg" },
+{ name: "Waist Fanny Pack", category: "bag", price: 850, image: "images/fanny-pack.jpg" },
+{ name: "Evening Clutch Bag", category: "bag", price: 1600, image: "images/clutch-bag.jpg" },
 
-    
 
 var productList = document.getElementById("product-list");
 var categoryButtons = document.querySelectorAll(".category-btn");
