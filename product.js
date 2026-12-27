@@ -516,9 +516,10 @@ function addToCart(product, button, variants) {
     var cart = getCart();
 
     var existing = cart.find(function(item) {
-        return item.name.toLowerCase() === product.name.toLowerCase();
+              return item.name.toLowerCase() === product.name.toLowerCase() &&
+            (item.size || "") === ((variants && variants.size) || "") &&
+            (item.color || "") === ((variants && variants.color) || "");
     });
-
     if (existing) {
         existing.quantity = (Number(existing.quantity) || 1) + 1;
     } else {
