@@ -409,8 +409,30 @@ var ALL_PRODUCTS = [
 {name:"Hedge Trimmer",price:4200,category:"Garden & Outdoor",image:"img/hedge-trimmer.jpeg"},
 {name:"Solar Garden Light",price:750,category:"Garden & Outdoor",image:"img/solar-garden-light.jpeg"},
 {name:"Garden Fence Roll",price:1100,category:"Garden & Outdoor",image:"img/garden-fence.jpeg"},
-{name:"Spray Nozzle",price:210,category:"Garden & Outdoor",image:"img/spray-nozzle.jpeg"}    
-    
+{name:"Spray Nozzle",price:210,category:"Garden & Outdoor",image:"img/spray-nozzle.jpeg"},
+
+
+{name:"Engine Oil 5L",price:2800,category:"Automotive",image:"img/engine-oil.jpeg"},
+{name:"Car Wash Shampoo",price:450,category:"Automotive",image:"img/car-shampoo.jpeg"},
+{name:"Microfiber Cleaning Cloth",price:180,category:"Automotive",image:"img/microfiber-cloth.jpeg"},
+{name:"Windshield Wipers Pair",price:750,category:"Automotive",image:"img/wipers.jpeg"},
+{name:"Car Air Freshener",price:220,category:"Automotive",image:"img/car-freshener.jpeg"},
+{name:"Tire Inflator Pump",price:2400,category:"Automotive",image:"img/tire-pump.jpeg"},
+{name:"Car Battery",price:6500,category:"Automotive",image:"img/car-battery.jpeg"},
+{name:"Jumper Cables",price:850,category:"Automotive",image:"img/jumper-cables.jpeg"},
+{name:"Car Tool Kit",price:1900,category:"Automotive",image:"img/car-tool-kit.jpeg"},
+{name:"Car Wax Polish",price:520,category:"Automotive",image:"img/car-wax.jpeg"},
+{name:"Tire Pressure Gauge",price:380,category:"Automotive",image:"img/pressure-gauge.jpeg"},
+{name:"Dashboard Cleaner",price:290,category:"Automotive",image:"img/dashboard-cleaner.jpeg"},
+{name:"Car Phone Holder",price:350,category:"Automotive",image:"img/phone-holder.jpeg"},
+{name:"Steering Wheel Cover",price:600,category:"Automotive",image:"img/steering-cover.jpeg"},
+{name:"Car Seat Cushion",price:1100,category:"Automotive",image:"img/seat-cushion.jpeg"},
+{name:"Emergency Warning Triangle",price:320,category:"Automotive",image:"img/warning-triangle.jpeg"},
+{name:"Coolant Fluid",price:480,category:"Automotive",image:"img/coolant.jpeg"},
+{name:"Brake Fluid",price:420,category:"Automotive",image:"img/brake-fluid.jpeg"},
+{name:"Car Cover",price:1700,category:"Automotive",image:"img/car-cover.jpeg"},
+{name:"License Plate Frame",price:250,category:"Automotive",image:"img/plate-frame.jpeg"}
+
 ];
 
 function getCartArray() {
