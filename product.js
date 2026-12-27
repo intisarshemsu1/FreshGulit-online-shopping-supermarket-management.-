@@ -492,6 +492,8 @@ var defaultProducts = [
 {name:"License Plate Frame",price:250,category:"Automotive",image:"img/plate-frame.jpeg"},  
 
    { name: "Classic Leather Tote Bag", category: "bag", price: 2400, image: "images/tote-bag.jpg" },
+{ name: "Canvas Everyday Backpack", category: "bag", price: 1850, image: "images/backpack.jpg" },
+{ name: "Laptop Messenger Bag", category: "bag", price: 2900, image: "images/messenger-bag.jpg" },
 
     
 
