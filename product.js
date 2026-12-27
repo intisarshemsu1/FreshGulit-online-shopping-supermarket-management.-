@@ -250,8 +250,9 @@ var defaultProducts = [
     {name:"White Celebration Dress",price:1600,category:"Holiday",image:"img/white-dress.jpeg"},
     {name:"Traditional Ethiopian Netela",price:1200,category:"Holiday",image:"img/netela.jpeg"},
     {name:"Genna Gift Package",price:1300,category:"Holiday",image:"img/genna-gift.jpeg"},
-     {name:"habesha kemis",price:1300,category:"Holiday",image:"img/habesha-kemis.jpeg"},
-     {name:"mens' cultural",price:1300,category:"Holiday",image:"img/men's cultural.jpeg"},
+    {name:"habesha kemis",price:1300,category:"Holiday",image:"img/habesha-kemis.jpeg"},
+    {name:"mens' cultural",price:1300,category:"Holiday",image:"img/men's cultural.jpeg"},
+    {name:"geregem",price:1300,category:"Holiday",image:"img/geregem.jpeg"},
 
 {name:"Running Shoes",price:2500,category:"Shoes",image:"img/Running Shoes.jpeg"},
 {name:"Sneakers",price:2200,category:"Shoes",image:"img/Sneakers.jpeg"},
