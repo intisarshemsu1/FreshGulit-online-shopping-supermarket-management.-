@@ -76,10 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // =================================
-    // 4. SMART HOME HORIZONTAL SCROLL
-    // =================================
-
+  
     const scrollButtons =
         document.querySelectorAll(".scroll-btn");
 
@@ -109,9 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // =================================
-    // 5. FEATURED PRODUCT SEARCH
-    // =================================
+    
 
     const productSearch =
         document.getElementById("productSearch");
