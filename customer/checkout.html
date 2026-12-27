@@ -96,12 +96,13 @@
             } catch (e) {
                 return false;
             }
-        } 
+        }
+
         var customer = getCustomer();
         var nameInput = document.getElementById("name");
         var phoneInput = document.getElementById("phone");
         var addressInput = document.getElementById("address");
-        if (nameInput && customer.name) nameInput.value = customer.name;
+if (nameInput && customer.name) nameInput.value = customer.name;
         if (phoneInput && customer.phone) phoneInput.value = customer.phone;
         if (addressInput && customer.address) addressInput.value = customer.address;
 
@@ -165,6 +166,7 @@
                 var nameVal = nameInput.value.trim();
                 var phoneVal = phoneInput.value.trim();
                 var addressVal = addressInput.value.trim();
+
                 if (!nameVal  !phoneVal  !addressVal) {
                     if (errorEl) {
                         errorEl.style.display = "block";
