@@ -24,6 +24,7 @@
         .cart-box input {
             width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1;
             border-radius: 6px; font-size: 15px; outline: none;
+            box-sizing: border-box;
         }
         .confirm-btn {
             width: 100%; background: #176b45; color: white; border: none;
@@ -81,6 +82,29 @@
             return [];
         }
 
+        function getCustomer() {
+            try {
+                return JSON.parse(localStorage.getItem("freshGulitCustomer")) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function hasPromo() {
+            try {
+                return localStorage.getItem("freshGulitPromo") === "FRESH10";
+            } catch (e) {
+                return false;
+            }
+        } 
+        var customer = getCustomer();
+        var nameInput = document.getElementById("name");
+        var phoneInput = document.getElementById("phone");
+        var addressInput = document.getElementById("address");
+        if (nameInput && customer.name) nameInput.value = customer.name;
+        if (phoneInput && customer.phone) phoneInput.value = customer.phone;
+        if (addressInput && customer.address) addressInput.value = customer.address;
+
         function renderCheckout() {
             var container = document.getElementById("checkout-items");
             var totalEl = document.getElementById("checkout-total");
@@ -92,11 +116,11 @@
 
             if (cart.length === 0) {
                 container.innerHTML = '<p style="color:#b51f32;font-weight:bold;">Your cart is empty. Please add products from the Shop page first.</p>';
-                totalEl.textContent = "0";
+                totalEl.textContent = "0.00";
                 return;
             }
 
-cart.forEach(function (item) {
+            cart.forEach(function (item) {
                 var quantity = Number(item.quantity) || 1;
                 var price = Number(item.price) || 0;
                 var sub = quantity * price;
@@ -106,6 +130,15 @@ cart.forEach(function (item) {
                 row.textContent = item.name + " × " + quantity + " — " + sub + " ETB";
                 container.appendChild(row);
             });
+
+            if (hasPromo()) {
+                total = total * 0.9;
+                var promoNote = document.createElement("p");
+                promoNote.style.color = "#176b45";
+                promoNote.style.fontWeight = "bold";
+                promoNote.textContent = "Promo FRESH10 applied: 10% discount included.";
+                container.appendChild(promoNote);
+            }
 
             totalEl.textContent = total.toFixed(2);
         }
@@ -129,10 +162,9 @@ cart.forEach(function (item) {
                     return;
                 }
 
-                var nameVal = document.getElementById("name").value.trim();
-                var phoneVal = document.getElementById("phone").value.trim();
-                var addressVal = document.getElementById("address").value.trim();
-
+                var nameVal = nameInput.value.trim();
+                var phoneVal = phoneInput.value.trim();
+                var addressVal = addressInput.value.trim();
                 if (!nameVal  !phoneVal  !addressVal) {
                     if (errorEl) {
                         errorEl.style.display = "block";
@@ -141,6 +173,8 @@ cart.forEach(function (item) {
                     return;
                 }
 
+                if (errorEl) errorEl.style.display = "none";
+
                 var total = 0;
                 cart.forEach(function (item) {
                     var p = Number(item.price) || 0;
@@ -148,9 +182,15 @@ cart.forEach(function (item) {
                     total += p * q;
                 });
 
+                if (hasPromo()) {
+                    total = total * 0.9;
+                }
+
                 var order = {
                     id: Date.now(),
                     customer: nameVal,
+                    customerName: nameVal,
+                    customerEmail: customer.email || "",
                     customerInfo: {
                         name: nameVal,
                         phone: phoneVal,
@@ -161,8 +201,7 @@ cart.forEach(function (item) {
                     status: "Pending",
                     date: new Date().toISOString().slice(0, 10)
                 };
-
-                var orders = [];
+var orders = [];
                 try {
                     var parsed = JSON.parse(localStorage.getItem("freshGulitOrders"));
                     if (Array.isArray(parsed)) orders = parsed;
@@ -170,7 +209,10 @@ cart.forEach(function (item) {
                 orders.push(order);
 
                 try { localStorage.setItem("freshGulitOrders", JSON.stringify(orders)); } catch (e) {}
-                try { localStorage.removeItem("freshCart"); } catch (e) {}
+                try {
+                    localStorage.removeItem("freshCart");
+                    localStorage.removeItem("freshGulitPromo");
+                } catch (e) {}
 
                 window.location.href = "success.html";
             });
