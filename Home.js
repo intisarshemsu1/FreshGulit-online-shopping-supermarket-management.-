@@ -3,7 +3,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-   
+    
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
@@ -22,7 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-   
+    
+
     const cartCount = document.getElementById("cart-count");
 
     let cartItems =
@@ -45,119 +46,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
    
 
-    const smartHomeProducts = [
-
-        {
-            name: "Smart LED Bulb",
-            price: 250,
-            image: "img/smart-bulb.jpeg"
-        },
-
-        {
-            name: "Smart Plug",
-            price: 450,
-            image: "img/smart-plug.jpeg"
-        },
-
-        {
-            name: "Smart Security Camera",
-            price: 2500,
-            image: "img/smart-camera.jpeg"
-        },
-
-        {
-            name: "Smart Speaker",
-            price: 3500,
-            image: "img/smart-speaker.jpeg"
-        },
-
-        {
-            name: "Robot Vacuum Cleaner",
-            price: 12000,
-            image: "img/robot-vacuum.jpeg"
-        },
-
-        {
-            name: "Smart Door Lock",
-            price: 4500,
-            image: "img/smart-lock.jpeg"
-        },
-
-        {
-            name: "Smart Thermostat",
-            price: 3200,
-            image: "img/smart-thermostat.jpeg"
-        },
-
-        {
-            name: "Smart Home Hub",
-            price: 5500,
-            image: "img/smart-hub.jpeg"
-        }
-
-    ];
-
-
-    
-    const smartHomeContainer =
-        document.getElementById("smartHomeProducts");
-
-    if (smartHomeContainer) {
-
-        smartHomeProducts.forEach(function (product) {
-
-            const card = document.createElement("div");
-
-            card.className = "product-card";
-
-            card.dataset.name = product.name;
-
-            card.innerHTML = `
-                <img
-                    src="${product.image}"
-                    alt="${product.name}"
-                    loading="lazy"
-                >
-
-                <h3>${product.name}</h3>
-
-                <p>${product.price.toLocaleString()} ETB</p>
-
-                <button
-                    class="add-btn"
-                    data-product="${product.name}"
-                    type="button"
-                >
-                    + Add to Cart
-                </button>
-            `;
-
-            smartHomeContainer.appendChild(card);
-
-        });
-    }
-
-
-    
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".add-btn");
 
-        if (!button) {
-            return;
-        }
+        if (!button) return;
+
+        const productName =
+            button.dataset.product || "Product";
 
         cartItems++;
 
         updateCartCounter();
 
-        const productName =
-            button.dataset.product || "Product";
-
         const originalText = button.textContent;
 
         button.textContent = "✓ Added!";
-
         button.disabled = true;
 
         alert(productName + " added to your cart!");
@@ -172,7 +76,42 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    
+    // =================================
+    // 4. SMART HOME HORIZONTAL SCROLL
+    // =================================
+
+    const scrollButtons =
+        document.querySelectorAll(".scroll-btn");
+
+    scrollButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const targetId = button.dataset.target;
+            const direction = button.dataset.direction;
+
+            const container =
+                document.getElementById(targetId);
+
+            if (!container) return;
+
+            const distance = 480;
+
+            container.scrollBy({
+                left: direction === "right"
+                    ? distance
+                    : -distance,
+                behavior: "smooth"
+            });
+
+        });
+
+    });
+
+
+    // =================================
+    // 5. FEATURED PRODUCT SEARCH
+    // =================================
 
     const productSearch =
         document.getElementById("productSearch");
@@ -180,54 +119,49 @@ document.addEventListener("DOMContentLoaded", function () {
     const noResults =
         document.getElementById("noResults");
 
-    function searchProducts() {
+    const featuredProducts =
+        document.getElementById("featuredProducts");
 
-        if (!productSearch) {
-            return;
-        }
+    if (productSearch && featuredProducts) {
 
-        const searchValue =
-            productSearch.value.toLowerCase().trim();
+        productSearch.addEventListener("input", function () {
 
-        const productCards =
-            document.querySelectorAll(".product-card");
+            const searchValue =
+                productSearch.value.toLowerCase().trim();
 
-        let visibleProducts = 0;
+            const cards =
+                featuredProducts.querySelectorAll(".product-card");
 
-        productCards.forEach(function (card) {
+            let visibleCount = 0;
 
-            const productName =
-                (
-                    card.dataset.name ||
-                    card.querySelector("h3")?.textContent ||
-                    ""
-                ).toLowerCase();
+            cards.forEach(function (card) {
 
-            const visible =
-                productName.includes(searchValue);
+                const productName =
+                    (card.dataset.name ||
+                    card.querySelector("h3").textContent)
+                    .toLowerCase();
 
-            card.style.display = visible ? "" : "none";
+                const matches =
+                    productName.includes(searchValue);
 
-            if (visible) {
-                visibleProducts++;
+                card.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            if (noResults) {
+                noResults.style.display =
+                    visibleCount === 0 ? "block" : "none";
             }
 
         });
-
-        if (noResults) {
-
-            noResults.style.display =
-                visibleProducts === 0 ? "block" : "none";
-
-        }
-    }
-
-    if (productSearch) {
-        productSearch.addEventListener("input", searchProducts);
     }
 
 
-    
+   
 
     const newsletterForm =
         document.getElementById("newsletterForm");
@@ -244,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            if (emailInput && emailInput.value.trim() !== "") {
+            if (emailInput.value.trim() !== "") {
 
                 newsletterMessage.textContent =
                     "🎄 Thank you for joining FreshGulit!";
