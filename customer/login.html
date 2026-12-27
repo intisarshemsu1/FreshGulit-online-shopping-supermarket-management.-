@@ -9,8 +9,6 @@
         .switch-box {
             margin-top: 18px;
             text-align: center;
-            font-size: 14px;
-            color: #555;
         }
         .switch-box button {
             background: none;
@@ -18,19 +16,17 @@
             color: #176b45;
             font-weight: bold;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 15px;
             padding: 0;
             margin-top: 0;
-        }
-        .switch-box button:hover {
             text-decoration: underline;
+        }
+        .hidden {
+            display: none !important;
         }
         #register-fields label,
         #register-fields input {
             display: block;
-        }
-        .hidden {
-            display: none !important;
         }
     </style>
 </head>
@@ -52,62 +48,32 @@
 
             <div id="register-fields" class="hidden">
                 <label for="name">Full Name</label>
-                <input
-                    type="text"
-                    id="name"
-                    placeholder="Enter full name"
-                    autocomplete="off"
-                >
+                <input type="text" id="name" placeholder="Enter full name" autocomplete="off">
 
                 <label for="phone">Phone Number</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    placeholder="0900000000"
-                    autocomplete="off"
-                >
+                <input type="tel" id="phone" placeholder="0911223344" autocomplete="off">
 
                 <label for="address">Address</label>
-                <input
-                    type="text"
-                    id="address"
-                    placeholder="Bole, Addis Ababa"
-                    autocomplete="off"
-                >
+                <input type="text" id="address" placeholder="Bole, Addis Ababa" autocomplete="off">
             </div>
 
             <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter email address"
-                autocomplete="off"
-                required
-            >
+            <input type="email" id="email" placeholder="Enter email address" autocomplete="off" required>
 
             <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter password"
-                autocomplete="new-password"
-                required
-            >
+            <input type="password" id="password" placeholder="Enter password" autocomplete="new-password" required>
 
-            <button type="submit" id="submit-btn">
-                Sign In
-            </button>
+            <button type="submit" id="submit-btn">Sign In</button>
 
             <p id="login-message"></p>
 
         </form>
+
         <div class="switch-box">
             <button type="button" id="switch-btn">Create New Account</button>
         </div>
 
-        <a href="../index.html">
-            ← Back to Store
-        </a>
+        <a href="../index.html">← Back to Store</a>
 
     </div>
 
@@ -138,7 +104,8 @@
         };
 
         var isRegisterMode = false;
-var form = document.getElementById("customer-login-form");
+
+        var form = document.getElementById("customer-login-form");
         var message = document.getElementById("login-message");
         var formTitle = document.getElementById("form-title");
         var formSubtitle = document.getElementById("form-subtitle");
@@ -152,8 +119,7 @@ var form = document.getElementById("customer-login-form");
                 sessionStorage.removeItem("freshGulitCustomerLoggedIn");
             } catch (e) {}
         }
-
-        function getRegisteredCustomers() {
+function getRegisteredCustomers() {
             try {
                 var parsed = JSON.parse(localStorage.getItem("freshGulitCustomers"));
                 if (Array.isArray(parsed)) return parsed;
@@ -169,9 +135,8 @@ var form = document.getElementById("customer-login-form");
 
         function findCustomer(email) {
             var lower = email.toLowerCase();
-            if (demoAccounts[lower]) {
-                return demoAccounts[lower];
-            }
+            if (demoAccounts[lower]) return demoAccounts[lower];
+
             var list = getRegisteredCustomers();
             var found = null;
             list.forEach(function (c) {
@@ -238,7 +203,8 @@ var form = document.getElementById("customer-login-form");
                     message.textContent = "Please enter your full name.";
                     return;
                 }
-var newCustomer = {
+
+                var newCustomer = {
                     name: nameVal,
                     email: email,
                     password: password,
@@ -257,8 +223,7 @@ var newCustomer = {
                     address: newCustomer.address,
                     loggedIn: true
                 };
-
-                try {
+try {
                     localStorage.setItem("freshGulitCustomer", JSON.stringify(loggedData));
                     sessionStorage.setItem("freshGulitCustomerLoggedIn", "true");
                 } catch (e) {}
