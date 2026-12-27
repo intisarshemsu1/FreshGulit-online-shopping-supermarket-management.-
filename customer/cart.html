@@ -62,7 +62,7 @@
                 </button>
             </div>
 
-            <h3>Total: <span id="total">0</span> ETB</h3>
+            <h3>Total: <span id="total">0.00</span> ETB</h3>
 
             <a href="checkout.html" class="checkout-btn">Proceed to Checkout →</a>
         </div>
@@ -81,7 +81,10 @@
         }
 
         function saveCart(cart) {
-            try { localStorage.setItem("freshCart", JSON.stringify(cart)); } catch (e) {}
+            try {
+                localStorage.setItem("freshCart", JSON.stringify(cart));
+            } catch (e) {}
+
             var countEl = document.getElementById("count");
             var totalCount = 0;
             cart.forEach(function (item) {
@@ -96,28 +99,47 @@ function showToast(msg) {
             if (!t) return;
             t.textContent = msg;
             t.style.display = "block";
-            setTimeout(function () { t.style.display = "none"; }, 1800);
+            setTimeout(function () {
+                t.style.display = "none";
+            }, 1800);
+        }
+
+        function isPromoApplied() {
+            try {
+                return localStorage.getItem("freshGulitPromo") === "FRESH10";
+            } catch (e) {
+                return false;
+            }
         }
 
         function renderCart() {
             var container = document.getElementById("cart-items");
-            if (!container) return;
+            var totalEl = document.getElementById("total");
+            if (!container || !totalEl) return;
 
             var cart = getCart();
             container.innerHTML = "";
 
+            var promoInput = document.getElementById("promo-input");
+            if (promoInput && isPromoApplied()) {
+                promoInput.value = "FRESH10";
+            }
+
             if (cart.length === 0) {
                 container.innerHTML = '<p style="padding:20px;text-align:center;color:#777;">Your cart is empty. Go to Shop and click "Add to Cart".</p>';
-                document.getElementById("total").textContent = "0";
+                totalEl.textContent = "0.00";
                 return;
             }
 
             var grandTotal = 0;
+
             cart.forEach(function (item, index) {
                 var quantity = Number(item.quantity);
-                if (!quantity) quantity = 1;
+                if (!quantity || quantity < 1) quantity = 1;
+
                 var price = Number(item.price);
-                if (!price) price = 0;
+                if (!price || price < 0) price = 0;
+
                 var subtotal = quantity * price;
                 grandTotal += subtotal;
 
@@ -138,12 +160,12 @@ function showToast(msg) {
                 container.appendChild(row);
             });
 
-            var promoInput = document.getElementById("promo-input");
             var finalTotal = grandTotal;
-            if (promoInput && promoInput.value.trim().toUpperCase() === "FRESH10") {
+            if (isPromoApplied()) {
                 finalTotal = grandTotal * 0.9;
             }
-            document.getElementById("total").textContent = finalTotal.toFixed(2);
+
+            totalEl.textContent = finalTotal.toFixed(2);
         }
 
         document.addEventListener("click", function (event) {
@@ -158,11 +180,15 @@ function showToast(msg) {
                 var q = Number(cart[index].quantity) || 1;
                 cart[index].quantity = q + 1;
             }
+
             if (btn.dataset.action === "decrease") {
                 var q2 = Number(cart[index].quantity) || 1;
                 cart[index].quantity = q2 - 1;
-                if (cart[index].quantity <= 0) cart.splice(index, 1);
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
             }
+
             if (btn.dataset.action === "remove") {
                 cart.splice(index, 1);
             }
@@ -174,11 +200,20 @@ function showToast(msg) {
         window.applyPromo = function () {
             var input = document.getElementById("promo-input");
             if (!input) return;
-            if (input.value.trim().toUpperCase() === "FRESH10") {
+
+            var code = input.value.trim().toUpperCase();
+if (code === "FRESH10") {
+                try {
+                    localStorage.setItem("freshGulitPromo", "FRESH10");
+                } catch (e) {}
                 showToast("FRESH10 applied: 10% off!");
             } else {
+                try {
+                    localStorage.removeItem("freshGulitPromo");
+                } catch (e) {}
                 showToast("Invalid promo code. Try FRESH10");
             }
+
             renderCart();
         };
 
