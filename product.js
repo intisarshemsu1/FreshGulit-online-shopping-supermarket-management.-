@@ -55,6 +55,16 @@ var defaultProducts = [
     {name:"Monitor",price:12000,category:"Electronics",image:"img/monitor.jpeg"},
     {name:"External Hard Drive",price:6500,category:"Electronics",image:"img/hard-drive.jpeg"},
     {name:"Surge Protector",price:600,category:"Electronics",image:"img/surge-protector.jpeg"},
+    {name:"True Wireless Earbuds",price:2200,category:"Electronics",image:"img/wireless-earbuds.jpeg"},
+    {name:"Noise-Cancelling Headphones",price:4500,category:"Electronics",image:"img/noise-cancelling-headphones.jpeg"},
+    {name:"Camera Drone",price:28000,category:"Electronics",image:"img/camera-drone.jpeg"},
+    {name:"Action Camera",price:9500,category:"Electronics",image:"img/action-camera.jpeg"},
+    {name:"Graphics Tablet",price:7800,category:"Electronics",image:"img/graphics-tablet.jpeg"},
+    {name:"Ring Light",price:1300,category:"Electronics",image:"img/ring-light.jpeg"},
+    {name:"Smart Doorbell",price:4200,category:"Electronics",image:"img/smart-doorbell.jpeg"},
+    {name:"USB-C Hub",price:900,category:"Electronics",image:"img/usb-c-hub.jpeg"},
+    {name:"E-Reader",price:11000,category:"Electronics",image:"img/e-reader.jpeg"},
+    {name:"Gaming Mouse",price:1600,category:"Electronics",image:"img/gaming-mouse.jpeg"},
     {name:"Air Conditioner",price:35000,category:"Electronics",image:"img/air-conditioner.jpeg"},
 
 
