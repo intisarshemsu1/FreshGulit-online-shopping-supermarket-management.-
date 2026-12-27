@@ -881,5 +881,58 @@ products.forEach(function(product) {
 
   decorateClothingCards();
 })();
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("variant-modal");
+  const selectedVariants = { size: "M", color: "Black" };
+
+  // Toggle active size / color buttons inside #variant-modal
+  document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
+    const type = group.dataset.group; // "size" or "color"
+    const buttons = group.querySelectorAll("button");
+
+    group.addEventListener("click", (event) => {
+      const btn = event.target.closest("button");
+      if (!btn) return;
+
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedVariants[type] = btn.dataset.value;
+
+      if (type === "size") {
+        const label = document.getElementById("selectedSize");
+        if (label) label.textContent = btn.dataset.value;
+      }
+      if (type === "color") {
+        const label = document.getElementById("selectedColor");
+        if (label) label.textContent = btn.dataset.value;
+      }
+    });
+  });
+
+  // Close modal button
+  document.getElementById("close-variant-btn")?.addEventListener("click", () => {
+    if (modal) modal.hidden = true;
+  });
+
+  // Confirm Add to Cart inside modal (hook into your existing cart helper if you have one)
+  document.getElementById("confirm-variant-btn")?.addEventListener("click", () => {
+    const productName = document.getElementById("variant-product-name")?.textContent || "Product";
+    const item = {
+      name: productName,
+      size: selectedVariants.size,
+      color: selectedVariants.color
+    };
+
+    if (typeof addToCart === "function") {
+      addToCart(item);
+    } else {
+      const cart = JSON.parse(localStorage.getItem("freshgulitCart") || "[]");
+      cart.push(item);
+      localStorage.setItem("freshgulitCart", JSON.stringify(cart));
+    }
+
+    if (modal) modal.hidden = true;
+  });
+});
 
   
