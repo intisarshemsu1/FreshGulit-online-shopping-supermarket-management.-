@@ -156,9 +156,6 @@ var ALL_PRODUCTS = [
     {name:"Milkshake", price:180, category:"Drinks", image:"img/milkshake.jpeg"},
     {name:"Pineapple Juice", price:130, category:"Drinks", image:"img/pineapple-juice.jpeg"},
 
-
-
-
     
     {name:"chips", price:50, category:"Snacks", image:"img/chips.jpeg"},
     {name:"popcorn", price:60, category:"Snacks", image:"img/popcorn.jpeg"},
@@ -197,8 +194,6 @@ var ALL_PRODUCTS = [
     {name:"Exfoliating Scrub", price:330, category:"Skincare", image:"img/Exfoliating Scrub.png"},
 
 
-
-       
     {name:"Foundation", price:550, category:"Makeup", image:"img/Foundation.png"},
     {name:"Concealer", price:350, category:"Makeup", image:"img/Concealer.png"},
     {name:"Face Powder", price:400, category:"Makeup", image:"img/Face Powder.png"},
