@@ -278,6 +278,16 @@ var defaultProducts = [
 {name:"Kids Shoes",price:850,category:"Shoes",image:"img/Kids Shoes.jpeg"},
 {name:"Flip Flops",price:350,category:"Shoes",image:"img/Flip Flops.jpeg"},
 {name:"Ballet Flats",price:1400,category:"Shoes",image:"img/Ballet Flats.jpeg"},
+{name:"Basketball Shoes",price:2900,category:"Shoes",image:"img/basketball-shoes.jpeg"},
+{name:"Tennis Shoes",price:2300,category:"Shoes",image:"img/tennis-shoes.jpeg"},
+{name:"Dress Boots",price:3800,category:"Shoes",image:"img/dress-boots.jpeg"},
+{name:"Espadrilles",price:1100,category:"Shoes",image:"img/espadrilles.jpeg"},
+{name:"Slip-On Sneakers",price:1500,category:"Shoes",image:"img/slip-on-sneakers.jpeg"},
+{name:"Trail Running Shoes",price:3100,category:"Shoes",image:"img/trail-running-shoes.jpeg"},
+{name:"Mary Jane Shoes",price:1700,category:"Shoes",image:"img/mary-jane-shoes.jpeg"},
+{name:"Work Safety Boots",price:2700,category:"Shoes",image:"img/safety-boots.jpeg"},
+{name:"Cycling Shoes",price:3400,category:"Shoes",image:"img/cycling-shoes.jpeg"},
+{name:"Wedge Sandals",price:1600,category:"Shoes",image:"img/wedge-sandals.jpeg"}, 
 {name:"Hiking Boots",price:4200,category:"Shoes",image:"img/Hiking Boots.jpeg"},
 
 
