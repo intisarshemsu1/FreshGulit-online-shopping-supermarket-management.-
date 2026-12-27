@@ -1049,7 +1049,17 @@ document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
     });
   });
 
- 
+ window.openVariantModal = (product, button) => {
+    selectedProduct = product;
+    selectedButton = button;
+    selectedVariants = {};
+    document.getElementById("variant-product-name").textContent = product.name;
+    document.querySelectorAll("#variant-modal .variant-group").forEach((group) => {
+      const type = group.dataset.group;
+      populateOptions(group, product[type === "size" ? "sizes" : "colors"], type);
+    });
+    modal.hidden = false;
+  };
   document.getElementById("close-variant-btn")?.addEventListener("click", () => {
     if (modal) modal.hidden = true;
   });
