@@ -330,7 +330,17 @@ var defaultProducts = [
 {name:"Men's Formal Shirt", price:950, category:"Men's Clothing", sizes:["S","M","L","XL"], colors:["White","Light Blue","Black"], image:"img/mens-shirt.jpeg"},
 {name:"Men's Hoodie", price:1200, category:"Men's Clothing", sizes:["M","L","XL","XXL"], colors:["Black","Gray","Olive","Maroon"], image:"img/mens-hoodie.jpeg"},
 {name:"Men's Leather Belt", price:650, category:"Men's Clothing", sizes:["30","32","34","36","38"], colors:["Black","Brown","Tan"], image:"img/mens-belt.jpeg"},
-
+{name:"Men's Polo Shirt", price:750, category:"Men's Clothing", sizes:["S","M","L","XL","XXL"], colors:["Navy","White","Black","Green"], image:"img/mens-polo.jpeg"},
+{name:"Men's Chino Pants", price:1300, category:"Men's Clothing", sizes:["30","32","34","36","38"], colors:["Beige","Navy","Black","Olive"], image:"img/mens-chinos.jpeg"},
+{name:"Men's Denim Jacket", price:2200, category:"Men's Clothing", sizes:["S","M","L","XL","XXL"], colors:["Blue","Black","Light Blue"], image:"img/mens-denim-jacket.jpeg"},
+{name:"Men's Tracksuit Set", price:1800, category:"Men's Clothing", sizes:["M","L","XL","XXL"], colors:["Black","Gray","Navy"], image:"img/mens-tracksuit.jpeg"},
+{name:"Men's Cargo Shorts", price:850, category:"Men's Clothing", sizes:["30","32","34","36"], colors:["Olive","Beige","Black","Gray"], image:"img/mens-cargo-shorts.jpeg"},
+{name:"Men's Crewneck Sweater", price:1150, category:"Men's Clothing", sizes:["S","M","L","XL"], colors:["Gray","Black","Navy","Maroon"], image:"img/mens-sweater.jpeg"},
+{name:"Men's Blazer Jacket", price:3500, category:"Men's Clothing", sizes:["M","L","XL","XXL"], colors:["Black","Navy","Gray"], image:"img/mens-blazer.jpeg"},
+{name:"Men's Leather Wallet", price:550, category:"Men's Clothing", sizes:["One Size"], colors:["Black","Brown","Tan"], image:"img/mens-wallet.jpeg"},
+{name:"Men's Casual Joggers", price:1050, category:"Men's Clothing", sizes:["S","M","L","XL","XXL"], colors:["Black","Gray","Olive","Navy"], image:"img/mens-joggers.jpeg"},
+{name:"Men's Baseball Cap", price:350, category:"Men's Clothing", sizes:["One Size"], colors:["Black","Navy","White","Gray"], image:"img/mens-cap.jpeg"},
+    
 {name:"Women's Floral Dress", price:1300, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Red","Pink","Yellow","Blue"], image:"img/womens-dress.jpeg"},
 {name:"Women's High-Waist Jeans", price:1350, category:"Women's Clothing", sizes:["26","28","30","32","34"], colors:["Light Blue","Dark Blue","Black"], image:"img/womens-jeans.jpeg"},
 {name:"Women's Knit Sweater", price:1100, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Cream","Beige","Pink","Black"], image:"img/womens-sweater.jpeg"},
