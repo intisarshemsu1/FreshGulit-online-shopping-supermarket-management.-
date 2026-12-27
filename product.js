@@ -447,7 +447,28 @@ var defaultProducts = [
 {name:"Exercise Ball",price:1200,category:"Sports & Fitness",image:"img/exercise-ball.jpeg"},
 {name:"Push-up Bars",price:700,category:"Sports & Fitness",image:"img/pushup-bars.jpeg"},
 {name:"Gym Bag",price:1300,category:"Sports & Fitness",image:"img/gym-bag.jpeg"},
-{name:"Sports Socks Pack",price:320,category:"Sports & Fitness",image:"img/sports-socks.jpeg"}
+{name:"Sports Socks Pack",price:320,category:"Sports & Fitness",image:"img/sports-socks.jpeg"},
+
+ {name:"Garden Shovel",price:450,category:"Garden & Outdoor",image:"img/garden-shovel.jpeg"},
+{name:"Watering Can",price:380,category:"Garden & Outdoor",image:"img/watering-can.jpeg"},
+{name:"Flower Pot Set",price:550,category:"Garden & Outdoor",image:"img/flower-pots.jpeg"},
+{name:"Plant Soil Bag",price:180,category:"Garden & Outdoor",image:"img/plant-soil.jpeg"},
+{name:"Fertilizer Pack",price:320,category:"Garden & Outdoor",image:"img/fertilizer.jpeg"},
+{name:"Pruning Shears",price:480,category:"Garden & Outdoor",image:"img/pruning-shears.jpeg"},
+{name:"Garden Gloves",price:160,category:"Garden & Outdoor",image:"img/garden-gloves.jpeg"},
+{name:"Grass Seeds Pack",price:240,category:"Garden & Outdoor",image:"img/grass-seeds.jpeg"},
+{name:"Garden Hose Pipe",price:950,category:"Garden & Outdoor",image:"img/hose-pipe.jpeg"},
+{name:"Lawn Sprinkler",price:620,category:"Garden & Outdoor",image:"img/sprinkler.jpeg"},
+{name:"Bird Feeder",price:350,category:"Garden & Outdoor",image:"img/bird-feeder.jpeg"},
+{name:"Outdoor Planter Box",price:780,category:"Garden & Outdoor",image:"img/planter-box.jpeg"},
+{name:"Wheelbarrow",price:2900,category:"Garden & Outdoor",image:"img/wheelbarrow.jpeg"},
+{name:"Garden Rake",price:520,category:"Garden & Outdoor",image:"img/garden-rake.jpeg"},
+{name:"Garden Hoe",price:460,category:"Garden & Outdoor",image:"img/garden-hoe.jpeg"},
+{name:"Plant Spray Bottle",price:190,category:"Garden & Outdoor",image:"img/spray-bottle.jpeg"},
+{name:"Hedge Trimmer",price:4200,category:"Garden & Outdoor",image:"img/hedge-trimmer.jpeg"},
+{name:"Solar Garden Light",price:750,category:"Garden & Outdoor",image:"img/solar-garden-light.jpeg"},
+{name:"Garden Fence Roll",price:1100,category:"Garden & Outdoor",image:"img/garden-fence.jpeg"},
+{name:"Spray Nozzle",price:210,category:"Garden & Outdoor",image:"img/spray-nozzle.jpeg"}
 
     
 ];
