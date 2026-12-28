@@ -400,7 +400,6 @@ var defaultProducts = [
 {name:"Fleece Hoodie", price:650, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Pink","Blue","Gray","Black"], image:"img/kids-hoodie.jpeg"},
 {name:"Party Dress", price:950, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Pink","Purple","White","Red"], image:"img/kids-dress.jpeg"},
 {name:"Jogger Set", price:780, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Navy","Gray","Red","Black"], image:"img/jogger-set.jpeg"},
-{name:"Polo Shirt", price:420, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["White","Navy","Sky Blue","Green"], image:"img/mens-polo.jpeg"},
 {name:"Puffer Jacket", price:1650, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Blue","Red","Black","Pink"], image:"img/puffer-jacket.jpeg"},
 {name:"Cargo Shorts", price:520, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Olive","Beige","Gray","Navy"], image:"img/cargo-shorts.jpeg"},
 {name:"Cardigan Sweater", price:680, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Cream","Pink","Lavender","Navy"], image:"img/kids-cozy-sweater.jpeg"},
