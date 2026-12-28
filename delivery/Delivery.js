@@ -221,7 +221,9 @@ function renderHistory() {
     saveOrders();
     renderDashboard();
 }
-function unlockDashboard() {
+function unlockDashboard(event) {
+    if (event) event.preventDefault();
+
     const username = document.getElementById("driverUser").value.trim().toLowerCase();
     const password = document.getElementById("driverPass").value;
     const account = deliveryAccounts[username];
