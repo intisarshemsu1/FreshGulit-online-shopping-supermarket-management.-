@@ -56,6 +56,7 @@
             cursor: pointer;
             margin-bottom: 8px;
         }
+        .btn-cart:hover { background: #0f4f33; }
         .btn-remove {
             width: 100%;
             background: #fff0f3;
@@ -66,6 +67,7 @@
             font-weight: bold;
             cursor: pointer;
         }
+        .btn-remove:hover { background: #ffe0e6; }
         .empty-box {
             text-align: center;
             padding: 60px 20px;
@@ -114,36 +116,84 @@
         }
 
         function saveWishlist(list) {
-            try { localStorage.setItem("freshWishlist", JSON.stringify(list)); } catch (e) {}
+            try {
+                localStorage.setItem("freshWishlist", JSON.stringify(list));
+            } catch (e) {}
         }
-function addToCart(item) {
-            var cart = [];
+
+        function safeStr(v) {
+            if (v === undefined) return "";
+            if (v === null) return "";
+            return String(v);
+        }
+
+        function getCart() {
             try {
                 var c = JSON.parse(localStorage.getItem("freshCart"));
-                if (Array.isArray(c)) cart = c;
+                if (Array.isArray(c)) return c;
             } catch (e) {}
+            return [];
+        }
 
+        function saveCart(cart) {
+            try {
+                localStorage.setItem("freshCart", JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        function updateCartBadge() {
+            var cart = getCart();
+            var total = 0;
+            cart.forEach(function (item) {
+                var q = Number(item.quantity);
+                if (isNaN(q)) q = 1;
+                total += q;
+            });
+            var el = document.getElementById("cart-count");
+            if (el) el.textContent = total;
+            var el2 = document.getElementById("count");
+            if (el2) el2.textContent = total;
+        }
+
+        function fixImagePath(img) {
+            var path = safeStr(img);
+            if (path === "") return "../img/no-image.png";
+            if (path.indexOf("http") === 0) return path;
+            if (path.indexOf("data:") === 0) return path;
+            if (path.indexOf("../") === 0) return path;
+            return "../" + path;
+        }
+
+        function addToCart(item) {
+            var cart = getCart();
+            var targetName = safeStr(item.name).toLowerCase();
             var existing = null;
+
             cart.forEach(function (ci) {
-                if (String(ci.name  "").toLowerCase() === String(item.name  "").toLowerCase()) {
-                    existing = ci;
-                }
+                var cName = safeStr(ci.name).toLowerCase();
+                if (cName === targetName) existing = ci;
             });
 
             if (existing) {
-                existing.quantity = (Number(existing.quantity) || 1) + 1;
+                var q = Number(existing.quantity);
+                if (isNaN(q)) q = 1;
+                existing.quantity = q + 1;
             } else {
+                var priceNum = Number(item.price);
+                if (isNaN(priceNum)) priceNum = 0;
+
                 cart.push({
-                    name: item.name,
-                    price: Number(item.price) || 0,
-                    image: item.image || "img/no-image.png",
-                    category: item.category || "",
+                    name: safeStr(item.name),
+                    price: priceNum,
+                    image: safeStr(item.image),
+                    category: safeStr(item.category),
                     quantity: 1
                 });
             }
 
-            try { localStorage.setItem("freshCart", JSON.stringify(cart)); } catch (e) {}
-            alert(item.name + " added to cart 🛒");
+            saveCart(cart);
+            updateCartBadge();
+            alert(safeStr(item.name) + " added to cart 🛒");
         }
 
         function removeFromWishlist(index) {
@@ -157,51 +207,67 @@ function addToCart(item) {
         function renderWishlist() {
             var grid = document.getElementById("wishlist-items");
             var empty = document.getElementById("wishlist-empty");
-            var list = getWishlist();
+            if (!grid) return;
 
+            var list = getWishlist();
             grid.innerHTML = "";
 
             if (list.length === 0) {
                 grid.style.display = "none";
-                empty.style.display = "block";
+                if (empty) empty.style.display = "block";
                 return;
             }
 
             grid.style.display = "grid";
-            empty.style.display = "none";
+            if (empty) empty.style.display = "none";
 
             list.forEach(function (item, index) {
                 var card = document.createElement("div");
                 card.className = "wishlist-card";
 
-                var img = item.image || "img/no-image.png";
+                var name = safeStr(item.name);
+                if (name === "") name = "Product";
 
-                card.innerHTML =
-                    '<img src="' + img + '" alt="' + String(item.name || "") + '">' +
-                    '<h3>' + String(item.name || "Product") + '</h3>' +
-                    '<p class="price">' + (Number(item.price) || 0) + ' ETB</p>' +
-                    '<button type="button" class="btn-cart">🛒 Add to Cart</button>' +
-                    '<button type="button" class="btn-remove">Remove</button>';
+                var priceNum = Number(item.price);
+                if (isNaN(priceNum)) priceNum = 0;
+
+                var imgPath = fixImagePath(item.image);
+
+                var html = "";
+                html += '<img src="' + imgPath + '" alt="' + name + '">';
+                html += '<h3>' + name + '</h3>';
+                html += '<p class="price">' + priceNum + ' ETB</p>';
+                html += '<button type="button" class="btn-cart">🛒 Add to Cart</button>';
+                html += '<button type="button" class="btn-remove">Remove</button>';
+
+                card.innerHTML = html;
 
                 var imgEl = card.querySelector("img");
                 if (imgEl) {
                     imgEl.addEventListener("error", function () {
-                        this.src = "img/no-image.png";
+                        this.src = "../img/no-image.png";
                     });
                 }
 
-                card.querySelector(".btn-cart").addEventListener("click", function () {
-                    addToCart(item);
-                });
+                var cartBtn = card.querySelector(".btn-cart");
+                if (cartBtn) {
+                    cartBtn.addEventListener("click", function () {
+                        addToCart(item);
+                    });
+                }
 
-                card.querySelector(".btn-remove").addEventListener("click", function () {
-                    removeFromWishlist(index);
-                });
+                var removeBtn = card.querySelector(".btn-remove");
+                if (removeBtn) {
+                    removeBtn.addEventListener("click", function () {
+                        removeFromWishlist(index);
+                    });
+                }
 
                 grid.appendChild(card);
             });
         }
 
+        updateCartBadge();
         renderWishlist();
     })();
     </script>
