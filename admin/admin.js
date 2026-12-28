@@ -120,7 +120,6 @@ function saveOrders() {
     return saveStorage("freshGulitOrders", orders);
 }
 
-/* 3. CREATE NEW DASHBOARD ELEMENTS */
 
 function createAdminExtras() {
 
@@ -129,8 +128,6 @@ function createAdminExtras() {
     const customersPage = document.getElementById("customers");
 
     if (!dashboard || !ordersPage || !customersPage) return;
-
-    /* Dashboard chart and top products */
 
     if (!document.getElementById("weekly-sales-panel")) {
         dashboard.insertAdjacentHTML("beforeend", `
@@ -148,7 +145,6 @@ function createAdminExtras() {
         `);
     }
 
-    /* Order search and filter */
 
     const orderPanel = ordersPage.querySelector(".panel");
 
@@ -174,8 +170,6 @@ function createAdminExtras() {
 
         orderPanel.insertBefore(controls, orderPanel.firstChild);
     }
-
-    /* Customer search and summary */
 
     const customerPanel = customersPage.querySelector(".panel");
 
@@ -213,7 +207,6 @@ function createAdminExtras() {
 
 }
 
-/* 4. NAVIGATION */
 
 const navigationLinks = document.querySelectorAll(".nav-link");
 const pages = document.querySelectorAll(".page");
@@ -251,7 +244,7 @@ navigationLinks.forEach(function(link) {
 
 });
 
-/* 5. LOGOUT */
+
 
 function logoutAdmin() {
     sessionStorage.removeItem("freshGulitAdminLoggedIn");
@@ -264,7 +257,6 @@ document.getElementById("logout-btn")
 document.getElementById("settings-logout-btn")
     ?.addEventListener("click", logoutAdmin);
 
-/* 6. DASHBOARD STATISTICS */
 
 function updateDashboard() {
 
@@ -310,7 +302,6 @@ function updateDashboard() {
 
 }
 
-/* 7. RECENT ORDERS */
 
 function displayRecentOrders() {
 
@@ -351,7 +342,6 @@ function displayRecentOrders() {
 
 }
 
-/* 8. WEEKLY SALES CHART */
 
 function displayWeeklySales() {
 
@@ -417,7 +407,7 @@ function displayWeeklySales() {
 
 }
 
-/* 9. TOP-SELLING PRODUCTS */
+
 
 function displayTopProducts() {
 
@@ -471,7 +461,7 @@ function displayTopProducts() {
 
 }
 
-/* 10. PRODUCT MANAGEMENT */
+
 
 const productForm = document.getElementById("product-form");
 const addProductButton = document.getElementById("add-product-btn");
@@ -561,7 +551,7 @@ productForm.addEventListener("submit", function(event) {
 
 });
 
-/* 11. DISPLAY PRODUCTS */
+
 
 function displayProducts(searchTerm = "") {
 
@@ -615,7 +605,6 @@ productSearch.addEventListener("input", function(event) {
     displayProducts(event.target.value);
 });
 
-/* 12. EDIT AND DELETE PRODUCTS */
 
 document.getElementById("product-list").addEventListener("click", function(event) {
 
@@ -666,7 +655,7 @@ document.getElementById("product-list").addEventListener("click", function(event
 
 });
 
-/* 13. INVENTORY */
+
 
 function displayInventory() {
 
@@ -702,7 +691,7 @@ function displayInventory() {
 
 }
 
-/* 14. ORDER MANAGEMENT */
+
 
 function displayOrders() {
 
@@ -788,7 +777,7 @@ function displayOrders() {
 
 }
 
-/* 15. ORDER DETAILS */
+
 
 document.getElementById("order-list").addEventListener("click", function(event) {
 
@@ -824,7 +813,7 @@ document.getElementById("order-list").addEventListener("click", function(event) 
 
 });
 
-/* 16. ORDER STATISTICS */
+
 
 function updateOrderStatistics() {
 
@@ -847,7 +836,6 @@ function updateOrderStatistics() {
 
 }
 
-/* 17. CHANGE ORDER STATUS */
 
 document.getElementById("order-list").addEventListener("change", function(event) {
 
@@ -871,7 +859,7 @@ document.getElementById("order-list").addEventListener("change", function(event)
 
 });
 
-/* 18. ORDER SEARCH AND FILTER EVENTS */
+
 
 document.addEventListener("input", function(event) {
     if (event.target.id === "order-search") {
@@ -889,7 +877,6 @@ document.addEventListener("change", function(event) {
     }
 });
 
-/* 19. CUSTOMER MANAGEMENT */
 
 function displayCustomers() {
 
@@ -992,7 +979,7 @@ function displayCustomers() {
 
 }
 
-/* 20. CUSTOMER DETAILS */
+
 
 document.getElementById("customer-list").addEventListener("click", function(event) {
 
@@ -1026,7 +1013,7 @@ document.getElementById("customer-list").addEventListener("click", function(even
 
 });
 
-/* 21. REFRESH EVERYTHING */
+
 
 function refreshAdmin() {
 
@@ -1042,7 +1029,6 @@ function refreshAdmin() {
 
 }
 
-/* 22. INITIALIZE */
 
 createAdminExtras();
 refreshAdmin();
