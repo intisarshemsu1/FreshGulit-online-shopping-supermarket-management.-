@@ -28,7 +28,6 @@ body { background: #f4f6fa; font-family: Arial, sans-serif; margin: 0; color: #2
 .form-grid label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 6px; color: #176b45; }
 .form-grid input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
 .save-btn { margin-top: 16px; background: #176b45; color: white; border: none; padding: 11px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
-.save-btn:hover { background: #0f4f33; }
 #save-msg { margin-top: 10px; font-weight: bold; font-size: 14px; }
 table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 th { background: #176b45; color: white; padding: 11px; text-align: left; font-size: 14px; }
@@ -64,21 +63,21 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
 </div>
 
 <div class="account-wrap">
+
     <div id="guest-section" class="account-card" style="display:none; text-align:center;">
-<div class="guest-avatar">👤</div>
+        <div class="guest-avatar">👤</div>
         <h2 style="color:#176b45; margin-bottom:8px;">Guest Account</h2>
         <p style="color:#555; font-size:15px; margin-bottom:22px;">
             You are not signed in. Please sign in to view your customer information, update your details, and see your order history.
         </p>
         <div class="btn-row" style="justify-content:center;">
             <a href="login.html" class="btn-green">🔑 Sign In</a>
-            <a href="login.html?register=1"
-                class="btn-blue">📝 Create New Account</a>
+            <a href="login.html?register=1" class="btn-blue">📝 Create New Account</a>
             <a href="../product.html" class="btn-dark">🛍️ Continue Shopping</a>
         </div>
     </div>
-    <div id="member-section" style="display:none;">
 
+    <div id="member-section" style="display:none;">
         <div class="account-card">
             <h3>Customer Information</h3>
             <p class="info-line"><strong>Name:</strong> <span id="c-name">—</span></p>
@@ -92,7 +91,7 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
 
         <div class="account-card">
             <h3>Update My Information</h3>
-            <form id="update-form">
+            <form id="update-form" onsubmit="return false;">
                 <div class="form-grid">
                     <div>
                         <label for="u-name">Full Name</label>
@@ -111,7 +110,7 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
                         <input type="text" id="u-address" required>
                     </div>
                 </div>
-                <button type="submit" class="save-btn">Save Changes</button>
+                <button type="button" class="save-btn" onclick="saveProfileChanges()">Save Changes</button>
                 <p id="save-msg"></p>
             </form>
         </div>
@@ -139,322 +138,283 @@ td { padding: 11px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
                 <a href="cart.html" class="btn-blue">🛒 View Cart</a>
             </div>
         </div>
-
     </div>
 
 </div>
 
 <script>
-(function () {
-    var customer = null;
-    var logged = false;
+var customer = null;
+var logged = false;
 
-    try {
-        customer = JSON.parse(localStorage.getItem("freshGulitCustomer"));
-    } catch (e) {
-        customer = null;
+try {
+    customer = JSON.parse(localStorage.getItem("freshGulitCustomer"));
+} catch (e) {
+    customer = null;
+}
+
+try {
+    if (sessionStorage.getItem("freshGulitCustomerLoggedIn") === "true") {
+        logged = true;
     }
+} catch (e) {}
 
-    try {
-        if (sessionStorage.getItem("freshGulitCustomerLoggedIn") === "true") {
+if (logged === false) {
+    if (customer) {
+        if (customer.loggedIn === true) {
             logged = true;
         }
+    }
+}
+
+if (logged === true) {
+    if (!customer) logged = false;
+}
+if (logged === true) {
+    if (!customer.email) logged = false;
+}
+
+function safeStr(v) {
+    if (v === undefined) return "";
+    if (v === null) return "";
+    return String(v);
+}
+
+function toNum(v) {
+    var n = Number(v);
+    if (isNaN(n)) return 0;
+    return n;
+}
+
+function getOrders() {
+    try {
+        var arr = JSON.parse(localStorage.getItem("freshGulitOrders"));
+        if (Array.isArray(arr)) return arr;
     } catch (e) {}
+    return [];
+}
 
-    if (!logged) {
-        if (customer) {
-            if (customer.loggedIn === true) {
-                logged = true;
+function saveOrders(orders) {
+    try { localStorage.setItem("freshGulitOrders", JSON.stringify(orders)); } catch (e) {}
+}
+
+function orderMatches(o, cust) {
+    if (!o) return false;
+    var cName = safeStr(cust.name).toLowerCase().trim();
+    var cEmail = safeStr(cust.email).toLowerCase().trim();
+    var cPhone = safeStr(cust.phone).trim();
+
+    var oName = "";
+    if (typeof o.customer === "string") {
+        oName = o.customer.toLowerCase().trim();
+    } else if (o.customer) {
+        if (o.customer.name) oName = safeStr(o.customer.name).toLowerCase().trim();
+    }
+    var oCName = safeStr(o.customerName).toLowerCase().trim();
+    var oInfoName = "";
+    if (o.customerInfo) oInfoName = safeStr(o.customerInfo.name).toLowerCase().trim();
+    var oInfoPhone = "";
+    if (o.customerInfo) oInfoPhone = safeStr(o.customerInfo.phone).trim();
+    var oEmail = safeStr(o.customerEmail).toLowerCase().trim();
+    if (!oEmail) oEmail = safeStr(o.email).toLowerCase().trim();
+
+    if (cName !== "") {
+        if (oName === cName) return true;
+        if (oCName === cName) return true;
+        if (oInfoName === cName) return true;
+    }
+    if (cEmail !== "") {
+        if (oEmail === cEmail) return true;
+    }
+    if (cPhone !== "") {
+        if (oInfoPhone === cPhone) return true;
+    }
+    return false;
+}
+
+function renderInfo() {
+    var n = safeStr(customer.name);
+    var e = safeStr(customer.email);
+    var p = safeStr(customer.phone);
+    var a = safeStr(customer.address);
+    if (n === "") n = "—";
+    if (e === "") e = "—";
+    if (p === "") p = "—";
+    if (a === "") a = "—";
+
+    document.getElementById("c-name").textContent = n;
+    document.getElementById("c-email").textContent = e;
+    document.getElementById("c-phone").textContent = p;
+    document.getElementById("c-address").textContent = a;
+
+    document.getElementById("u-name").value = safeStr(customer.name);
+    document.getElementById("u-email").value = safeStr(customer.email);
+    document.getElementById("u-phone").value = safeStr(customer.phone);
+    document.getElementById("u-address").value = safeStr(customer.address);
+}
+
+function renderOrders() {
+    var all = getOrders();
+    var mine = [];
+    all.forEach(function (o) {
+        if (orderMatches(o, customer)) mine.push(o);
+    });
+
+    var spent = 0;
+    mine.forEach(function (o) {
+        var st = safeStr(o.status).toLowerCase();
+        if (st !== "cancelled") {
+            var t = toNum(o.total);
+            if (t === 0) {
+                var alt = toNum(o.amount);
+                if (alt !== 0) t = alt;
             }
+            spent += t;
         }
-    }
+    });
 
-    if (logged) {
-        if (!customer) {
-            logged = false;
-        }
-    }
+    document.getElementById("c-total-orders").textContent = mine.length;
+    document.getElementById("c-total-spent").textContent = spent.toFixed(2) + " ETB";
 
-    if (logged) {
-        if (!customer.email) {
-            logged = false;
-        }
-    }
-var guestSection = document.getElementById("guest-section");
-    var memberSection = document.getElementById("member-section");
-    var signinLink = document.getElementById("signin-link");
-    var logoutLink = document.getElementById("logout-link");
+    var tbody = document.getElementById("orders-body");
+    tbody.innerHTML = "";
 
-    if (!logged) {
-        guestSection.style.display = "block";
-        memberSection.style.display = "none";
-        signinLink.style.display = "inline-block";
-        logoutLink.style.display = "none";
+    if (mine.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#777;">No orders yet.</td></tr>';
         return;
     }
 
-    guestSection.style.display = "none";
-    memberSection.style.display = "block";
-    signinLink.style.display = "none";
-    logoutLink.style.display = "inline-block";
+    for (var i = mine.length - 1; i >= 0; i--) {
+        var o = mine[i];
+        var tr = document.createElement("tr");
+        var id = safeStr(o.id);
+        if (id === "") id = "—";
+        var date = safeStr(o.date).slice(0, 10);
+        if (date === "") date = "—";
+        var tVal = toNum(o.total);
+        if (tVal === 0) {
+            var alt2 = toNum(o.amount);
+            if (alt2 !== 0) tVal = alt2;
+        }
+        var totalTxt = tVal.toFixed(2) + " ETB";
+        var stTxt = safeStr(o.status);
+        if (stTxt === "") stTxt = "Pending";
 
-    function safeStr(v) {
-        if (v === undefined) { return ""; }
-        if (v === null) { return ""; }
-        return String(v);
+        tr.innerHTML = "<td>#" + id + "</td><td>" + date + "</td><td>" + totalTxt + "</td><td>" + stTxt + "</td>";
+        tbody.appendChild(tr);
     }
+}
 
-    function toNum(v) {
-        var n = Number(v);
-        if (isNaN(n)) { return 0; }
-        return n;
+function saveProfileChanges() {
+    var msg = document.getElementById("save-msg");
+    var newName = document.getElementById("u-name").value.trim();
+    var newEmail = document.getElementById("u-email").value.trim().toLowerCase();
+    var newPhone = document.getElementById("u-phone").value.trim();
+    var newAddr = document.getElementById("u-address").value.trim();
+
+    if (newName === "") {
+        msg.style.color = "#b51f32";
+        msg.textContent = "Please enter your full name.";
+        return;
     }
-
-    function getOrders() {
-        try {
-            var arr = JSON.parse(localStorage.getItem("freshGulitOrders"));
-            if (Array.isArray(arr)) { return arr; }
-        } catch (e) {}
-        return [];
+    if (newEmail.indexOf("@") === -1) {
+        msg.style.color = "#b51f32";
+        msg.textContent = "Please enter a valid email address.";
+        return;
     }
-
-    function saveOrders(orders) {
-        try { localStorage.setItem("freshGulitOrders", JSON.stringify(orders)); } catch (e) {}
+    if (newEmail.indexOf(".") === -1) {
+        msg.style.color = "#b51f32";
+        msg.textContent = "Please enter a valid email address.";
+        return;
     }
+    if (newPhone === "") newPhone = "0911223344";
+    if (newAddr === "") newAddr = "Addis Ababa";
 
-    function orderMatchesCustomer(order, cust) {
-        if (!order) { return false; }
+    var oldEmail = safeStr(customer.email);
+    var oldName = safeStr(customer.name);
+    var oldPhone = safeStr(customer.phone);
 
-        var cName = safeStr(cust.name).toLowerCase().trim();
-        var cEmail = safeStr(cust.email).toLowerCase().trim();
-        var cPhone = safeStr(cust.phone).trim();
+    customer.name = newName;
+    customer.email = newEmail;
+    customer.phone = newPhone;
+    customer.address = newAddr;
+    customer.loggedIn = true;
 
-        var oCustomer = "";
-        if (typeof order.customer === "string") {
-            oCustomer = order.customer.toLowerCase().trim();
-        } else if (order.customer) {
-            if (order.customer.name) {
-                oCustomer = safeStr(order.customer.name).toLowerCase().trim();
-            }
-        }
+    try { localStorage.setItem("freshGulitCustomer", JSON.stringify(customer)); } catch (e) {}
 
-        var oCustomerName = safeStr(order.customerName).toLowerCase().trim();
-        var oInfoName = "";
-        if (order.customerInfo) {
-            oInfoName = safeStr(order.customerInfo.name).toLowerCase().trim();
-        }
-        var oInfoPhone = "";
-        if (order.customerInfo) {
-            oInfoPhone = safeStr(order.customerInfo.phone).trim();
-        }
-
-        var oEmail = safeStr(order.customerEmail).toLowerCase().trim();
-        if (!oEmail) {
-            oEmail = safeStr(order.email).toLowerCase().trim();
-        }
-
-        if (cName) {
-            if (oCustomer === cName) { return true; }
-            if (oCustomerName === cName) { return true; }
-            if (oInfoName === cName) { return true; }
-        }
-        if (cEmail) {
-            if (oEmail === cEmail) { return true; }
-        }
-        if (cPhone) {
-            if (oInfoPhone === cPhone) { return true; }
-        }
-        return false;
-    }
-
-    function renderInfo() {
-        var nameVal = safeStr(customer.name);
-        if (!nameVal) { nameVal = "—"; }
-        document.getElementById("c-name").textContent = nameVal;
-
-        var emailVal = safeStr(customer.email);
-        if (!emailVal) { emailVal = "—"; }
-        document.getElementById("c-email").textContent = emailVal;
-
-        var phoneVal = safeStr(customer.phone);
-        if (!phoneVal) { phoneVal = "—"; }
-        document.getElementById("c-phone").textContent = phoneVal;
-
-        var addrVal = safeStr(customer.address);
-        if (!addrVal) { addrVal = "—"; }
-        document.getElementById("c-address").textContent = addrVal;
-
-        document.getElementById("u-name").value = safeStr(customer.name);
-        document.getElementById("u-email").value = safeStr(customer.email);
-        document.getElementById("u-phone").value = safeStr(customer.phone);
-        document.getElementById("u-address").value = safeStr(customer.address);
-    }
-
-    function renderOrders() {
-        var allOrders = getOrders();
-        var myOrders = allOrders.filter(function (o) {
-            return orderMatchesCustomer(o, customer);
-        });
-var totalSpent = 0;
-        myOrders.forEach(function (o) {
-            var st = safeStr(o.status).toLowerCase();
-            if (st !== "cancelled") {
-                var t = toNum(o.total);
-                if (t === 0) {
-                    var a = toNum(o.amount);
-                    if (a !== 0) { t = a; }
+    try {
+        var list = JSON.parse(localStorage.getItem("freshGulitCustomers"));
+        if (!Array.isArray(list)) list = [];
+        var found = false;
+        list.forEach(function (item) {
+            if (item) {
+                if (item.email) {
+                    if (item.email.toLowerCase() === oldEmail.toLowerCase()) {
+                        item.name = customer.name;
+                        item.email = customer.email;
+                        item.phone = customer.phone;
+                        item.address = customer.address;
+                        found = true;
+                    }
                 }
-                totalSpent += t;
             }
         });
-
-        document.getElementById("c-total-orders").textContent = myOrders.length;
-        document.getElementById("c-total-spent").textContent = totalSpent.toFixed(2) + " ETB";
-
-        var tbody = document.getElementById("orders-body");
-        tbody.innerHTML = "";
-
-        if (myOrders.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#777;">No orders yet.</td></tr>';
-            return;
+        if (found === false) {
+            list.push({
+                name: customer.name,
+                email: customer.email,
+                phone: customer.phone,
+                address: customer.address
+            });
         }
+        localStorage.setItem("freshGulitCustomers", JSON.stringify(list));
+    } catch (e) {}
 
-        var i;
-        for (i = myOrders.length - 1; i >= 0; i--) {
-            var o = myOrders[i];
-            var tr = document.createElement("tr");
-
-            var idVal = safeStr(o.id);
-            if (!idVal) { idVal = "—"; }
-
-            var dateStr = safeStr(o.date);
-            var dateVal = dateStr.slice(0, 10);
-            if (!dateVal) { dateVal = "—"; }
-
-            var tVal = toNum(o.total);
-            if (tVal === 0) {
-                var av = toNum(o.amount);
-                if (av !== 0) { tVal = av; }
+    try {
+        var orders = getOrders();
+        var changed = false;
+        orders.forEach(function (o) {
+            var matchEmail = safeStr(o.customerEmail).toLowerCase();
+            var matchName = safeStr(o.customer).toLowerCase();
+            if (matchEmail === oldEmail.toLowerCase()) {
+                o.customer = customer.name;
+                o.customerName = customer.name;
+                o.customerEmail = customer.email;
+                changed = true;
+            } else if (matchName === oldName.toLowerCase()) {
+                o.customer = customer.name;
+                o.customerName = customer.name;
+                o.customerEmail = customer.email;
+                changed = true;
             }
-            var totalText = tVal.toFixed(2) + " ETB";
-
-            var statusText = safeStr(o.status);
-            if (!statusText) { statusText = "Pending"; }
-
-            tr.innerHTML = "<td>#" + idVal + "</td>" +
-                           "<td>" + dateVal + "</td>" +
-                           "<td>" + totalText + "</td>" +
-                           "<td>" + statusText + "</td>";
-
-            tbody.appendChild(tr);
-        }
-    }
+        });
+        if (changed === true) saveOrders(orders);
+    } catch (e) {}
 
     renderInfo();
     renderOrders();
 
-    var updateForm = document.getElementById("update-form");
-    updateForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+    msg.style.color = "#176b45";
+    msg.textContent = "✓ Information updated successfully!";
+}
 
-        var newName = document.getElementById("u-name").value.trim();
-        var newEmail = document.getElementById("u-email").value.trim().toLowerCase();
-        var newPhone = document.getElementById("u-phone").value.trim();
-        var newAddress = document.getElementById("u-address").value.trim();
-        var msg = document.getElementById("save-msg");
+var guest = document.getElementById("guest-section");
+var member = document.getElementById("member-section");
+var signinLink = document.getElementById("signin-link");
+var logoutLink = document.getElementById("logout-link");
 
-        if (!newName) {
-            msg.style.color = "#b51f32";
-            msg.textContent = "Please enter your full name.";
-            return;
-        }
-        if (newEmail.indexOf("@") === -1) {
-            msg.style.color = "#b51f32";
-            msg.textContent = "Please enter a valid email address.";
-            return;
-        }
-        if (newEmail.indexOf(".") === -1) {
-            msg.style.color = "#b51f32";
-            msg.textContent = "Please enter a valid email address.";
-            return;
-        }
-        if (!newPhone) { newPhone = "0911223344"; }
-        if (!newAddress) { newAddress = "Addis Ababa"; }
-
-        var oldCustomer = {
-            name: safeStr(customer.name),
-            email: safeStr(customer.email),
-            phone: safeStr(customer.phone),
-            address: safeStr(customer.address)
-        };
-
-        customer.name = newName;
-        customer.email = newEmail;
-        customer.phone = newPhone;
-        customer.address = newAddress;
-        customer.loggedIn = true;
-
-        try { localStorage.setItem("freshGulitCustomer", JSON.stringify(customer)); } catch (e) {}
-
-        try {
-            var list = JSON.parse(localStorage.getItem("freshGulitCustomers"));
-            if (!Array.isArray(list)) { list = []; }
-
-            var found = false;
-            list.forEach(function (item) {
-                if (!item) { return; }
-                var ie = safeStr(item.email).toLowerCase();
-if (ie === oldCustomer.email.toLowerCase()) {
-                    item.name = customer.name;
-                    item.email = customer.email;
-                    item.phone = customer.phone;
-                    item.address = customer.address;
-                    if (!item.password) {
-                        if (customer.password) { item.password = customer.password; }
-                    }
-                    found = true;
-                }
-            });
-
-            if (!found) {
-                var newItem = {
-                    name: customer.name,
-                    email: customer.email,
-                    phone: customer.phone,
-                    address: customer.address
-                };
-                if (customer.password) { newItem.password = customer.password; }
-                list.push(newItem);
-            }
-
-            localStorage.setItem("freshGulitCustomers", JSON.stringify(list));
-        } catch (e) {}
-
-        try {
-            var orders = getOrders();
-            var changed = false;
-            orders.forEach(function (o) {
-                if (orderMatchesCustomer(o, oldCustomer)) {
-                    o.customer = customer.name;
-                    o.customerName = customer.name;
-                    o.customerEmail = customer.email;
-                    if (!o.customerInfo) { o.customerInfo = {}; }
-                    o.customerInfo.name = customer.name;
-                    o.customerInfo.phone = customer.phone;
-                    o.customerInfo.address = customer.address;
-                    changed = true;
-                }
-            });
-            if (changed) { saveOrders(orders); }
-        } catch (e) {}
-
-        renderInfo();
-        renderOrders();
-
-        msg.style.color = "#176b45";
-        msg.textContent = "✓ Information updated successfully!";
-    });
-})();
+if (logged === false) {
+    guest.style.display = "block";
+    member.style.display = "none";
+    signinLink.style.display = "inline-block";
+    logoutLink.style.display = "none";
+} else {
+    guest.style.display = "none";
+    member.style.display = "block";
+    signinLink.style.display = "none";
+    logoutLink.style.display = "inline-block";
+    renderInfo();
+    renderOrders();
+}
 </script>
 </body>
 </html>
