@@ -116,7 +116,7 @@ function loadOrders() {
             if (!orders.some(savedOrder => String(savedOrder.id) === String(order.id))) {
         .filter(order => order.status === "Delivered")
         .forEach(order => {
-            if (!orders.some(savedOrder => savedOrder.id === order.id)) {
+            if (!orders.some(savedOrder => String(savedOrder.id) === String(order.id))) {
                 orders.push({ ...order });
             }
         });
