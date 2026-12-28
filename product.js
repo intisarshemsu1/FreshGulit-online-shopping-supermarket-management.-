@@ -387,14 +387,12 @@ var defaultProducts = [
 {name:"Blouse", price:800, category:"Women's Clothing", sizes:["XS","S","M","L"], colors:["White","Black","Maroon","Mint"], image:"img/womens-blouse.jpeg"},
 {name:"Trench Coat", price:2800, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Beige","Black","Olive"], image:"img/trench-coat.jpeg"},
 {name:"Midi Skirt", price:950, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Navy","Burgundy","Beige"], image:"img/midi-skirt.jpeg"},
-{name:"Cardigan", price:1050, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Cream","Gray","Black","Dusty Rose"], image:"img/cozy-sweater.jpeg"},
+{name:"Cardigan", price:1050, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Cream","Gray","Black","Dusty Rose"], image:"img/women's-cozy-sweater.jpeg"},
 {name:"Linen Shirt", price:850, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["White","Sky Blue","Sand","Olive"], image:"img/linen-shirt.jpeg"},
 {name:"Palazzo Trousers", price:1250, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Cream","Brown","Navy"], image:"img/palazzo.jpeg"},
-{name:"Denim Jacket", price:2100, category:"Women's Clothing", sizes:["S","M","L","XL"], colors:["Light Blue","Blue","White","Black"], image:"img/mens-denim-jacket.jpeg"},
 {name:"Satin Cami Top", price:650, category:"Women's Clothing", sizes:["XS","S","M","L"], colors:["Champagne","Black","Emerald","Red"], image:"img/satin-top.jpeg"},
-{name:"Tailored Blazer", price:2650, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Beige","Navy"], image:"img/mens-blazer.jpeg"},
-{name:"Active Leggings", price:750, category:"Women's Clothing", sizes:["XS","S","M","L","XL"], colors:["Black","Charcoal","Plum","Navy"], image:"img/leggings.jpeg"},
-{name:"Crossbody Bag", price:1150, category:"Women's Clothing", sizes:["One Size"], colors:["Tan","Black","Brown","Burgundy"], image:"img/crossbody-bag.jpeg"},
+
+
 
 
 {name:"Graphic T-Shirt", price:300, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Blue","Red","Yellow","White"], image:"img/kids-tshirt.jpeg"},
@@ -405,7 +403,7 @@ var defaultProducts = [
 {name:"Polo Shirt", price:420, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["White","Navy","Sky Blue","Green"], image:"img/mens-polo.jpeg"},
 {name:"Puffer Jacket", price:1650, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Blue","Red","Black","Pink"], image:"img/puffer-jacket.jpeg"},
 {name:"Cargo Shorts", price:520, category:"Kids' Clothing", sizes:["4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Olive","Beige","Gray","Navy"], image:"img/cargo-shorts.jpeg"},
-{name:"Cardigan Sweater", price:680, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Cream","Pink","Lavender","Navy"], image:"img/cozy-sweater.jpeg"},
+{name:"Cardigan Sweater", price:680, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Cream","Pink","Lavender","Navy"], image:"img/kids-cozy-sweater.jpeg"},
 {name:"Cotton Leggings", price:380, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y","10-12Y"], colors:["Black","Charcoal","Pink","Purple"], image:"img/kids-leggings.jpeg"},
 {name:"Raincoat", price:750, category:"Kids' Clothing", sizes:["2-3Y","4-5Y","6-7Y","8-9Y"], colors:["Yellow","Blue","Pink"], image:"img/raincoat.jpeg"},
 {name:"School Shirt", price:460, category:"Kids' Clothing", sizes:["6-7Y","8-9Y","10-12Y","12-14Y"], colors:["White","Light Blue"], image:"img/school-shirt.jpeg"},
