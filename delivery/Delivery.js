@@ -265,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".sidebar [data-view]").forEach(link => {
         link.addEventListener("click", event => {
             event.preventDefault();
-            openView(link.dataset.view);
+                openView(link.dataset.view, true);
         });
     });
     document.getElementById("closeModal").addEventListener("click", () => {
