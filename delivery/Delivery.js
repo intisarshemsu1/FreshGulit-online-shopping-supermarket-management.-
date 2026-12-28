@@ -154,6 +154,7 @@ function renderOrders() {
                         ${order.products.map(product => `<p>${escapeHtml(product)}</p>`).join("")}
                     </div>
                     <div class="order-actions">
+                           <button type="button" class="details-btn" data-action="details" data-id="${escapeHtml(order.id)}">View Details</button>
                         ${order.status === "Assigned"
                             ? `<button type="button" class="details-btn" data-action="start" data-id="${escapeHtml(order.id)}">Start Delivery</button>`
                             : `<button type="button" class="details-btn" data-action="delivered" data-id="${escapeHtml(order.id)}">Mark Delivered</button>`}
