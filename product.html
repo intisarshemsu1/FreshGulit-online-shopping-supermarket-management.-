@@ -214,143 +214,155 @@
         <p>© 2026 FreshGulit. All Rights Reserved.</p>
     </footer>
 <script>
-    (function () {
-        function getWishlist() {
-            try {
-                var w = JSON.parse(localStorage.getItem("freshWishlist"));
-                if (Array.isArray(w)) return w;
-            } catch (e) {}
-            return [];
-        }
+(function () {
+    function getWishlist() {
+        try {
+            var w = JSON.parse(localStorage.getItem("freshWishlist"));
+            if (Array.isArray(w)) return w;
+        } catch (e) {}
+        return [];
+    }
 
-        function saveWishlist(list) {
-            try {
-                localStorage.setItem("freshWishlist", JSON.stringify(list));
-            } catch (e) {}
-        }
+    function saveWishlist(list) {
+        try {
+            localStorage.setItem("freshWishlist", JSON.stringify(list));
+        } catch (e) {}
+    }
 
-        function isInWishlist(name) {
-            var list = getWishlist();
-            return list.some(function (item) {
-                return String(item.name || 
-                "").toLowerCase() === String(name ||
-                "").toLowerCase();                             
-            });
-        }
+    function safeStr(v) {
+        if (v === undefined) return "";
+        if (v === null) return "";
+        return String(v);
+    }
 
-        function toggleWishlist(name, price, btn) {
-            var list = getWishlist();
-            var lower = (name || "").toLowerCase();
-            var existsIndex = -1;
-
-            list.forEach(function (item, idx) {
-                if ((item.name || "").toLowerCase() === lower) {
-                    existsIndex = idx;
-                }
-            });
-
-            if (existsIndex !== -1) {
-                list.splice(existsIndex, 1);
-                saveWishlist(list);
-                if (btn) {
-                    btn.textContent = "❤️ Wishlist";
-                    btn.style.background = "#fff0f3";
-                    btn.style.color = "#b51f32";
-                }
-                alert(name + " removed from wishlist.");
-            } else {
-                list.push({ name: name, price: Number(price) || 0 });
-                saveWishlist(list);
-                if (btn) {
-                    btn.textContent = "💖 In Wishlist";
-                    btn.style.background = "#b51f32";
-                    btn.style.color = "#ffffff";
-                }
-                alert(name + " added to wishlist ❤️");
-            }
-        }
-
-        function extractProductInfo(btn) {
-            var card = btn.parentElement;
-            for (var i = 0; i < 5 && card; i++) {
-                var txt = card.innerText || "";
-                if (txt.toUpperCase().indexOf("ETB") !== -1) {
-                    break;
-                }
-                card = card.parentElement;
-            }
-
-            var cardText = card ? card.innerText : "";
-            var priceMatch = cardText.match(/(\d+(?:\.\d+)?)\s*ETB/i);
-            var price = priceMatch ? Number(priceMatch[1]) : 0;
-
-            var titleEl = card ? card.querySelector("h2, h3, h4, .product-title, .product-name, .title") : null;
-            var name = titleEl ? titleEl.textContent.trim() : "";
-
-            if (!name && cardText) {
-                var lines = cardText
-                    .split("\n")
-                    .map(function (l) { return l.trim(); })
-                    .filter(function (l) {
-                        return l &&
-                            l.toUpperCase().indexOf("ETB") === -1 &&
-                            l.toLowerCase().indexOf("add to cart") === -1 &&
-                            l.toLowerCase().indexOf("wishlist") === -1;
-                    });
-                name = lines[0] || "Product";
-            }
-
-            return { name: name, price: price };
-        }
-
-        function injectWishlistButtons() {
-            var buttons = document.querySelectorAll("#product-list button");
-
-            buttons.forEach(function (btn) {
-                var text = (btn.textContent || "").trim().toLowerCase();
-
-                if (text.indexOf("add to cart") !== -1 && !btn.dataset.wishlistAdded) {
-                    btn.dataset.wishlistAdded = "true";
-
-                    var info = extractProductInfo(btn);
-
-                    var wishBtn = document.createElement("button");
-                    wishBtn.type = "button";
-                    wishBtn.textContent = "❤️ Wishlist";
-                    wishBtn.style.cssText =
-                        "margin-top:8px; width:100%; background:#fff0f3; color:#b51f32; " +
-                        "border:1px solid #b51f32; padding:9px 12px; border-radius:6px; " +
-                        "font-weight:bold; cursor:pointer;";
-                    if (isInWishlist(info.name)) {
-                        wishBtn.textContent = "💖 In Wishlist";
-                        wishBtn.style.background = "#b51f32";
-                        wishBtn.style.color = "#ffffff";
-                    }
-
-                    wishBtn.addEventListener("click", function (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggleWishlist(info.name, info.price, wishBtn);
-                    });
-
-                    btn.insertAdjacentElement("afterend", wishBtn);
-                }
-            });
-        }
-
-        document.addEventListener("DOMContentLoaded", function () {
-            injectWishlistButtons();
-
-            var listEl = document.getElementById("product-list");
-            if (listEl) {
-                var observer = new MutationObserver(function () {
-                    injectWishlistButtons();
-                });
-                observer.observe(listEl, { childList: true, subtree: true });
-            }
+    function isInWishlist(name) {
+        var list = getWishlist();
+        var target = safeStr(name).toLowerCase();
+        var found = false;
+        list.forEach(function (item) {
+            var n = safeStr(item.name).toLowerCase();
+            if (n === target) found = true;
         });
-    })();
-    </script>
+        return found;
+    }
+
+    function toggleWishlist(name, price, image, category, btn) {
+        var list = getWishlist();
+        var target = safeStr(name).toLowerCase();
+        var existsIndex = -1;
+
+        list.forEach(function (item, idx) {
+            var n = safeStr(item.name).toLowerCase();
+            if (n === target) existsIndex = idx;
+        });
+
+        if (existsIndex !== -1) {
+            list.splice(existsIndex, 1);
+            saveWishlist(list);
+            if (btn) {
+                btn.textContent = "❤️ Wishlist";
+                btn.style.background = "#fff0f3";
+                btn.style.color = "#b51f32";
+            }
+            alert(name + " removed from wishlist.");
+        } else {
+            var priceNum = Number(price);
+            if (isNaN(priceNum)) priceNum = 0;
+
+            list.push({
+                name: safeStr(name),
+                price: priceNum,
+                image: safeStr(image),
+                category: safeStr(category)
+            });
+            saveWishlist(list);
+
+            if (btn) {
+                btn.textContent = "💖 In Wishlist";
+                btn.style.background = "#b51f32";
+                btn.style.color = "#ffffff";
+            }
+            alert(name + " added to wishlist ❤️");
+        }
+    }
+
+    function extractProductInfo(btn) {
+        var card = btn.closest(".product-card");
+        if (!card) card = btn.parentElement;
+
+        var name = "Product";
+        var price = 0;
+        var image = "img/no-image.png";
+        var category = "";
+
+        if (card) {
+            var h3 = card.querySelector("h3");
+            if (h3) name = h3.textContent.trim();
+
+            var priceEl = card.querySelector(".product-price");
+            if (priceEl) {
+                var txt = priceEl.textContent;
+                var m = txt.match(/(\d+(?:\.\d+)?)/);
+                if (m) price = Number(m[1]);
+            }
+
+            var imgEl = card.querySelector("img");
+            if (imgEl) {
+                var src = imgEl.getAttribute("src");
+                if (src) image = src;
+            }
+
+            var catEl = card.querySelector(".product-category");
+            if (catEl) category = catEl.textContent.trim();
+        }
+
+        return { name: name, price: price, image: image, category: category };
+    }
+
+    function injectWishlistButtons() {
+        var buttons = document.querySelectorAll("#product-list .add-button");
+
+        buttons.forEach(function (btn) {
+            if (btn.dataset.wishlistAdded === "true") return;
+            btn.dataset.wishlistAdded = "true";
+
+            var info = extractProductInfo(btn);
+
+            var wishBtn = document.createElement("button");
+            wishBtn.type = "button";
+            wishBtn.textContent = "❤️ Wishlist";
+            wishBtn.style.cssText =
+                "margin-top:8px; width:100%; background:#fff0f3; color:#b51f32; " +
+                "border:1px solid #b51f32; padding:9px 12px; border-radius:6px; " +
+                "font-weight:bold; cursor:pointer;";
+
+            if (isInWishlist(info.name)) {
+                wishBtn.textContent = "💖 In Wishlist";
+                wishBtn.style.background = "#b51f32";
+                wishBtn.style.color = "#ffffff";
+            }
+wishBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleWishlist(info.name, info.price, info.image, info.category, wishBtn);
+            });
+
+            btn.insertAdjacentElement("afterend", wishBtn);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        injectWishlistButtons();
+
+        var listEl = document.getElementById("product-list");
+        if (listEl) {
+            var observer = new MutationObserver(function () {
+                injectWishlistButtons();
+            });
+            observer.observe(listEl, { childList: true, subtree: true });
+        }
+    });
+})();
+</script>
 </body>
 </html>
-
