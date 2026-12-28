@@ -54,13 +54,13 @@ function escapeHtml(value) {
 
 
 function loadOrders() {
-
-      
-     try {
+    
+    try {
         const saved = localStorage.getItem("freshgulitDeliveryOrders");
         const parsed = saved ? JSON.parse(saved) : null;
         orders = Array.isArray(parsed) ? parsed : defaultOrders.map(order => ({ ...order }));
     } catch (error) {
+        console.error("Could not load delivery orders.", error);
         orders = defaultOrders.map(order => ({ ...order }));
      }
 defaultOrders
