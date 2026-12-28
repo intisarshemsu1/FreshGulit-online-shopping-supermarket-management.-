@@ -63,7 +63,57 @@ function loadOrders() {
         console.error("Could not load delivery orders.", error);
         orders = defaultOrders.map(order => ({ ...order }));
      }
-defaultOrders
+
+    try {
+        const savedStoreOrders = JSON.parse(localStorage.getItem("freshGulitOrders") || "[]");
+        if (Array.isArray(savedStoreOrders)) {
+            savedStoreOrders.forEach(order => {
+                if (!order || order.id === undefined || order.id === null) return;
+
+                const customerInfo = order.customerInfo || {};
+                const products = Array.isArray(order.items)
+                    ? order.items.map(item => {
+                        if (typeof item === "string") return item;
+                        if (!item || !item.name) return "";
+                        const quantity = Number(item.quantity) || 1;
+                        return `${item.name} × ${quantity}`;
+                    }).filter(Boolean)
+                    : Array.isArray(order.products) ? order.products : [];
+
+                const deliveryOrder = {
+                    id: String(order.id),
+                    customer: String(customerInfo.name || order.customerName || order.customer || "Customer"),
+                    phone: String(customerInfo.phone || order.phone || ""),
+                    address: String(customerInfo.address || order.address || ""),
+                    total: Number(order.total) || 0,
+                    status: order.status === "Delivered" ? "Delivered" :
+                        order.status === "Out for Delivery" ? "Out for Delivery" : "Assigned",
+                    date: String(order.date || new Date().toISOString().slice(0, 10)),
+                    products
+                };
+
+                const existingIndex = orders.findIndex(savedOrder =>
+                    String(savedOrder.id) === deliveryOrder.id
+                );
+
+                if (existingIndex === -1) {
+                    orders.push(deliveryOrder);
+                } else if (orders[existingIndex].status !== "Delivered") {
+                    orders[existingIndex] = {
+                        ...deliveryOrder,
+                        status: orders[existingIndex].status
+                    };
+                }
+            });
+        }
+    } catch (error) {
+        console.error("Could not load store orders for delivery.", error);
+    }
+
+    defaultOrders
+        .filter(order => order.status === "Delivered")
+        .forEach(order => {
+            if (!orders.some(savedOrder => String(savedOrder.id) === String(order.id))) {
         .filter(order => order.status === "Delivered")
         .forEach(order => {
             if (!orders.some(savedOrder => savedOrder.id === order.id)) {
