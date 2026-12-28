@@ -86,35 +86,14 @@
 
 
             <h2>My Deliveries</h2>
-
-            <div class="order-card">
-
-                <div class="order-header">
-                    <h3>Order #1001</h3>
-                    <span class="status delivering">
-                        Out for Delivery
-                    </span>
-                </div>
-
-                <div class="order-info">
-                    <p><strong>Customer:</strong> Abebe Kebede</p>
-                    <p><strong>Phone:</strong> 0912345678</p>
-                    <p><strong>Address:</strong> Bole, Addis Ababa</p>
-                    <p><strong>Total:</strong> 510 ETB</p>
-                </div>
-
-                <div class="order-details">
-                    <div>
-                        <h4>Products</h4>
-                        <p>Coca-Cola × 2</p>
-                        <p>Shampoo × 1</p>
-                        <p>Juice × 1</p>
-                    </div>
-
-                    <button class="details-btn">
-                        View Details
-                    </button>
-                </div>
+ <div class="orders-toolbar">
+                <label for="orderFilter">Filter deliveries</label>
+                <select id="orderFilter">
+                    <option value="all">All active deliveries</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Out for Delivery">Out for Delivery</option>
+                </select>
+            </div>
 
             </div>
 
