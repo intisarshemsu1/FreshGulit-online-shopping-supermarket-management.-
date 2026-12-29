@@ -7,12 +7,13 @@ const deliveryAccounts = {
 };
 const defaultOrders = [
     {
-                id: "1001",
+        id: "1001",
         customer: "Abebe Kebede",
         phone: "0912345678",
         address: "Bole, Addis Ababa",
         total: 510,
         status: "Out for Delivery",
+        deliveryPerson: "david",
         date: "Dec 21, 2026",
         products: ["Coca-Cola × 2", "Shampoo × 1", "Juice × 1"]
        
@@ -24,6 +25,7 @@ const defaultOrders = [
         address: "Saris, Addis Ababa",
         total: 350,
         status: "Assigned",
+        deliveryPerson: "hana",
         date: "Dec 21, 2026",
         products: ["Shampoo × 1", "Body Lotion × 1"]
     },
@@ -34,11 +36,13 @@ const defaultOrders = [
         address: "Piassa, Addis Ababa",
         total: 275,
         status: "Delivered",
+        deliveryPerson: "samuel",
         date: "Dec 20, 2026",
         products: ["Fresh milk × 2", "Bread × 1"]
     }
 ];
 let currentAccount = null;
+let currentUsername = null;
 let orders = [];
 
 function escapeHtml(value) {
@@ -82,6 +86,7 @@ function loadOrders() {
 
                 const deliveryOrder = {
                     id: String(order.id),
+                    deliveryPerson: String(order.deliveryPerson || ""),
                     customer: String(customerInfo.name || order.customerName || order.customer || "Customer"),
                     phone: String(customerInfo.phone || order.phone || ""),
                     address: String(customerInfo.address || order.address || ""),
@@ -110,13 +115,17 @@ function loadOrders() {
         console.error("Could not load store orders for delivery.", error);
     }
 
-    defaultOrders
-        .filter(order => order.status === "Delivered")
-        .forEach(order => {
-            if (!orders.some(savedOrder => String(savedOrder.id) === String(order.id))) {
-                orders.push({ ...order });
-            }
-        });
+    defaultOrders.forEach(defaultOrder => {
+        const existingOrder = orders.find(order =>
+            String(order.id) === String(defaultOrder.id)
+        );
+
+        if (!existingOrder && defaultOrder.status === "Delivered") {
+            orders.push({ ...defaultOrder });
+        } else if (existingOrder && !existingOrder.deliveryPerson) {
+            existingOrder.deliveryPerson = defaultOrder.deliveryPerson;
+        }
+    });
 }
 
 function saveOrders() {
@@ -131,19 +140,27 @@ function saveOrders() {
     document.getElementById("profileAvatar").textContent = currentAccount.avatar;
     document.getElementById("welcomeName").textContent = `Welcome Back, ${currentAccount.name}!`;
 
-     const delivered = orders.filter(order => order.status === "Delivered").length;
-    const pending = orders.filter(order => order.status !== "Delivered").length;
-    document.getElementById("assignedCount").textContent = orders.length;
+     const driverOrders = getCurrentDriverOrders();
+     const delivered = driverOrders.filter(order => order.status === "Delivered").length;
+     const pending = driverOrders.filter(order => order.status !== "Delivered").length;
+     document.getElementById("assignedCount").textContent = driverOrders.length;
      document.getElementById("pendingCount").textContent = pending;
      document.getElementById("deliveredCount").textContent = delivered;
      document.getElementById("welcomeText").textContent =
-        pending === 0
-            ? "You have no deliveries remaining today."
+         driverOrders.length === 0
+             ? "No deliveries have been assigned to you yet."
+             : pending === 0
+                 ? "You have no deliveries remaining today."
             : `You have ${pending} pending ${pending === 1 ? "delivery" : "deliveries"} today.`;
 
     renderOrders();
     renderHistory();
 }
+
+function getCurrentDriverOrders() {
+    return orders.filter(order => order.deliveryPerson === currentUsername);
+}
+
 function openView(viewName, updateHash) {
     const views = {
         dashboard: { id: "dashboardView", title: "Delivery Dashboard" },
@@ -167,6 +184,12 @@ function openView(viewName, updateHash) {
         }
     });
 
+    window.addEventListener("storage", event => {
+        if (event.key !== "freshGulitOrders" && event.key !== "freshgulitDeliveryOrders") return;
+        loadOrders();
+        renderDashboard();
+    });
+
     if (updateHash && window.location.hash !== `#${selectedView}`) {
         window.location.hash = selectedView;
     }
@@ -175,7 +198,7 @@ function openView(viewName, updateHash) {
 function renderOrders() {
     const filterElement = document.getElementById("orderFilter");
     const filter = filterElement ? filterElement.value : "all";
-    const activeOrders = orders.filter(order => order.status !== "Delivered");
+    const activeOrders = getCurrentDriverOrders().filter(order => order.status !== "Delivered");
     const filtered = filter === "all"
         ? activeOrders
         : activeOrders.filter(order => order.status === filter);
@@ -213,7 +236,7 @@ function renderOrders() {
 }
    
 function renderHistory() {
-    const delivered = orders.filter(order => order.status === "Delivered");
+    const delivered = getCurrentDriverOrders().filter(order => order.status === "Delivered");
     document.getElementById("historyTable").innerHTML = delivered.length
         ? `<table>
             <thead>
@@ -235,7 +258,7 @@ function renderHistory() {
 }
 
    function openOrderDetails(orderId) {
-    const order = orders.find(item => item.id === orderId);
+    const order = getCurrentDriverOrders().find(item => item.id === orderId);
     if (!order) return;
 
     document.getElementById("modalTitle").textContent = `Order #${order.id}`;
@@ -254,7 +277,7 @@ function renderHistory() {
         return;
     }
 
-    const order = orders.find(item => item.id === orderId);
+    const order = getCurrentDriverOrders().find(item => item.id === orderId);
     if (!order) return;
 
     order.status = status;
@@ -285,6 +308,7 @@ function unlockDashboard(event) {
     }
 
     currentAccount = account;
+    currentUsername = username;
     sessionStorage.setItem("freshgulitDeliveryUser", username);
     document.getElementById("driver-login-gate").style.display = "none";
     document.getElementById("driverPass").value = "";
@@ -296,6 +320,7 @@ function unlockDashboard(event) {
 function logout() {
     sessionStorage.removeItem("freshgulitDeliveryUser");
     currentAccount = null;
+    currentUsername = null;
     document.getElementById("driver-login-gate").style.display = "flex";
     document.getElementById("loginError").textContent = "";
 }
@@ -332,6 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
 const savedUsername = sessionStorage.getItem("freshgulitDeliveryUser");
     if (savedUsername && deliveryAccounts[savedUsername]) {
         currentAccount = deliveryAccounts[savedUsername];
+    currentUsername = savedUsername;
         document.getElementById("driver-login-gate").style.display = "none";
         renderDashboard();
     }
