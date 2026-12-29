@@ -367,7 +367,8 @@ tbody tr:hover {
 
 /* ORDER STATUS */
 
-.order-status {
+.order-status,
+.order-delivery-person {
     padding: 8px;
     border: 1px solid #d8e3da;
     border-radius: 6px;
