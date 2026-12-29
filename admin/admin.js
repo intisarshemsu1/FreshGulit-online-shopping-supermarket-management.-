@@ -729,7 +729,7 @@ function displayOrders() {
     if (filteredOrders.length === 0) {
         list.innerHTML = `
             <tr>
-                <td colspan="8" class="empty-row">
+                 <td colspan="9" class="empty-row">
                     No matching orders found.
                 </td>
             </tr>
