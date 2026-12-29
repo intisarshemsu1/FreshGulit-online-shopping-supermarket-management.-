@@ -134,9 +134,9 @@ function saveOrders() {
      const delivered = orders.filter(order => order.status === "Delivered").length;
     const pending = orders.filter(order => order.status !== "Delivered").length;
     document.getElementById("assignedCount").textContent = orders.length;
-    document.getElementById("pendingCount").textContent = pendingCount;
-    document.getElementById("deliveredCount").textContent =
-   document.getElementById("welcomeText").textContent =
+         document.getElementById("pendingCount").textContent = pending;
+     document.getElementById("deliveredCount").textContent = delivered;
+     document.getElementById("welcomeText").textContent =
         pending === 0
             ? "You have no deliveries remaining today."
             : `You have ${pending} pending ${pending === 1 ? "delivery" : "deliveries"} today.`;
