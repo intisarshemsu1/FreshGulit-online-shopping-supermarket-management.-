@@ -24,7 +24,7 @@ button {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+
 
 .sidebar {
     width: 240px;
@@ -126,7 +126,7 @@ button {
     white-space: nowrap;
 }
 
-/* PAGES */
+
 
 .page {
     display: none;
@@ -145,7 +145,7 @@ button {
     margin-bottom: 25px;
 }
 
-/* STATISTICS */
+
 
 .stats-grid {
     display: grid;
@@ -173,7 +173,7 @@ button {
     overflow-wrap: anywhere;
 }
 
-/* PANELS */
+
 
 .panel {
     background: white;
@@ -202,7 +202,7 @@ button {
     margin-bottom: 0;
 }
 
-/* BUTTONS */
+
 
 .primary-btn {
     background: #39875e;
@@ -229,7 +229,7 @@ button {
     background: #d8e2dc;
 }
 
-/* TABLES */
+
 
 .table-container {
     width: 100%;
@@ -275,7 +275,7 @@ tbody tr:hover {
     color: #89958d;
 }
 
-/* PRODUCT FORM */
+
 
 .product-form {
     background: #f5faf6;
@@ -341,7 +341,7 @@ tbody tr:hover {
     max-width: 400px;
 }
 
-/* ACTION BUTTONS */
+
 
 .action-btn {
     border: none;
@@ -365,7 +365,7 @@ tbody tr:hover {
     opacity: 0.8;
 }
 
-/* ORDER STATUS */
+
 
 .order-status,
 .order-delivery-person {
@@ -375,7 +375,7 @@ tbody tr:hover {
     background: white;
 }
 
-/* STATUS BADGES */
+
 
 .status-badge {
     display: inline-block;
@@ -435,7 +435,7 @@ tbody tr:hover {
     margin-bottom: 15px;
 }
 
-/* SETTINGS */
+
 
 .settings-logout {
     margin-top: 20px;
