@@ -744,6 +744,9 @@ function displayOrders() {
         const status = ORDER_STATUSES.includes(getOrderStatus(order))
             ? getOrderStatus(order)
             : "Pending";
+ const deliveryPerson = DELIVERY_PERSONS.some(function(person) {
+            return person.username === order.deliveryPerson;
+        }) ? order.deliveryPerson : "";
 
         const row = document.createElement("tr");
 
