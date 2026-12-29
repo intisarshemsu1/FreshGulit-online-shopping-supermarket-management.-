@@ -263,6 +263,7 @@ var defaultProducts = [
     {name:"habesha kemis",price:1300,category:"Holiday",image:"img/habesha-kemis.jpeg"},
     {name:"mens' cultural",price:1300,category:"Holiday",image:"img/men's cultural.jpeg"},
     {name:"geregem",price:1300,category:"Holiday",image:"img/geregem.jpeg"},
+     {name:"full-doro-wat package",price:1300,category:"Holiday",image:"img/full-doro-wat package.jpeg"},
 
 {name:"Running Shoes",price:2500,category:"Shoes",image:"img/Running Shoes.jpeg"},
 {name:"Sneakers",price:2200,category:"Shoes",image:"img/Sneakers.jpeg"},
