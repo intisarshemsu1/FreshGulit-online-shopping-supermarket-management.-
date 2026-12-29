@@ -445,6 +445,8 @@ var defaultProducts = [
 {name:"Baby Monitor",price:3800,category:"Baby & kids Materials",image:"img/baby-monitor.jpeg"},
 {name:"Baby High Chair",price:3200,category:"Baby & kids Materials",image:"img/baby-high-chair.jpeg"},
 {name:"Baby Nail Clipper Set",price:180,category:"Baby & kids Materials",image:"img/baby-nail-clipper.jpeg"},
+{name:"Diaper Rash Cream",price:190,category:"Baby & kids Materials",image:"img/baby-cream.jpeg"}, 
+
 
 
 {name:"Nonstick Cookware Set", price:4500, category:"Home & Kitchen", image:"img/cookware.jpeg"},
