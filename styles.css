@@ -1508,5 +1508,140 @@ footer h2 {
         min-width: 55px;
     }
 }
+.genna-cover {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
+    grid-template-areas:
+        "message artwork"
+        "timer artwork";
+    align-items: center;
+    gap: 24px 44px;
+    overflow: hidden;
+    padding: clamp(30px, 4vw, 52px);
+    border: 0;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #123e2c, #176b45 58%, #0e4b31);
+    text-align: left;
+}
+
+.genna-cover::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 8px;
+    background: linear-gradient(to bottom, #078930 0 33.33%, #f7d116 33.33% 66.66%, #da121a 66.66%);
+    content: "";
+}
+
+.genna-cover .countdown-message {
+    grid-area: message;
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    text-align: left;
+}
+
+.genna-cover .countdown-message h2 {
+    margin: 18px 0 8px;
+    color: #fff4d6;
+    font-size: clamp(28px, 3.8vw, 48px);
+    line-height: 1.13;
+}
+
+.genna-cover .countdown-message p {
+    color: #f1f5ef;
+    line-height: 1.7;
+}
+
+.genna-cover .countdown-btn {
+    border-radius: 8px;
+    background: #f7d268;
+    color: #163e2c;
+}
+
+.genna-cover-art {
+    grid-area: artwork;
+    position: relative;
+    justify-self: center;
+    width: min(100%, 360px);
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    padding: 7px;
+    border: 1px solid rgba(255, 231, 173, 0.7);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+.genna-geregem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center 55%;
+}
+
+.genna-cover .countdown-timer {
+    grid-area: timer;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.genna-cover .countdown-timer div {
+    min-width: 72px;
+    padding: 15px 11px;
+    border-bottom: 4px solid #d5aa45;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .genna-cover {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "message"
+            "artwork"
+            "timer";
+        justify-items: center;
+        text-align: center;
+    }
+
+    .genna-cover .countdown-message {
+        text-align: center;
+    }
+
+    .genna-cover-art {
+        width: min(72vw, 300px);
+    }
+
+    .genna-cover .countdown-timer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .genna-cover {
+        width: calc(100% - 24px);
+        padding: 36px 18px 24px;
+        gap: 22px;
+    }
+
+    .genna-cover-art {
+        width: min(64vw, 250px);
+    }
+
+    .genna-cover .countdown-timer {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .genna-cover .countdown-timer div {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+    }
+}
+
+
 
 
