@@ -860,8 +860,22 @@ function updateOrderStatistics() {
 
 document.getElementById("order-list").addEventListener("change", function(event) {
 
-    if (!event.target.classList.contains("order-status")) return;
+   
+    if (event.target.classList.contains("order-delivery-person")) {
+        const id = event.target.dataset.id;
+        const order = orders.find(function(item) {
+            return String(item.id) === String(id);
+        });
 
+        if (!order) return;
+
+        order.deliveryPerson = event.target.value;
+
+        if (!saveOrders()) return;
+
+        refreshAdmin();
+        return;
+    }
     const id = event.target.dataset.id;
 
     const order = orders.find(function(item) {
