@@ -110,7 +110,7 @@ function loadOrders() {
         console.error("Could not load store orders for delivery.", error);
     }
 
-
+    defaultOrders
         .filter(order => order.status === "Delivered")
         .forEach(order => {
             if (!orders.some(savedOrder => String(savedOrder.id) === String(order.id))) {
@@ -134,7 +134,7 @@ function saveOrders() {
      const delivered = orders.filter(order => order.status === "Delivered").length;
     const pending = orders.filter(order => order.status !== "Delivered").length;
     document.getElementById("assignedCount").textContent = orders.length;
-         document.getElementById("pendingCount").textContent = pending;
+     document.getElementById("pendingCount").textContent = pending;
      document.getElementById("deliveredCount").textContent = delivered;
      document.getElementById("welcomeText").textContent =
         pending === 0
