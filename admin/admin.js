@@ -764,6 +764,18 @@ function displayOrders() {
             <td>${formatMoney(getOrderTotal(order))}</td>
             <td>${escapeHTML(order.date || "-")}</td>
             <td>
+                <select class="order-delivery-person" data-id="${escapeHTML(order.id)}"
+                    aria-label="Assign delivery person for order ${escapeHTML(order.id)}">
+                    <option value="" ${deliveryPerson === "" ? "selected" : ""}>Unassigned</option>
+                    ${DELIVERY_PERSONS.map(function(person) {
+                        return `
+                            <option value="${person.username}" ${deliveryPerson === person.username ? "selected" : ""}>
+                                ${person.name}
+                            </option>
+                        `;
+                    }).join("")}
+                </select>
+            </td>
                 <select class="order-status" data-id="${escapeHTML(order.id)}">
                     ${ORDER_STATUSES.map(function(value) {
                         return `
