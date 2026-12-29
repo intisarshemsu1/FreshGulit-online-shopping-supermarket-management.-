@@ -110,10 +110,7 @@ function loadOrders() {
         console.error("Could not load store orders for delivery.", error);
     }
 
-    defaultOrders
-        .filter(order => order.status === "Delivered")
-        .forEach(order => {
-            if (!orders.some(savedOrder => String(savedOrder.id) === String(order.id))) {
+
         .filter(order => order.status === "Delivered")
         .forEach(order => {
             if (!orders.some(savedOrder => String(savedOrder.id) === String(order.id))) {
