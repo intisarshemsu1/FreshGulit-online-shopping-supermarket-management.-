@@ -58,6 +58,12 @@ const ORDER_STATUSES = [
     "Cancelled"
 ];
 
+const DELIVERY_PERSONS = [
+    { username: "david", name: "David" },
+    { username: "hana", name: "Hana" },
+    { username: "samuel", name: "Samuel" }
+];
+
 
 
 function escapeHTML(value) {
