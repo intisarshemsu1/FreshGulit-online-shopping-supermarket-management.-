@@ -445,14 +445,6 @@ var defaultProducts = [
 {name:"Baby Monitor",price:3800,category:"Baby & kids Materials",image:"img/baby-monitor.jpeg"},
 {name:"Baby High Chair",price:3200,category:"Baby & kids Materials",image:"img/baby-high-chair.jpeg"},
 {name:"Baby Nail Clipper Set",price:180,category:"Baby & kids Materials",image:"img/baby-nail-clipper.jpeg"},
-{name:"Baby Bibs Pack",price:220,category:"Baby & kids Materials",image:"img/baby-bibs.jpeg"},
-{name:"Baby Sleeping Bag",price:750,category:"Baby & kids Materials",image:"img/baby-sleeping-bag.jpeg"},
-{name:"Baby Play Mat",price:950,category:"Baby & kids Materials",image:"img/baby-play-mat.jpeg"},
-{name:"Baby Bottle Sterilizer",price:2600,category:"Baby & kids Materials",image:"img/bottle-sterilizer.jpeg"},
-{name:"Baby Rattle Set",price:260,category:"Baby & kids Materials",image:"img/baby-rattle.jpeg"},
-{name:"Baby Teething Ring",price:190,category:"Baby & kids Materials",image:"img/teething-ring.jpeg"},
-{name:"Diaper Rash Cream",price:190,category:"Baby & kids Materials",image:"img/baby-cream.jpeg"},   
-
 
 
 {name:"Nonstick Cookware Set", price:4500, category:"Home & Kitchen", image:"img/cookware.jpeg"},
